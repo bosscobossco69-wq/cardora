@@ -5,3 +5,5 @@ This branch is an allowlisted static snapshot, NOT a merge candidate. No API rou
 Revision: Added same-tab simulated email verification, gated application demo, final-state review, welcome deduplication, optional session-only feedback, and delayed visitor invitation. No real account, email, API or payment. Conversion is a one-tab demo ratio, not a real business statistic.
 
 Mobile polish: sharper selected logo, consistent burgundy UI and landscape, compact robot, visible Facebook, corrected member background and navigation. Category illustrations unchanged. Mock-only preview; never merge into main.
+
+Restored original three card-world layouts, collector academy and packs concept pages as isolated static previews. Pokémon uses explicitly fictional sample numbers; One Piece and Yu-Gi-Oh use the original small reference indexes offline. Collections and grading notes are browser-only and separately namespaced. External catalog and grading links are disabled. No API calls or payments.
