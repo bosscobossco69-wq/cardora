@@ -47,3 +47,6 @@ footer{padding-bottom:92px}
  .txv-stars button{min-width:42px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Single approved TXV artwork in brand positions; do not redraw or stretch. */
+body .trx-brand img,body header .trx-brand img{width:106px;height:auto;aspect-ratio:3/2;object-fit:contain;max-width:100%;border-radius:5px}body .trx-brand .trx-wordmark{display:none}body header .trx-brand{flex-shrink:0}.txv-dialog-logo{display:block;width:110px;height:auto;aspect-ratio:3/2;object-fit:contain;margin:0 auto 8px}.txv-brand-image{width:150px;height:auto;aspect-ratio:3/2;object-fit:contain}.txv-invite-card{padding:16px;background:#160d13;border:1px solid #815064;border-radius:14px}.txv-invite-card strong{color:#e8bea3;display:block;font-size:22px;overflow-wrap:anywhere}.txv-invite-card input{margin:10px 0}.txv-invite-input{width:100%;max-width:420px}.txv-invite-input label{display:block;text-align:left}.txv-page input[readonly]{color:#e8bea3}.txv-btn:disabled{opacity:.5;cursor:not-allowed}@media(max-width:599px){body .trx-brand img,body header .trx-brand img{width:88px;height:auto}.txv-dialog-logo{width:90px}}
