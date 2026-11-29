@@ -7,3 +7,5 @@ Revision: Added same-tab simulated email verification, gated application demo, f
 Mobile polish: sharper selected logo, consistent burgundy UI and landscape, compact robot, visible Facebook, corrected member background and navigation. Category illustrations unchanged. Mock-only preview; never merge into main.
 
 Restored original three card-world layouts, collector academy and packs concept pages as isolated static previews. Pokémon uses explicitly fictional sample numbers; One Piece and Yu-Gi-Oh use the original small reference indexes offline. Collections and grading notes are browser-only and separately namespaced. External catalog and grading links are disabled. No API calls or payments.
+
+Mock seller and partner applications have independent session-only states; review actions are scoped by type. Old one-application demo state is read for compatibility. No real authorization or backend connection.
