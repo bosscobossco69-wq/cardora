@@ -201,7 +201,8 @@ header{position:relative;padding-top:64px}
 const url="https://fdkfquvzbswxocyrhduk.supabase.co";
 const key="sb_publishable_V99GEROTQ492-d_w2QIoGg_RWx8DqwT";
 // Disabled until a separately authorized protected-preview provider test.
-const googlePreviewVerified=false;
+const googlePreviewOrigin='https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app';
+const googlePreviewVerified=location.origin===googlePreviewOrigin&&location.pathname==='/join.html';
 const $=id=>document.getElementById(id);
 const callbackParams=[new URLSearchParams(location.search||''),new URLSearchParams((location.hash||'').replace(/^#/,''))];
 const callbackError=callbackParams.some(p=>p.has('error')||p.has('error_code'));
@@ -241,7 +242,7 @@ function setPasswordVisible(id,visible){const input=$(id),button=$(id+'Toggle');
 function hidePasswords(){for(const id of ['loginPass','regPass','regConfirm'])setPasswordVisible(id,false);}
 for(const id of ['loginPass','regPass','regConfirm'])$(id+'Toggle').addEventListener('click',()=>setPasswordVisible(id,$(id).type!=='text'));
 function authMode(register){
- hidePasswords();$('authTabs').hidden=false;$('signupHelp').hidden=true;$('signupHelp').open=false;$('confirmEntry').hidden=register;$('consentRow').hidden=!register;$('emailPanel').hidden=true;$('forgotHint').hidden=true;
+ hidePasswords();$('authTabs').hidden=false;$('signupHelp').hidden=true;$('signupHelp').open=false;$('confirmEntry').hidden=register;$('consentRow').hidden=!register&&!googlePreviewVerified;$('emailPanel').hidden=true;$('forgotHint').hidden=true;
  $('loginPanel').hidden=register;$('registerPanel').hidden=!register;
  $('tabLogin').setAttribute('aria-pressed',String(!register));$('tabRegister').setAttribute('aria-pressed',String(register));
  safeText('authTitle',register?'Create your free account':'Sign in to Trixovel');
@@ -267,16 +268,18 @@ $('openConfirm').addEventListener('click',()=>showConfirmation());$('backLogin')
 function callbackNotice(message){safeText('callbackStatus',message);$('callbackStatus').hidden=false;}
 if(callbackAttempt){callbackNotice(callbackError?'Verification link could not be completed. Use Confirm your email to request a new code. 邮箱验证链接失败，请重发验证码。':'Checking your verification link… 正在检查验证链接。');showConfirmation();}
 const googleButton=$('googleLogin');
+googleButton.closest('.google-wrap').hidden=!googlePreviewVerified;
 googleButton.disabled=!googlePreviewVerified;
+if(googlePreviewVerified){$('googleHint').hidden=true;}
 googleButton.addEventListener('click',async()=>{
  if(!googlePreviewVerified||googleButton.disabled)return;
+ $('googleHint').hidden=false;
  if(!$('acceptTerms').checked){safeText('googleHint','Review the membership terms and privacy notice first.');return;}
  googleButton.disabled=true;
  try{
   if(await sessionUser())throw Error('Sign out before switching accounts');
   const redirectTo=location.origin+'/join.html';
-  if(location.protocol!=='https:'||!location.hostname.endsWith('.vercel.app')||
-     location.hostname==='cardora-rose.vercel.app'||location.pathname!=='/join.html')
+  if(location.origin!==googlePreviewOrigin||location.pathname!=='/join.html')
    throw Error('Unapproved preview location');
   const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo,queryParams:{prompt:'select_account'}}});
   if(error)throw error;
