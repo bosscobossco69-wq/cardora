@@ -158,7 +158,7 @@ header{position:relative;padding-top:64px}
 <div id="memberDetails" hidden>
 <div class="hub-hero"><div class="hub-kicker"><span data-l10n="93">Member center</span></div><h1 id="memberHubTitle"><span data-l10n="94">Welcome back</span></h1><span class="hub-pill"><span data-l10n="95">Free membership</span></span><p><span data-l10n="96">Explore cards, manage your local collection and discover what is coming next.</span></p></div>
 <nav class="hub-nav" aria-label="Member navigation"><a href="#memberTools"><span data-l10n="97">Explore</span></a><a href="#memberProfile"><span data-l10n="98">Account details</span></a><a href="#freeInvite"><span data-l10n="72">Invite friends</span></a><a href="/"><span data-l10n="105">Visit public homepage</span></a></nav>
-<div id="memberTools"><h3 class="hub-section-heading"><span data-l10n="114">Member tools</span></h3><div class="hub-grid">
+<section id="txvAi" hidden><h2><span data-l10n="155">TXV AI Assistant</span></h2><p><span data-l10n="156">AI preview · 10 requests per 24 hours</span></p><p class="notice"><span data-l10n="157">Your question is sent to third-party AI providers, which may retain it. AI may be wrong. Never share personal data, passwords or codes.</span></p><form id="txvAiForm"><label for="txvQuestion"><span data-l10n="159">Your question (max 500 characters)</span></label><textarea id="txvQuestion" maxlength="500" rows="3" required style="width:100%;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid #936c65;border-radius:10px;padding:12px"></textarea><label><input id="txvConsent" type="checkbox" required> <span data-l10n="158">I agree to send this question to AI providers.</span></label><button id="txvAsk" type="submit"><span data-l10n="160">Ask TXV</span></button></form><p id="txvReply" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></section><div id="memberTools"><h3 class="hub-section-heading"><span data-l10n="114">Member tools</span></h3><div class="hub-grid">
 <a class="hub-tile" href="/collection-preview.html#search"><span class="hub-icon" aria-hidden="true">⌕</span><strong><span data-l10n="69">Search cards</span></strong><small><span data-l10n="99">Card reference search</span></small></a><a class="hub-tile" href="/collection-preview.html#saved"><span class="hub-icon" aria-hidden="true">▤</span><strong><span data-l10n="70">My collection</span></strong><small><span data-l10n="100">On this device only</span></small></a><a class="hub-tile" href="/collection-preview.html#cert-heading"><span class="hub-icon" aria-hidden="true">✓</span><strong><span data-l10n="71">Grade verification</span></strong><small><span data-l10n="101">Official grading lookup links</span></small></a><a class="hub-tile" href="#freeInvite"><span class="hub-icon" aria-hidden="true">↗</span><strong><span data-l10n="72">Invite friends</span></strong><small><span data-l10n="102">Share the free registration link</span></small></a><a class="hub-tile" href="/packs-live-preview.html"><span class="hub-icon" aria-hidden="true">▣</span><strong><span data-l10n="103">Packs & live</span></strong><small><span data-l10n="104">Concept preview · no purchase or stream</span></small></a>
 </div><p class="hub-note"><span data-l10n="73">Collection records are saved on this device only, not linked to your account. Avoid shared devices. Card search and external certification lookup are reference tools, not authentication.</span></p>
 <h3 class="hub-section-heading"><span data-l10n="74">Coming soon</span></h3><div class="hub-grid"><div class="hub-tile hub-locked"><span class="hub-icon" aria-hidden="true">◇</span><strong><span data-l10n="106">Cloud collection</span></strong><small><span data-l10n="110">Not available yet</span></small></div><div class="hub-tile hub-locked"><span class="hub-icon" aria-hidden="true">◇</span><strong><span data-l10n="107">Identity verification</span></strong><small><span data-l10n="110">Not available yet</span></small></div><div class="hub-tile hub-locked"><span class="hub-icon" aria-hidden="true">◇</span><strong><span data-l10n="108">Personal referrals & rewards</span></strong><small><span data-l10n="110">Not available yet</span></small></div><div class="hub-tile hub-locked"><span class="hub-icon" aria-hidden="true">◇</span><strong><span data-l10n="109">Seller center & marketplace</span></strong><small><span data-l10n="110">Not available yet</span></small></div></div><p class="hub-note"><span data-l10n="75">Cloud collection, identity verification, personal referral codes, marketplace, live sales and rewards are not active. No fees or earnings.</span></p></div>
@@ -243,6 +243,12 @@ staticL10n[51]=["Seller & Partner Access","卖家与合作伙伴","Akses Penjual
 staticL10n[52]=["Applications paused.","申请暂停。","Permohonan dijeda.","พักการสมัคร"];
 staticL10n[53]=["Free membership only. Seller and partner applications are not open. No payment required.","仅开放免费会员。卖家及合作申请尚未开放，无需付款。","Keahlian percuma sahaja. Permohonan penjual dan rakan kongsi belum dibuka. Tiada bayaran diperlukan.","เปิดเฉพาะสมาชิกฟรี ยังไม่เปิดรับสมัครผู้ขายและพันธมิตร ไม่ต้องชำระเงิน"];
 staticL10n[113]=["Choose your interests. This does not grant seller or partner access.","选择您的兴趣，不代表获得卖家或合作资格。","Pilih minat anda. Ini tidak memberikan akses penjual atau rakan kongsi.","เลือกความสนใจของคุณ ไม่ถือว่าได้รับสิทธิ์ผู้ขายหรือพันธมิตร"];
+staticL10n[155]=["TXV AI Assistant","TXV AI 助手","Pembantu AI TXV","ผู้ช่วย AI TXV"];
+staticL10n[156]=["AI preview · 10 requests per 24 hours","AI 测试 · 每24小时10次","Pratonton AI · 10 permintaan setiap 24 jam","ทดลอง AI · 10 ครั้งต่อ 24 ชั่วโมง"];
+staticL10n[157]=["Your question is sent to third-party AI providers, which may retain it. AI may be wrong. Never share personal data, passwords or codes.","问题将发送给第三方 AI 服务商，可能被保留。AI 可能出错，请勿分享个人资料、密码或验证码。","Soalan dihantar kepada penyedia AI pihak ketiga yang mungkin menyimpannya. AI boleh tersilap. Jangan kongsi data peribadi, kata laluan atau kod.","คำถามจะถูกส่งไปยังผู้ให้บริการ AI ภายนอกซึ่งอาจเก็บข้อมูล AI อาจผิดพลาด ห้ามแชร์ข้อมูลส่วนบุคคล รหัสผ่านหรือรหัสยืนยัน"];
+staticL10n[158]=["I agree to send this question to AI providers.","我同意将此问题发送给 AI 服务商。","Saya bersetuju menghantar soalan ini kepada penyedia AI.","ฉันยินยอมส่งคำถามนี้ไปยังผู้ให้บริการ AI"];
+staticL10n[159]=["Your question (max 500 characters)","您的问题（最多500字符）","Soalan anda (maksimum 500 aksara)","คำถามของคุณ (สูงสุด 500 ตัวอักษร)"];
+staticL10n[160]=["Ask TXV","询问 TXV","Tanya TXV","ถาม TXV"];
 let lang='en';const messages=new Map();const tr=v=>messageL10n[v]?.[lang==='zh'?1:lang==='ms'?2:lang==='th'?3:0]??v;
 const translatedIds=new Set(['authTitle','loginStatus','registerStatus','callbackStatus','confirmStatus','otpStatus','accountStatus','roleHint','appStatus','inviteStatus','googleHint']);
 function safeText(id,v){if(translatedIds.has(id)){messages.set(id,String(v));$(id).textContent=tr(String(v));}else $(id).textContent=String(v);}
@@ -315,7 +321,7 @@ googleButton.addEventListener('click',async()=>{
 let refreshGeneration=0,activeIdentity=null,observedIdentity=undefined,checking=false,loggingOut=false,logoutAttempt=0,scheduledRefresh=null;
 function bounded(promise,ms=12000){let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('REQUEST_TIMEOUT')),ms)})]).finally(()=>clearTimeout(timer));}
 function clearMember(){ $('memberMain').setAttribute('data-member-view','entry');$('memberDetails').hidden=true;safeText('memberNumber','');safeText('memberEmail',''); }
-function clearAccountView(){clearMember();$('interestPanel').hidden=true;$('application').hidden=true;}
+function clearAccountView(){resetTxvAi();clearMember();$('interestPanel').hidden=true;$('application').hidden=true;}
 function cancelScheduledRefresh(){if(scheduledRefresh!==null){clearTimeout(scheduledRefresh);scheduledRefresh=null;}}
 function signedOutView(){refreshGeneration++;cancelScheduledRefresh();checking=false;activeIdentity=null;observedIdentity=null;clearAccountView();$('sessionCheck').hidden=true;$('account').hidden=true;$('registration').hidden=false;$('retryProfile').hidden=true;safeText('accountStatus','');resetOtp();}
 function verificationUnavailable(){refreshGeneration++;checking=false;activeIdentity=null;clearAccountView();$('sessionCheck').hidden=true;$('registration').hidden=true;$('account').hidden=false;$('retryProfile').hidden=false;safeText('accountStatus','Account check timed out or failed. Retry or sign out.');}
@@ -493,6 +499,27 @@ $('shareInvite').addEventListener('click',async()=>{
   if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(publicInvite);safeText('inviteStatus','Registration link copied. 注册链接已复制。');return;}
  }catch(e){if(e?.name==='AbortError')return;}
  $('inviteLink').focus();$('inviteLink').select();safeText('inviteStatus','Select and copy the official link. 请长按复制注册链接。');
+});
+let txvAbort=null;
+function resetTxvAi(){txvAbort?.abort();txvAbort=null;$('txvQuestion').value='';$('txvConsent').checked=false;$('txvReply').textContent='';$('txvAsk').disabled=false;}
+$('txvAi').hidden=!googlePreviewVerified;
+$('txvAiForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!googlePreviewVerified||!activeIdentity||loggingOut||txvAbort||!$('txvConsent').checked)return;
+ const question=$('txvQuestion').value.trim();if(!question||question.length>500)return;
+ const identity=activeIdentity;const controller=new AbortController();txvAbort=controller;$('txvAsk').disabled=true;
+ const local=(v)=>v[lang==='zh'?1:lang==='ms'?2:lang==='th'?3:0];
+ $('txvReply').textContent=local(['Thinking…','正在处理…','Sedang memproses…','กำลังประมวลผล…']);
+ const timer=setTimeout(()=>controller.abort(),30000);
+ try{
+ const {data,error}=await client.auth.getSession();if(error||!data.session?.access_token||data.session.user.id!==identity||activeIdentity!==identity||controller.signal.aborted)throw Error('session');
+ const response=await fetch(url+'/functions/v1/ai-support',{method:'POST',headers:{'content-type':'application/json',apikey:key,authorization:'Bearer '+data.session.access_token},body:JSON.stringify({message:question}),signal:controller.signal});
+ const result=await response.json();
+ if(txvAbort!==controller||activeIdentity!==identity)return;
+ if(response.status===429){$('txvReply').textContent=local(['Request limit reached. Try again later.','已达到请求限制，请稍后再试。','Had permintaan dicapai. Cuba lagi nanti.','ถึงขีดจำกัดคำขอแล้ว โปรดลองใหม่ภายหลัง']);return;}
+ if(!response.ok||typeof result.reply!=='string'||!result.reply.trim())throw Error('unavailable');
+ $('txvReply').textContent=result.reply.slice(0,1200);$('txvQuestion').value='';
+ }catch{if(txvAbort===controller&&activeIdentity===identity)$('txvReply').textContent=local(['AI temporarily unavailable. Try again later.','AI 暂不可用，请稍后再试。','AI tidak tersedia buat sementara. Cuba lagi nanti.','AI ไม่พร้อมใช้งานชั่วคราว โปรดลองใหม่ภายหลัง']);}
+ finally{clearTimeout(timer);if(txvAbort===controller){txvAbort=null;$('txvAsk').disabled=false;$('txvConsent').checked=false;}}
 });
 refresh();
 })();
