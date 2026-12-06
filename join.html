@@ -515,9 +515,9 @@ $('logout').addEventListener('click',async()=>{
  refreshGeneration++;cancelScheduledRefresh();checking=false;activeIdentity=null;clearAccountView();$('registration').hidden=true;$('account').hidden=false;$('sessionCheck').hidden=true;$('retryProfile').hidden=true;
  $('logout').disabled=true;$('logoutLabel').textContent=tr('Signing out…');safeText('accountStatus','Signing out…');
  const slow=setTimeout(()=>{if(loggingOut&&attempt===logoutAttempt)safeText('accountStatus','Sign out is taking longer than expected. Reload this page if it remains stuck; sign-out is not confirmed.');},12000);
- try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;
+ try{const {error}=await bounded(client.auth.signOut({scope:'local'}),10000);if(error)throw error;
    signedOutView();safeText('otpStatus','');safeText('loginStatus','');safeText('callbackStatus','');$('callbackStatus').hidden=true;authMode(false);
- }catch{clearAccountView();$('registration').hidden=true;$('account').hidden=false;$('retryProfile').hidden=false;safeText('accountStatus','Unable to sign out. Please retry.');}
+ }catch{clearAccountView();$('registration').hidden=true;$('account').hidden=false;$('retryProfile').hidden=false;safeText('accountStatus','Sign-out not confirmed. Please retry or reload this page. 退出尚未确认，请重试或刷新页面。');}
  finally{clearTimeout(slow);loggingOut=false;$('logout').disabled=false;$('logoutLabel').textContent=tr('Sign out');}
 });
 client.auth.onAuthStateChange((event,session)=>{
