@@ -178,7 +178,7 @@ header{position:relative;padding-top:64px}
 </section>
 <section id="account" hidden>
 <h2><span data-l10n="61">Your account</span></h2>
-<div id="memberDetails" hidden><section id="txvCountryPanel" class="hub-note" hidden aria-live="polite"></section>
+<div id="memberDetails" hidden><section id="txvCountryPanel" hidden aria-live="polite" style="grid-column:1/-1;border:1px solid #b78b59;border-radius:12px;padding:16px;margin:12px 0;background:#301923"><strong>Country / Region · 国家／地区</strong></section>
 <div class="hub-hero"><div class="hub-kicker"><span data-l10n="93">Member center</span></div><h1 id="memberHubTitle"><span data-l10n="94">Welcome back</span></h1><span class="hub-pill"><span data-l10n="95">Free membership</span></span><p><span data-l10n="96">Explore cards, manage your local collection and discover what is coming next.</span></p></div>
 <nav class="hub-nav" aria-label="Member navigation"><a href="#memberTools"><span data-l10n="97">Explore</span></a><a href="#memberProfile"><span data-l10n="98">Account details</span></a><a href="#freeInvite"><span data-l10n="72">Invite friends</span></a><a href="/"><span data-l10n="105">Visit public homepage</span></a><a href="#businessWorkspace"><span data-l10n="51">Seller &amp; Partner Access</span></a><a href="#member-privacy"><span data-l10n="115">Membership terms &amp; privacy</span></a></nav>
 <div id="memberTools"><h3 class="hub-section-heading"><span data-l10n="114">Member tools</span></h3><div class="hub-grid">
@@ -354,6 +354,7 @@ async function txvLoadCountry(identity,profileId,generation){
  const flag=c=>String.fromCodePoint(...Array.from(c,x=>127397+x.charCodeAt(0)));
  let names;try{names=new Intl.DisplayNames([locale],{type:'region'});}catch{}const name=c=>names?names.of(c):c;
  function retry(){if(!current())return;panel.hidden=false;panel.replaceChildren();const p=document.createElement('p');p.textContent=l[5];const b=document.createElement('button');b.type='button';b.textContent=l[3];b.onclick=()=>txvLoadCountry(identity,profileId,generation);panel.append(p,b);}
+ panel.hidden=false;panel.textContent=l[0]+' …';
  try{const {data,error}=await bounded(client.from('txv_member_country').select('country_code').eq('user_id',profileId).maybeSingle());if(!current())return;if(error)throw error;
  panel.replaceChildren();panel.hidden=false;const h=document.createElement('strong');h.textContent=l[0];panel.append(h);
  if(data&&codes.includes(data.country_code)){const p=document.createElement('p');p.textContent=flag(data.country_code)+' '+name(data.country_code)+' · '+l[4];panel.append(p);return;}
@@ -395,7 +396,7 @@ async function refresh(){
    $('interestPanel').hidden=false;$('application').hidden=role()==='collector';
    safeText('accountStatus','Your linked Trixovel member profile is active. Seller and partner approvals remain separate.');
    if(callbackAttempt&&!callbackError)callbackNotice('Signed in to your verified account. 已登录邮箱验证账户。');
-   void txvLoadCountry(confirmed.id,profile.id,generation).catch(()=>{});
+   void txvLoadCountry(confirmed.id,profile.id,generation).catch(()=>{const p=$('txvCountryPanel');if(generation===refreshGeneration&&activeIdentity===confirmed.id){p.hidden=false;p.textContent='Country / Region · Unable to load. Please refresh. 国家资料加载失败，请刷新。';}});
  }
  }catch{if(generation===refreshGeneration&&!loggingOut)verificationUnavailable();}
  finally{if(generation===refreshGeneration)checking=false;}
