@@ -1,0 +1,27 @@
+/* Preview-only, single-use Turnstile challenge. No server secret. */
+(()=>{'use strict';
+const origin='https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app';
+let busy=false;
+const labels={en:['Security verification','Cancel','Verification failed. Please try again.'],zh:['人机安全验证','取消','验证失败，请重试。'],ms:['Pengesahan keselamatan','Batal','Pengesahan gagal. Cuba lagi.'],th:['การยืนยันความปลอดภัย','ยกเลิก','การยืนยันล้มเหลว โปรดลองอีกครั้ง']};
+window.txvCaptcha=async function(){
+if(location.origin!==origin||busy)throw Error('CAPTCHA_UNAVAILABLE');
+busy=true;
+try{
+const start=Date.now();
+while(!window.turnstile?.render){if(Date.now()-start>12000)throw Error('CAPTCHA_LOAD_FAILED');await new Promise(r=>setTimeout(r,100));}
+return await new Promise((resolve,reject)=>{
+const l=labels[document.documentElement.lang.slice(0,2)]||labels.en;
+const d=document.createElement('dialog'), h=document.createElement('h2'), host=document.createElement('div'), cancel=document.createElement('button');
+h.textContent=l[0];cancel.textContent=l[1];cancel.type='button';
+d.style.cssText='max-width:calc(100vw - 24px);padding:16px;background:#291820;color:#fff4eb;border:1px solid #ab8745;border-radius:14px;box-sizing:border-box';
+host.style.cssText='width:100%;min-width:0';
+d.append(h,host,cancel);document.body.append(d);
+let id, timer, done=false;
+function finish(token){if(done)return;done=true;clearTimeout(timer);try{if(id!==undefined)window.turnstile.remove(id)}catch{}d.remove();if(token)resolve(token);else reject(Error(l[2]));}
+cancel.onclick=()=>finish();d.addEventListener('cancel',e=>{e.preventDefault();finish()});
+timer=setTimeout(()=>finish(),120000);
+try{d.showModal();id=window.turnstile.render(host,{sitekey:'0x4AAAAAAGikd2cZddZhpR-o',theme:'dark',size:'flexible',callback:t=>finish(t),'error-callback':()=>finish(),'expired-callback':()=>finish(),'timeout-callback':()=>finish()});}catch{finish();}
+});
+}finally{busy=false;}
+};
+})();
