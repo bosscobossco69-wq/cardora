@@ -178,7 +178,7 @@ header{position:relative;padding-top:64px}
 </section>
 <section id="account" hidden>
 <h2><span data-l10n="61">Your account</span></h2>
-<div id="memberDetails" hidden>
+<div id="memberDetails" hidden><section id="txvCountryPanel" class="hub-note" hidden aria-live="polite"></section>
 <div class="hub-hero"><div class="hub-kicker"><span data-l10n="93">Member center</span></div><h1 id="memberHubTitle"><span data-l10n="94">Welcome back</span></h1><span class="hub-pill"><span data-l10n="95">Free membership</span></span><p><span data-l10n="96">Explore cards, manage your local collection and discover what is coming next.</span></p></div>
 <nav class="hub-nav" aria-label="Member navigation"><a href="#memberTools"><span data-l10n="97">Explore</span></a><a href="#memberProfile"><span data-l10n="98">Account details</span></a><a href="#freeInvite"><span data-l10n="72">Invite friends</span></a><a href="/"><span data-l10n="105">Visit public homepage</span></a><a href="#businessWorkspace"><span data-l10n="51">Seller &amp; Partner Access</span></a><a href="#member-privacy"><span data-l10n="115">Membership terms &amp; privacy</span></a></nav>
 <div id="memberTools"><h3 class="hub-section-heading"><span data-l10n="114">Member tools</span></h3><div class="hub-grid">
@@ -346,7 +346,21 @@ googleButton.addEventListener('click',async()=>{
 });
 let refreshGeneration=0,activeIdentity=null,observedIdentity=undefined,checking=false,loggingOut=false,logoutAttempt=0,scheduledRefresh=null;
 function bounded(promise,ms=12000){let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('REQUEST_TIMEOUT')),ms)})]).finally(()=>clearTimeout(timer));}
-function clearMember(){ $('memberMain').setAttribute('data-member-view','entry');$('memberDetails').hidden=true;safeText('memberNumber','');safeText('memberEmail',''); }
+async function txvLoadCountry(identity,profileId,generation){
+ const panel=$('txvCountryPanel');const codes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(' ');
+ const current=()=>generation===refreshGeneration&&!loggingOut&&activeIdentity===identity;
+ const labels={en:['Country / region','Select country / region','Confirm','Retry','Country saved','Unable to load or save country.'],zh:['国家／地区','请选择国家／地区','确认','重试','国家已保存','无法读取或保存国家资料。'],ms:['Negara / wilayah','Pilih negara / wilayah','Sahkan','Cuba lagi','Negara disimpan','Tidak dapat memuat atau menyimpan negara.'],th:['ประเทศ / ภูมิภาค','เลือกประเทศ / ภูมิภาค','ยืนยัน','ลองอีกครั้ง','บันทึกประเทศแล้ว','ไม่สามารถโหลดหรือบันทึกประเทศ']};
+ const locale=document.documentElement.lang.slice(0,2);const l=labels[locale]||labels.en;
+ const flag=c=>String.fromCodePoint(...Array.from(c,x=>127397+x.charCodeAt(0)));
+ let names;try{names=new Intl.DisplayNames([locale],{type:'region'});}catch{}const name=c=>names?names.of(c):c;
+ function retry(){if(!current())return;panel.hidden=false;panel.replaceChildren();const p=document.createElement('p');p.textContent=l[5];const b=document.createElement('button');b.type='button';b.textContent=l[3];b.onclick=()=>txvLoadCountry(identity,profileId,generation);panel.append(p,b);}
+ try{const {data,error}=await bounded(client.from('txv_member_country').select('country_code').eq('user_id',profileId).maybeSingle());if(!current())return;if(error)throw error;
+ panel.replaceChildren();panel.hidden=false;const h=document.createElement('strong');h.textContent=l[0];panel.append(h);
+ if(data&&codes.includes(data.country_code)){const p=document.createElement('p');p.textContent=flag(data.country_code)+' '+name(data.country_code)+' · '+l[4];panel.append(p);return;}
+ const select=document.createElement('select');select.setAttribute('aria-label',l[0]);select.append(new Option(l[1],''));for(const c of codes.slice().sort((a,b)=>name(a).localeCompare(name(b))))select.append(new Option(flag(c)+' '+name(c),c));const b=document.createElement('button');b.type='button';b.textContent=l[2];panel.append(select,b);b.onclick=async()=>{if(!current()||!codes.includes(select.value))return;b.disabled=true;try{const u=await verifiedMemberUser();const {data:sessionData}=await bounded(client.auth.getSession());if(!current()||u?.id!==identity||sessionData.session?.user.id!==identity)throw Error();const r=await fetch('https://fdkfquvzbswxocyrhduk.supabase.co/functions/v1/txv-preview-member-country',{method:'POST',headers:{Authorization:'Bearer '+sessionData.session.access_token,'Content-Type':'application/json'},body:JSON.stringify({country_code:select.value}),signal:AbortSignal.timeout(12000)});if(!r.ok&&r.status!==409)throw Error();if(current())await txvLoadCountry(identity,profileId,generation);}catch{retry();}finally{b.disabled=false;}};
+ }catch{retry();}
+}
+function clearMember(){const countryPanel=$('txvCountryPanel');if(countryPanel){countryPanel.hidden=true;countryPanel.replaceChildren();} $('memberMain').setAttribute('data-member-view','entry');$('memberDetails').hidden=true;safeText('memberNumber','');safeText('memberEmail',''); }
 function clearAccountView(){clearMember();$('interestPanel').hidden=true;$('application').hidden=true;}
 function cancelScheduledRefresh(){if(scheduledRefresh!==null){clearTimeout(scheduledRefresh);scheduledRefresh=null;}}
 function signedOutView(){refreshGeneration++;cancelScheduledRefresh();checking=false;activeIdentity=null;observedIdentity=null;clearAccountView();$('sessionCheck').hidden=true;$('account').hidden=true;$('registration').hidden=false;$('retryProfile').hidden=true;safeText('accountStatus','');resetOtp();}
@@ -381,6 +395,7 @@ async function refresh(){
    $('interestPanel').hidden=false;$('application').hidden=role()==='collector';
    safeText('accountStatus','Your linked Trixovel member profile is active. Seller and partner approvals remain separate.');
    if(callbackAttempt&&!callbackError)callbackNotice('Signed in to your verified account. 已登录邮箱验证账户。');
+   void txvLoadCountry(confirmed.id,profile.id,generation).catch(()=>{});
  }
  }catch{if(generation===refreshGeneration&&!loggingOut)verificationUnavailable();}
  finally{if(generation===refreshGeneration)checking=false;}
