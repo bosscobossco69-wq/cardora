@@ -227,7 +227,8 @@ const url="https://fdkfquvzbswxocyrhduk.supabase.co";
 const key="sb_publishable_V99GEROTQ492-d_w2QIoGg_RWx8DqwT";
 // Disabled until a separately authorized protected-preview provider test.
 const googlePreviewOrigin='https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app';
-const googlePreviewVerified=location.origin===googlePreviewOrigin&&location.pathname==='/join.html';
+const allowedAuthOrigins=new Set([googlePreviewOrigin,'https://trixovel.com']);
+const googlePreviewVerified=allowedAuthOrigins.has(location.origin)&&location.pathname==='/join.html';
 const $=id=>document.getElementById(id);
 const callbackParams=[new URLSearchParams(location.search||''),new URLSearchParams((location.hash||'').replace(/^#/,''))];
 const callbackError=callbackParams.some(p=>p.has('error')||p.has('error_code'));
@@ -336,7 +337,7 @@ googleButton.addEventListener('click',async()=>{
  try{
   if(await sessionUser())throw Error('Sign out before switching accounts');
   const redirectTo=location.origin+'/join.html';
-  if(location.origin!==googlePreviewOrigin||location.pathname!=='/join.html')
+  if(!allowedAuthOrigins.has(location.origin)||location.pathname!=='/join.html')
    throw Error('Unapproved preview location');
   const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo,queryParams:{prompt:'select_account'}}});
   if(error)throw error;
