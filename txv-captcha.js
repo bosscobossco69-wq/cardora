@@ -1,10 +1,10 @@
-/* Preview-only, single-use Turnstile challenge. No server secret. */
+/* Explicit preview and production origins; single-use challenge. No server secret. */
 (()=>{'use strict';
-const origin='https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app';
+const origins=new Set(['https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app','https://trixovel.com']);
 let busy=false;
 const labels={en:['Security verification','Cancel','Verification failed. Please try again.'],zh:['人机安全验证','取消','验证失败，请重试。'],ms:['Pengesahan keselamatan','Batal','Pengesahan gagal. Cuba lagi.'],th:['การยืนยันความปลอดภัย','ยกเลิก','การยืนยันล้มเหลว โปรดลองอีกครั้ง']};
 window.txvCaptcha=async function(){
-if(location.origin!==origin||busy)throw Error('CAPTCHA_UNAVAILABLE');
+if(!origins.has(location.origin)||busy)throw Error('CAPTCHA_UNAVAILABLE');
 busy=true;
 try{
 const start=Date.now();
@@ -12,7 +12,7 @@ while(!window.turnstile?.render){if(Date.now()-start>12000)throw Error('CAPTCHA_
 return await new Promise((resolve,reject)=>{
 const l=labels[document.documentElement.lang.slice(0,2)]||labels.en;
 const d=document.createElement('dialog'), h=document.createElement('h2'), host=document.createElement('div'), cancel=document.createElement('button');
-h.textContent=l[0];cancel.textContent=l[1];cancel.type='button';
+h.textContent=l[0];d.setAttribute('aria-label',l[0]);cancel.textContent=l[1];cancel.type='button';
 d.style.cssText='max-width:calc(100vw - 24px);padding:16px;background:#291820;color:#fff4eb;border:1px solid #ab8745;border-radius:14px;box-sizing:border-box';
 host.style.cssText='width:100%;min-width:0';
 d.append(h,host,cancel);document.body.append(d);
