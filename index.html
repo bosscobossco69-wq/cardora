@@ -51,7 +51,14 @@ function setLang(next){if(!['en','zh'].includes(next))next='en';lang=next;docume
 for(const id of ['en','zh','ms','th'])document.getElementById(id).addEventListener('click',()=>setLang(id));
 try{setLang(localStorage.getItem('trixovel-language')||'en')}catch{setLang('en')}
 
-</script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script><script defer src="/txv-ai.js"></script><script>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script><script>(()=>{'use strict';if(!['https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app','https://trixovel.com'].includes(location.origin)||!window.supabase)return;
+const client=window.__txvMemberClient||window.supabase.createClient("https://fdkfquvzbswxocyrhduk.supabase.co","sb_publishable_V99GEROTQ492-d_w2QIoGg_RWx8DqwT",{auth:{storageKey:'cardora-member-v1',flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+window.__txvMemberClient=client;
+let signedIn=false;
+function render(){const zh=document.documentElement.lang.startsWith('zh');for(const el of document.querySelectorAll('a[data-t="openMember"]'))el.textContent=signedIn?(zh?'我的账户 →':'My Account →'):(zh?'登录 →':'Sign In →');for(const el of document.querySelectorAll('a[data-t="join"]'))el.textContent=signedIn?(zh?'会员中心 →':'Member Center →'):(zh?'免费加入 →':'Join Free →');}
+client.auth.onAuthStateChange((event,session)=>{const u=session?.user;signedIn=event!=='SIGNED_OUT'&&!!(u&&!u.is_anonymous&&u.email_confirmed_at);render();});
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render();
+})();</script><script defer src="/txv-ai.js"></script><script>
 (()=>{if(!["https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app","https://trixovel.com"].includes(location.origin))return;
 const environment=location.origin==="https://trixovel.com"?"production":"preview";
 const url="https://fdkfquvzbswxocyrhduk.supabase.co/functions/v1/txv-"+environment+"-views";
