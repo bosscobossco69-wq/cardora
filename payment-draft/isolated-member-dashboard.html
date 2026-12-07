@@ -1,6 +1,10 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TRIXOVEL isolated dashboard</title><style>body{background:#160e15;color:#f4e6df;font:16px system-ui;max-width:720px;margin:auto;padding:24px}h1,h2{color:#e8c99a}section{background:#281720;border:1px solid #69404b;border-radius:12px;padding:16px;margin:12px 0}dt{color:#d3b9b9}dd{margin:4px 0 16px;font-size:22px}button{padding:10px;background:#e8c99a;color:#160e15;border:0;border-radius:8px}</style><h1>TRIXOVEL · Member dashboard</h1><p id="notice" role="status">Isolated preview — no live balances loaded.</p><section><h2>Membership / 会员</h2><dl><dt>Available points / 可用积分</dt><dd id="points">—</dd><dt>Seller application / 卖家申请</dt><dd id="seller">—</dd><dt>Agent application / 代理申请</dt><dd id="agent">—</dd></dl></section><section><h2>Commission / 佣金</h2><dl><dt>Available / 可用</dt><dd id="available">—</dd><dt>Reserved / 预留</dt><dd id="reserved">—</dd><dt>Paid / 已结算</dt><dd id="paid">—</dd></dl></section><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TRIXOVEL isolated dashboard</title><style>body{background:#160e15;color:#f4e6df;font:16px system-ui;max-width:720px;margin:auto;padding:24px}h1,h2{color:#e8c99a}section{background:#281720;border:1px solid #69404b;border-radius:12px;padding:16px;margin:12px 0}dt{color:#d3b9b9}dd{margin:4px 0 16px;font-size:22px}button{padding:10px;background:#e8c99a;color:#160e15;border:0;border-radius:8px}</style><h1>TRIXOVEL · Member dashboard</h1><p id="notice" role="status">Isolated preview — no live balances loaded.</p><section><h2>Membership / 会员</h2><dl><dt>Available points / 可用积分</dt><dd id="points">—</dd><dt>Seller application / 卖家申请</dt><dd id="seller">—</dd><dt>Agent application / 代理申请</dt><dd id="agent">—</dd></dl><button id="applySeller" disabled>Apply as seller / 申请卖家</button> <button id="applyAgent" disabled>Apply as agent / 申请代理</button><p id="applicationNotice" role="status"></p></section><section><h2>Commission / 佣金</h2><dl><dt>Available / 可用</dt><dd id="available">—</dd><dt>Reserved / 预留</dt><dd id="reserved">—</dd><dt>Paid / 已结算</dt><dd id="paid">—</dd></dl></section><script type="module">
 // Called only by an isolated authenticated host. No token storage or production fallback.
+let generation=0;
+const buttons=()=>[document.getElementById("applySeller"),document.getElementById("applyAgent")];
+export function clearDashboard(){generation++;buttons().forEach(b=>{b.disabled=true;b.onclick=null;});for(const id of ["points","seller","agent","available","reserved","paid"])document.getElementById(id).textContent="—";document.getElementById("notice").textContent="Signed out / 已退出";document.getElementById("applicationNotice").textContent="";}
 export async function loadDashboard(token){
+ const current=++generation;buttons().forEach(b=>{b.disabled=true;b.onclick=null;});
  const ids=["points","seller","agent","available","reserved","paid"];
  const set=(id,value)=>document.getElementById(id).textContent=value;
  ids.forEach(id=>set(id,"—"));
@@ -8,11 +12,12 @@ export async function loadDashboard(token){
  if(typeof token!=="string"||!token)throw Error();
  const r=await fetch("/api/isolated/member-dashboard",{headers:{Authorization:"Bearer "+token},cache:"no-store",redirect:"error"});
  if(!r.ok)throw Error();
- const d=await r.json(), money=n=>{if(!Number.isSafeInteger(n)||n<0)throw Error();return "RM "+(n/100).toFixed(2);};
+ const d=await r.json();if(current!==generation)return;const money=n=>{if(!Number.isSafeInteger(n)||n<0)throw Error();return "RM "+(n/100).toFixed(2);};
  const status=s=>{if(!["not_applied","pending","approved","rejected","suspended"].includes(s))throw Error();return s;};
  const values=[String(d.points.available_sen),status(d.sellerStatus),status(d.agentStatus),money(d.commission.unallocated_sen),money(d.commission.reserved_sen),money(d.commission.paid_sen)];
  if(!Number.isSafeInteger(d.points.available_sen)||d.points.available_sen<0)throw Error();
  ids.forEach((id,i)=>set(id,values[i]));set("notice","Isolated account data / 隔离账户数据");
- }catch{ids.forEach(id=>set(id,"—"));set("notice","Dashboard unavailable / 后台暂不可用");}
+ for(const [i,kind,state] of [[0,"seller",d.sellerStatus],[1,"agent",d.agentStatus]]){const b=buttons()[i];b.disabled=state!=="not_applied";b.onclick=async()=>{if(current!==generation||b.disabled)return;buttons().forEach(x=>x.disabled=true);set("applicationNotice","Submitting / 提交中");try{const res=await fetch("/api/isolated/partner-application",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({kind}),cache:"no-store",redirect:"error"});if(!res.ok||typeof (await res.json()).created!=="boolean")throw Error();if(current!==generation)return;set("applicationNotice","Request received / 已收到申请");await loadDashboard(token);}catch{if(current!==generation)return;set("applicationNotice","Request unavailable; refresh status before retrying / 申请暂不可用，请刷新状态后重试");}};}
+ }catch{if(current!==generation)return;ids.forEach(id=>set(id,"—"));set("notice","Dashboard unavailable / 后台暂不可用");}
 }
 </script></html>
