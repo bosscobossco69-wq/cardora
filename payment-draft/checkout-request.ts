@@ -1,6 +1,7 @@
 import {quotePayment} from "./fee-calculation.ts";
 import {sellerPaymentBlockers,type SellerPaymentState} from "./seller-payment-policy.ts";
 // Trusted backend inputs only. Never accept prices, seller state or agent eligibility from browser.
+// Target API 2026-11-18.endive. Payment methods controlled by Stripe Dashboard.
 // No network call. Order reservation and ownership checks must precede this builder.
 export function checkoutRequest(orderId:string, seller:SellerPaymentState, itemSen:number, shippingSen:number, eligibleAgent:boolean) {
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(orderId)) throw new Error("INVALID_ORDER");
@@ -8,7 +9,7 @@ export function checkoutRequest(orderId:string, seller:SellerPaymentState, itemS
  const q=quotePayment(itemSen,shippingSen,eligibleAgent);
  if(q.total<200 || q.platformFee<=0 || q.platformFee>=q.total) throw new Error("INVALID_CHECKOUT_AMOUNT");
  const body=new URLSearchParams({
- "mode":"payment","payment_method_types[0]":"card",
+ "mode":"payment","integration_identifier":"txv-sandbox-checkout-qmvtjzpk",
  "line_items[0][price_data][currency]":"myr",
  "line_items[0][price_data][product_data][name]":"Trading card order",
  "line_items[0][price_data][unit_amount]":String(itemSen),
