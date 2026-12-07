@@ -6,7 +6,7 @@ export function isolatedMemberRouter(env:Env,transport:typeof fetch=fetch){
  return async(req:Request)=>{
  if(env("TXV_ISOLATED_ENABLED")!=="true")return unavailable();
  const origin=env("TXV_ISOLATED_ORIGIN");
- if(!origin||!/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin)||new URL(req.url).origin!==origin)return unavailable();
+ if(origin!=="https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app"||new URL(req.url).origin!==origin)return unavailable();
  const config={projectRef:env("TXV_ISOLATED_PROJECT")??"",publicKey:env("TXV_ISOLATED_PUBLIC_KEY")??"",serviceKey:env("TXV_ISOLATED_SERVICE_KEY")??"",enabled:true};
  const path=new URL(req.url).pathname;
  if(req.method==="POST"&&req.headers.get("Origin")!==origin)return Response.json({error:"ORIGIN_REJECTED"},{status:403,headers:{"Cache-Control":"no-store"}});
