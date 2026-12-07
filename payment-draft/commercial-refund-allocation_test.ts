@@ -1,0 +1,6 @@
+import { rewardRefundDelta as delta } from "./commercial-refund-allocation.ts";
+function eq(a:unknown,b:unknown){if(a!==b)throw new Error("Mismatch "+a+" != "+b)}
+Deno.test("half and full refund reverse original rewards exactly",()=>{const a=delta(10000,0,5000,true,true),b=delta(10000,5000,10000,true,true);eq(a.agentReversalSen,63);eq(a.remainingAgentSen,62);eq(a.rewardReversalUnits,5000);eq(b.agentReversalSen,62);eq(b.remainingAgentSen,0);eq(b.remainingRewardUnits,0)});
+Deno.test("split refunds conserve original awards",()=>{for(const agent of [true,false])for(const referral of [true,false]){let a=0,p=0;for(let n=1;n<=10000;n++){const d=delta(10000,n-1,n,agent,referral);a+=d.agentReversalSen;p+=d.rewardReversalUnits;}eq(a,agent?125:0);eq(p,referral?10000:0)}});
+Deno.test("duplicate stale and excessive cumulative refunds rejected",()=>{for(const [a,b] of [[0,0],[5000,5000],[5000,4000],[0,10001],[-1,10],[0,1.5]]){let rejected=false;try{delta(10000,a,b,true,true)}catch{rejected=true}eq(rejected,true)}});
+Deno.test("maximum merchandise amount remains exact",()=>{const d=delta(99999999,0,99999999,true,true);eq(d.agentReversalSen,1250000);eq(d.rewardReversalUnits,99999999);eq(d.remainingAgentSen,0)});
