@@ -1,0 +1,29 @@
+-- Owner-only prototype. Inputs require independently verified refund ingestion.
+begin;
+create function txv_sandbox_business.restore_points_draft(p_order uuid,p_user uuid,p_refund text,p_cumulative bigint,p_cash_delta bigint)
+returns boolean language plpgsql security invoker set search_path=pg_catalog as $fn$
+declare d txv_sandbox_business.point_redemptions%rowtype; b txv_sandbox_business.point_checkout_bindings%rowtype; old txv_sandbox_business.point_refund_restorations%rowtype; prev bigint; delta bigint;
+begin
+ if p_refund is null or p_refund !~ '^re_[A-Za-z0-9]+$' or p_cumulative is null or p_cash_delta is null then raise exception 'INVALID_REFUND'; end if;
+ perform 1 from txv_sandbox_business.users where id=p_user for update;
+ if not found then raise exception 'USER_MISSING'; end if;
+ perform 1 from txv_sandbox_business.orders where id=p_order and user_id=p_user for update;
+ if not found then raise exception 'ORDER_NOT_ELIGIBLE'; end if;
+ select * into strict d from txv_sandbox_business.point_redemptions where order_id=p_order for update;
+ select * into strict b from txv_sandbox_business.point_checkout_bindings where order_id=p_order;
+ if d.user_id is distinct from p_user or d.state<>'consumed' or d.discount_sen<>b.discount_sen then raise exception 'REDEMPTION_MISMATCH'; end if;
+ select * into old from txv_sandbox_business.point_refund_restorations where refund_id=p_refund;
+ if found then
+ if old.order_id=p_order and old.cumulative_merchandise_sen=p_cumulative then return false; end if;
+ raise exception 'REFUND_CONFLICT';
+ end if;
+ select coalesce(max(cumulative_merchandise_sen),0) into prev from txv_sandbox_business.point_refund_restorations where order_id=p_order;
+ if p_cumulative<=prev or p_cumulative>b.merchandise_sen then raise exception 'REFUND_RANGE'; end if;
+ delta:=b.discount_sen*p_cumulative/b.merchandise_sen-b.discount_sen*prev/b.merchandise_sen;
+ if p_cash_delta<>p_cumulative-prev-delta then raise exception 'CASH_REFUND_MISMATCH'; end if;
+ insert into txv_sandbox_business.point_refund_restorations(refund_id,order_id,cumulative_merchandise_sen,restored_sen) values(p_refund,p_order,p_cumulative,delta);
+ return true;
+end $fn$;
+revoke all on function txv_sandbox_business.restore_points_draft(uuid,uuid,text,bigint,bigint) from public,anon,authenticated,service_role;
+-- Balance credit deliberately disabled until verified receipts and policy approval.
+commit;
