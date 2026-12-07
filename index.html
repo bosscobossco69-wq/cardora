@@ -55,7 +55,7 @@ try{setLang(localStorage.getItem('trixovel-language')||'en')}catch{setLang('en')
 const client=window.__txvMemberClient||window.supabase.createClient("https://fdkfquvzbswxocyrhduk.supabase.co","sb_publishable_V99GEROTQ492-d_w2QIoGg_RWx8DqwT",{auth:{storageKey:'cardora-member-v1',flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 window.__txvMemberClient=client;
 let signedIn=false;
-function render(){const zh=document.documentElement.lang.startsWith('zh');for(const el of document.querySelectorAll('a[data-t="openMember"]'))el.textContent=signedIn?(zh?'我的账户 →':'My Account →'):(zh?'登录 →':'Sign In →');for(const el of document.querySelectorAll('a[data-t="join"]'))el.textContent=signedIn?(zh?'会员中心 →':'Member Center →'):(zh?'免费加入 →':'Join Free →');}
+function render(){const zh=document.documentElement.lang.startsWith('zh');for(const el of document.querySelectorAll('a[data-t="openMember"]'))el.textContent=signedIn?(zh?'我的账户 →':'My Account →'):(zh?'登录 →':'Sign In →');for(const el of document.querySelectorAll('a[data-t="join"]'))el.textContent=signedIn?(zh?'会员中心 →':'Member Center →'):(zh?'免费加入 →':'Join Free →');for(const el of document.querySelectorAll('[data-t="stepJoin"]'))el.textContent=signedIn?(zh?'会员中心':'Member Center'):(zh?'抢先加入':'Join Early');}
 client.auth.onAuthStateChange((event,session)=>{const u=session?.user;signedIn=event!=='SIGNED_OUT'&&!!(u&&!u.is_anonymous&&u.email_confirmed_at);render();});
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render();
 })();</script><script defer src="/txv-ai.js"></script><script>
