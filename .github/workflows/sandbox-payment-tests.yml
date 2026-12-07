@@ -62,7 +62,7 @@ jobs:
           end $;
           SQL
           psql -v ON_ERROR_STOP=1 <<'SQL'
-          do $$
+          do $txv$
           begin
             if has_schema_privilege('anon','txv_sandbox_business','USAGE')
               or has_schema_privilege('authenticated','txv_sandbox_business','USAGE')
@@ -70,5 +70,5 @@ jobs:
               or has_schema_privilege('authenticated','txv_isolated_payments_private','USAGE') then
               raise exception 'Isolated schema access leak';
             end if;
-          end $$;
+          end $txv$
           SQL
