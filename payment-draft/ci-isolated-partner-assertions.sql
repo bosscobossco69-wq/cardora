@@ -32,4 +32,19 @@ begin
  if has_function_privilege(r,'txv_sandbox_business.decide_partner_application_draft(uuid,text,text,text)','EXECUTE') or has_table_privilege(r,'txv_sandbox_business.partner_applications','UPDATE') then raise exception 'APPROVAL_ACCESS_LEAK'; end if;
  end loop;
 end $partner$;
+insert into txv_sandbox_business.seller_profiles(id,user_id,status,verification_status) values ('30000000-0000-4000-8000-000000000021','20000000-0000-4000-8000-000000000022','approved','verified');
+insert into txv_sandbox_business.listings(id,status,currency,inventory,price) values ('40000000-0000-4000-8000-000000000021','active','MYR',2,100);
+insert into txv_sandbox_business.listing_details values ('40000000-0000-4000-8000-000000000021','30000000-0000-4000-8000-000000000021',5);
+do $seller$
+declare u uuid:='20000000-0000-4000-8000-000000000022'; a uuid:='10000000-0000-4000-8000-000000000021'; l uuid:='40000000-0000-4000-8000-000000000021'; o uuid:='50000000-0000-4000-8000-000000000022'; o2 uuid:='50000000-0000-4000-8000-000000000023';
+begin
+ perform public.txv_isolated_sandbox_create_order(o,a,l,1);
+ if not exists(select 1 from txv_sandbox_business.orders where id=o) then raise exception 'APPROVED_ORDER_MISSING'; end if;
+ perform txv_sandbox_business.decide_partner_application_draft(u,'seller','suspended','ci_seller_suspend');
+ begin
+ perform public.txv_isolated_sandbox_create_order(o2,a,l,1);
+ raise exception 'SUSPENDED_SELLER_ACCEPTED';
+ exception when raise_exception then if sqlerrm<>'SELLER_NOT_APPROVED' then raise; end if; end;
+ if exists(select 1 from txv_sandbox_business.orders where id=o2) or (select inventory from txv_sandbox_business.listings where id=l)<>1 then raise exception 'SELLER_ROLLBACK_FAILED'; end if;
+end $seller$;
 rollback;
