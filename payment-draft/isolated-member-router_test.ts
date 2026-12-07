@@ -6,6 +6,7 @@ Deno.test("router fails closed for disabled environment, wrong origin and cross-
  const make=(overrides:Record<string,string>={})=>isolatedMemberRouter(k=>({...config,...overrides})[k],transport);
  const cases:[ReturnType<typeof make>,Request,number][]=[
  [make({TXV_ISOLATED_ENABLED:"false"}),new Request(origin+"/api/isolated/member-dashboard"),503],
+ [make({TXV_ISOLATED_ORIGIN:"https://other.vercel.app"}),new Request("https://other.vercel.app/api/isolated/member-dashboard"),503],
  [make(),new Request("https://trixovel.com/api/isolated/member-dashboard"),503],
  [make(),new Request(origin+"/api/isolated/partner-application",{method:"POST",headers:{Origin:"https://other.test"}}),403],
  [make({TXV_ISOLATED_PROJECT:"fdkfquvzbswxocyrhduk"}),new Request(origin+"/api/isolated/member-dashboard"),503],
