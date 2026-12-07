@@ -16,3 +16,26 @@ jobs:
         with:
           deno-version: v2.2.12
       - run: deno test payment-draft/
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: txv_ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: ci_only_password
+      PGDATABASE: txv_ci
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for file in ci-db-fixtures stripe-account-schema sandbox-payment-receipts sandbox-payment-transaction sandbox-payment-rpc sandbox-refund-receipts sandbox-refund-transaction sandbox-fee-refunds sandbox-fee-refund-transaction; do
+            psql -v ON_ERROR_STOP=1 -f "payment-draft/$file.sql"
+          done
+          psql -v ON_ERROR_STOP=1 -f payment-draft/ci-db-assertions.sql
