@@ -7,14 +7,27 @@ do $partner$
 declare u uuid:='20000000-0000-4000-8000-000000000022'; r text;
 begin
  if txv_sandbox_business.partner_approved_draft(u,'agent') then raise exception 'DEFAULT_ALLOW'; end if;
+ update txv_sandbox_business.reward_order_eligibility set refund_pending=false,dispute_pending=false;
+ begin
+ perform txv_sandbox_business.issue_mature_reward('50000000-0000-4000-8000-000000000021');
+ raise exception 'UNAPPROVED_AWARD_ACCEPTED';
+ exception when raise_exception then if sqlerrm<>'AGENT_NOT_APPROVED' then raise; end if; end;
  if not txv_sandbox_business.submit_partner_application_draft(u,'agent') then raise exception 'SUBMIT_FAILED'; end if;
  if txv_sandbox_business.submit_partner_application_draft(u,'agent') then raise exception 'DUPLICATE_APPLICATION'; end if;
  if txv_sandbox_business.partner_approved_draft(u,'agent') then raise exception 'PENDING_ALLOW'; end if;
  if not txv_sandbox_business.decide_partner_application_draft(u,'agent','approved','ci_approval') then raise exception 'APPROVAL_FAILED'; end if;
  if not txv_sandbox_business.partner_approved_draft(u,'agent') or txv_sandbox_business.partner_approved_draft(u,'seller') then raise exception 'ROLE_ISOLATION'; end if;
+ if not txv_sandbox_business.issue_mature_reward('50000000-0000-4000-8000-000000000021') then raise exception 'APPROVED_AWARD_MISSING'; end if;
+ if not txv_sandbox_business.reserve_agent_settlement_draft('60000000-0000-4000-8000-000000000041',u,40) then raise exception 'APPROVED_RESERVE_MISSING'; end if;
  if not txv_sandbox_business.submit_partner_application_draft(u,'seller') then raise exception 'DUAL_APPLICATION_FAILED'; end if;
  if not txv_sandbox_business.decide_partner_application_draft(u,'agent','suspended','ci_suspend') then raise exception 'SUSPEND_FAILED'; end if;
  if txv_sandbox_business.partner_approved_draft(u,'agent') then raise exception 'SUSPENDED_ALLOW'; end if;
+ begin
+ perform txv_sandbox_business.reserve_agent_settlement_draft('60000000-0000-4000-8000-000000000042',u,20);
+ raise exception 'SUSPENDED_RESERVE_ACCEPTED';
+ exception when raise_exception then if sqlerrm<>'AGENT_NOT_APPROVED' then raise; end if; end;
+ if not txv_sandbox_business.decide_partner_application_draft(u,'seller','approved','ci_seller_approval') then raise exception 'SELLER_APPROVAL_FAILED'; end if;
+ if not txv_sandbox_business.partner_approved_draft(u,'seller') then raise exception 'SELLER_APPROVAL_MISSING'; end if;
  foreach r in array array['anon','authenticated','service_role'] loop
  if has_function_privilege(r,'txv_sandbox_business.decide_partner_application_draft(uuid,text,text,text)','EXECUTE') or has_table_privilege(r,'txv_sandbox_business.partner_applications','UPDATE') then raise exception 'APPROVAL_ACCESS_LEAK'; end if;
  end loop;
