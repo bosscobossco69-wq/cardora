@@ -61,15 +61,17 @@ function start(){if(attempted||document.visibilityState!=="visible")return;attem
 document.addEventListener("visibilitychange",start);start();setInterval(()=>{if(attempted)refresh(false)},60000);
 })();
 </script><script>
-(()=>{if(location.origin!=="https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app")return;
+(()=>{if(!["https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app","https://trixovel.com"].includes(location.origin))return;
+const environment=location.origin==="https://trixovel.com"?"production":"preview";
 const seller=document.getElementById("txvVerifiedSellers"),partner=document.getElementById("txvVerifiedPartners");let busy=false;
-async function refresh(){if(busy||document.visibilityState!=="visible")return;busy=true;try{const r=await fetch("https://fdkfquvzbswxocyrhduk.supabase.co/functions/v1/txv-preview-network",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const d=await r.json();if(d.environment!=="preview"||![d.verified_sellers,d.verified_partners].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error();seller.textContent=d.verified_sellers.toLocaleString();partner.textContent=d.verified_partners.toLocaleString();}catch{seller.textContent=partner.textContent="—";}finally{busy=false;}}
+async function refresh(){if(busy||document.visibilityState!=="visible")return;busy=true;try{const r=await fetch("https://fdkfquvzbswxocyrhduk.supabase.co/functions/v1/txv-"+environment+"-network",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const d=await r.json();if(d.environment!==environment||![d.verified_sellers,d.verified_partners].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error();seller.textContent=d.verified_sellers.toLocaleString();partner.textContent=d.verified_partners.toLocaleString();}catch{seller.textContent=partner.textContent="—";}finally{busy=false;}}
 document.addEventListener("visibilitychange",refresh);window.addEventListener("pageshow",refresh);refresh();setInterval(refresh,60000);
 })();
 </script><script>
-(()=>{if(location.origin!=="https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app")return;
+(()=>{if(!["https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app","https://trixovel.com"].includes(location.origin))return;
+const environment=location.origin==="https://trixovel.com"?"production":"preview";
 const label=document.getElementById("txvActiveProgress"),bar=document.getElementById("txvRewardBar");let busy=false;
-async function refresh(){if(busy||document.visibilityState!=="visible")return;busy=true;try{const r=await fetch("https://fdkfquvzbswxocyrhduk.supabase.co/functions/v1/txv-preview-reward-progress",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const d=await r.json();if(d.environment!=="preview"||!Number.isSafeInteger(d.active_sellers)||d.active_sellers<0||d.target_sellers!==100||d.rewards_unlocked!==false)throw Error();label.textContent=d.active_sellers.toLocaleString()+" / 100";bar.value=Math.min(100,d.active_sellers);}catch{label.textContent="— / 100";bar.removeAttribute("value");}finally{busy=false;}}
+async function refresh(){if(busy||document.visibilityState!=="visible")return;busy=true;try{const r=await fetch("https://fdkfquvzbswxocyrhduk.supabase.co/functions/v1/txv-"+environment+"-reward-progress",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const d=await r.json();if(d.environment!==environment||!Number.isSafeInteger(d.active_sellers)||d.active_sellers<0||d.target_sellers!==100||d.rewards_unlocked!==false)throw Error();label.textContent=d.active_sellers.toLocaleString()+" / 100";bar.value=Math.min(100,d.active_sellers);}catch{label.textContent="— / 100";bar.removeAttribute("value");}finally{busy=false;}}
 document.addEventListener("visibilitychange",refresh);window.addEventListener("pageshow",refresh);refresh();setInterval(refresh,60000);
 })();
 </script></body></html>
