@@ -1,0 +1,18 @@
+name: Sandbox payment unit tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [draft/txv-real-auth-20261203]
+    paths: ['payment-draft/**', '.github/workflows/sandbox-payment-tests.yml']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.2.12
+      - run: deno test payment-draft/
