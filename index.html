@@ -52,10 +52,11 @@ for(const id of ['en','zh','ms','th'])document.getElementById(id).addEventListen
 try{setLang(localStorage.getItem('trixovel-language')||'en')}catch{setLang('en')}
 
 </script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script><script defer src="/txv-ai.js"></script><script>
-(()=>{if(location.origin!=="https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app")return;
-const url="https://fdkfquvzbswxocyrhduk.supabase.co/functions/v1/txv-preview-views";
+(()=>{if(!["https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app","https://trixovel.com"].includes(location.origin))return;
+const environment=location.origin==="https://trixovel.com"?"production":"preview";
+const url="https://fdkfquvzbswxocyrhduk.supabase.co/functions/v1/txv-"+environment+"-views";
 const total=document.getElementById("txvTotalViews"),today=document.getElementById("txvTodayViews");let busy=false,attempted=false;
-async function refresh(record){if(busy||document.visibilityState!=="visible")return;busy=true;try{let r=await fetch(url,{method:record?"POST":"GET",cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(10000)});if(!r.ok&&record)r=await fetch(url,{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const d=await r.json();if(d.environment!=="preview"||![d.total_views,d.today_views].every(n=>Number.isSafeInteger(n)&&n>=0)||d.today_views>d.total_views)throw Error();total.textContent=d.total_views.toLocaleString();today.textContent="+"+d.today_views.toLocaleString();}catch{total.textContent="—";today.textContent="—";}finally{busy=false;}}
+async function refresh(record){if(busy||document.visibilityState!=="visible")return;busy=true;try{let r=await fetch(url,{method:record?"POST":"GET",cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(10000)});if(!r.ok&&record)r=await fetch(url,{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const d=await r.json();if(d.environment!==environment||![d.total_views,d.today_views].every(n=>Number.isSafeInteger(n)&&n>=0)||d.today_views>d.total_views)throw Error();total.textContent=d.total_views.toLocaleString();today.textContent="+"+d.today_views.toLocaleString();}catch{total.textContent="—";today.textContent="—";}finally{busy=false;}}
 function start(){if(attempted||document.visibilityState!=="visible")return;attempted=true;refresh(true);}
 document.addEventListener("visibilitychange",start);start();setInterval(()=>{if(attempted)refresh(false)},60000);
 })();
