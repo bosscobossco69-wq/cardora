@@ -52,17 +52,17 @@ jobs:
           test "$(psql -Atc "select count(*) from pg_namespace where nspname in ('txv_sandbox_business','txv_isolated_payments_private')")" = 0
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-atomic.sql
           psql -v ON_ERROR_STOP=1 <<'SQL'
-          do $
+          do $check$
           begin
             begin
               insert into txv_sandbox_business.users(auth_user_id,status,role) values(gen_random_uuid(),'active','user');
               raise exception 'Missing Auth FK';
             exception when foreign_key_violation then null;
             end;
-          end $;
+          end $check$;
           SQL
           psql -v ON_ERROR_STOP=1 <<'SQL'
-          do $txv$
+          do $check$
           begin
             if has_schema_privilege('anon','txv_sandbox_business','USAGE')
               or has_schema_privilege('authenticated','txv_sandbox_business','USAGE')
@@ -70,5 +70,5 @@ jobs:
               or has_schema_privilege('authenticated','txv_isolated_payments_private','USAGE') then
               raise exception 'Isolated schema access leak';
             end if;
-          end $txv$
+          end $check$;
           SQL
