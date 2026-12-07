@@ -39,4 +39,19 @@ returns boolean language sql stable security invoker set search_path=pg_catalog 
 $fn$;
 revoke all on function txv_sandbox_business.submit_partner_application_draft(uuid,text),txv_sandbox_business.decide_partner_application_draft(uuid,text,text,text),txv_sandbox_business.partner_approved_draft(uuid,text) from public,anon,authenticated,service_role;
 -- Trusted admin identity and seller verification integration required before activation.
+-- Enforce approval on new commission awards and settlement reservations.
+create function txv_sandbox_business.enforce_agent_approval_draft()
+returns trigger language plpgsql security invoker set search_path=pg_catalog as $fn$
+declare uid uuid;
+begin
+ uid:=new.agent_user_id;
+ if uid is not null then
+ perform 1 from txv_sandbox_business.users where id=uid for update;
+ if not txv_sandbox_business.partner_approved_draft(uid,'agent') then raise exception 'AGENT_NOT_APPROVED'; end if;
+ end if;
+ return new;
+end $fn$;
+revoke all on function txv_sandbox_business.enforce_agent_approval_draft() from public,anon,authenticated,service_role;
+create trigger require_approved_agent_award before insert on txv_sandbox_business.reward_awards for each row execute function txv_sandbox_business.enforce_agent_approval_draft();
+create trigger require_approved_agent_reservation before insert on txv_sandbox_business.agent_settlements for each row execute function txv_sandbox_business.enforce_agent_approval_draft();
 commit;
