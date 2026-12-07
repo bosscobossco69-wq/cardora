@@ -126,5 +126,12 @@ begin
  if not txv_sandbox_business.restore_points_draft(o,u,'re_test2',10000,4990) then raise exception 'FINAL_RESTORE_MISSING'; end if;
  select sum(restored_units) into n from txv_sandbox_business.point_refund_restorations where order_id=o;
  if n is distinct from 4000::numeric then raise exception 'RESTORE_TOTAL'; end if;
+ select available_sen into n from txv_sandbox_business.point_balance_draft(u);
+ if n is distinct from 25::numeric then raise exception 'RESTORED_BALANCE_MISMATCH'; end if;
+ update txv_sandbox_business.orders set status='sandbox_cancelled' where id=o;
+ begin
+ perform txv_sandbox_business.release_cancelled_points_draft(o,u);
+ raise exception 'UNVERIFIED_CANCEL_ACCEPTED';
+ exception when raise_exception then if sqlerrm<>'DISCOUNT_CHECKOUT_CANCELLATION_UNVERIFIED' then raise; end if; end;
 end $restore$;
 rollback;
