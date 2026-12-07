@@ -66,4 +66,15 @@ begin
 end $fn$;
 revoke all on function txv_sandbox_business.enforce_seller_approval_draft() from public,anon,authenticated,service_role;
 create trigger require_approved_seller_reservation before insert on txv_isolated_payments_private.sandbox_inventory_reservations for each row execute function txv_sandbox_business.enforce_seller_approval_draft();
+-- Read-only member dashboard contract. No runtime grants until isolated deployment.
+create function public.txv_isolated_member_dashboard(p_auth_user uuid)
+returns jsonb language plpgsql stable security invoker set search_path=pg_catalog as $fn$
+declare uid uuid; result jsonb;
+begin
+ select id into strict uid from txv_sandbox_business.users where auth_user_id=p_auth_user and status='active';
+ select jsonb_build_object('sellerStatus',coalesce((select status from txv_sandbox_business.partner_applications where user_id=uid and kind='seller'),'not_applied'),'agentStatus',coalesce((select status from txv_sandbox_business.partner_applications where user_id=uid and kind='agent'),'not_applied'),'points',to_jsonb(p),'commission',to_jsonb(a)) into result
+ from txv_sandbox_business.point_balance_draft(uid) p cross join txv_sandbox_business.agent_settlement_totals_draft(uid) a;
+ return result;
+end $fn$;
+revoke all on function public.txv_isolated_member_dashboard(uuid) from public,anon,authenticated,service_role;
 commit;
