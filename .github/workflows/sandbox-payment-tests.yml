@@ -40,3 +40,4 @@ jobs:
           done
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-db-assertions.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-inventory-assertions.sql
+          bash payment-draft/ci-inventory-concurrency.sh
