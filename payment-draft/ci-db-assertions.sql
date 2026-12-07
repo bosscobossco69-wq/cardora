@@ -24,3 +24,20 @@ begin
  if has_table_privilege('authenticated','txv_payments_private.sandbox_payment_receipts','INSERT') then raise exception 'public receipt write'; end if;
  if has_function_privilege('service_role','txv_payments_private.record_sandbox_refund(uuid,text,text,text,text,bigint,bigint)','EXECUTE') then raise exception 'refund prematurely enabled'; end if;
 end $$;
+
+insert into public.orders values ('00000000-0000-4000-8000-000000000003');
+set role service_role;
+do $$
+begin
+ if public.txv_sandbox_checkout_bind('00000000-0000-4000-8000-000000000003','acct_Test','cs_test_Three',10000,0,false)<>'bound' then raise exception 'bind failed'; end if;
+ if public.txv_sandbox_checkout_bind('00000000-0000-4000-8000-000000000003','acct_Test','cs_test_Three',10000,0,false)<>'already_bound' then raise exception 'replay failed'; end if;
+ begin
+ perform public.txv_sandbox_checkout_bind('00000000-0000-4000-8000-000000000003','acct_Test','cs_test_Three',9999,0,false);
+ raise exception 'unexpected acceptance';
+ exception when raise_exception then if sqlerrm<>'BINDING_CONFLICT' then raise; end if;
+ end;
+end $$;
+reset role;
+do $$ begin
+ if has_function_privilege('anon','public.txv_sandbox_checkout_bind(uuid,text,text,bigint,bigint,boolean)','EXECUTE') or has_function_privilege('authenticated','public.txv_sandbox_checkout_bind(uuid,text,text,bigint,bigint,boolean)','EXECUTE') then raise exception 'public binding access'; end if;
+end $$;
