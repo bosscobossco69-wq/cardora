@@ -75,5 +75,14 @@ begin
  exception when raise_exception then if sqlerrm<>'SETTLEMENT_CONFLICT' then raise; end if; end;
  select * into b from txv_sandbox_business.agent_settlement_totals_draft(u);
  if b.unallocated_sen is distinct from 22::numeric or b.reserved_sen is distinct from 40::numeric then raise exception 'BALANCE_MISMATCH'; end if;
+ if not txv_sandbox_business.reconcile_agent_settlement_draft(s,u,40,'sandbox_paid_41',true) then raise exception 'PAID_MISSING'; end if;
+ if txv_sandbox_business.reconcile_agent_settlement_draft(s,u,40,'sandbox_paid_41',true) then raise exception 'PAID_REPLAY'; end if;
+ if not txv_sandbox_business.reserve_agent_settlement_draft(s2,u,22) then raise exception 'SECOND_RESERVE'; end if;
+ if not txv_sandbox_business.reconcile_agent_settlement_draft(s2,u,22,'sandbox_cancel_42',false) then raise exception 'RELEASE_MISSING'; end if;
+ select * into b from txv_sandbox_business.agent_settlement_totals_draft(u);
+ if b.paid_sen<>40 or b.reserved_sen<>0 or b.unallocated_sen<>22 then raise exception 'FINAL_BALANCE'; end if;
+ foreach r in array array['anon','authenticated','service_role'] loop
+ if has_function_privilege(r,'txv_sandbox_business.reconcile_agent_settlement_draft(uuid,uuid,bigint,text,boolean)','EXECUTE') then raise exception 'RECONCILE_ACCESS_LEAK'; end if;
+ end loop;
 end $reserve$;
 rollback;
