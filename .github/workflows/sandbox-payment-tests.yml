@@ -102,10 +102,12 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-partner-applications.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-partner-assertions.sql
       - name: Verify local database backup and restore
+        env:
+          TXV_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-checkout-context.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-checkout-context.sql
-          pg_dump -Fc -f /tmp/txv-ci.dump txv_ci
+          docker exec -e PGPASSWORD "$TXV_POSTGRES_CONTAINER" pg_dump -h localhost -U "$PGUSER" -Fc "$PGDATABASE" > /tmp/txv-ci.dump
           createdb txv_ci_restore
-          pg_restore --single-transaction --exit-on-error -d txv_ci_restore /tmp/txv-ci.dump
+          docker exec -i -e PGPASSWORD "$TXV_POSTGRES_CONTAINER" pg_restore -h localhost -U "$PGUSER" --single-transaction --exit-on-error -d txv_ci_restore < /tmp/txv-ci.dump
           psql -d txv_ci_restore -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-checkout-context.sql
