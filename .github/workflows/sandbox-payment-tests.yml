@@ -35,7 +35,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for file in ci-db-fixtures stripe-account-schema sandbox-payment-receipts sandbox-payment-transaction sandbox-payment-rpc sandbox-refund-receipts sandbox-refund-transaction sandbox-fee-refunds sandbox-fee-refund-transaction sandbox-checkout-bind; do
+          for file in ci-db-fixtures stripe-account-schema sandbox-payment-receipts sandbox-payment-transaction sandbox-payment-rpc sandbox-refund-receipts sandbox-refund-transaction sandbox-fee-refunds sandbox-fee-refund-transaction sandbox-checkout-bind sandbox-inventory-reservation; do
             psql -v ON_ERROR_STOP=1 -f "payment-draft/$file.sql"
           done
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-db-assertions.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/ci-inventory-assertions.sql
