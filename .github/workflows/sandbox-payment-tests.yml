@@ -44,3 +44,4 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-inventory-release-assertions.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/sandbox-checkout-bind-hardening.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-checkout-hardening-assertions.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/sandbox-checkout-preflight.sql
