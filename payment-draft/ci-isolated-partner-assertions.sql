@@ -47,4 +47,15 @@ begin
  exception when raise_exception then if sqlerrm<>'SELLER_NOT_APPROVED' then raise; end if; end;
  if exists(select 1 from txv_sandbox_business.orders where id=o2) or (select inventory from txv_sandbox_business.listings where id=l)<>1 then raise exception 'SELLER_ROLLBACK_FAILED'; end if;
 end $seller$;
+do $dashboard$
+declare d jsonb; r text;
+begin
+ d:=public.txv_isolated_member_dashboard('10000000-0000-4000-8000-000000000022');
+ if d->>'sellerStatus' is distinct from 'suspended' or d->>'agentStatus' is distinct from 'suspended' or (d->'commission'->>'reserved_sen')::numeric is distinct from 40::numeric then raise exception 'DASHBOARD_MISMATCH'; end if;
+ d:=public.txv_isolated_member_dashboard('10000000-0000-4000-8000-000000000021');
+ if d->>'agentStatus' is distinct from 'not_applied' or (d->'commission'->>'reserved_sen')::numeric is distinct from 0::numeric then raise exception 'DASHBOARD_CROSS_USER'; end if;
+ foreach r in array array['anon','authenticated','service_role'] loop
+ if has_function_privilege(r,'public.txv_isolated_member_dashboard(uuid)','EXECUTE') then raise exception 'DASHBOARD_ACCESS_LEAK'; end if;
+ end loop;
+end $dashboard$;
 rollback;
