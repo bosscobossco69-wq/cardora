@@ -25,5 +25,38 @@ begin
  return true;
 end $fn$;
 revoke all on function txv_sandbox_business.restore_points_draft(uuid,uuid,text,bigint,bigint) from public,anon,authenticated,service_role;
--- Balance credit deliberately disabled until verified receipts and policy approval.
+-- Owner-only sandbox balance integration; no runtime grants.
+create or replace function txv_sandbox_business.point_balance_draft(p_user_id uuid)
+returns table(net_earned_units numeric,reserved_units numeric,consumed_units numeric,available_sen numeric,deficit_units numeric)
+language sql stable security invoker set search_path=pg_catalog as $fn$
+ with e as (select referral_net_units as earned from txv_sandbox_business.reward_earned_totals(p_user_id)),
+ d as (select coalesce(sum(point_units) filter(where state='reserved'),0) as reserved,
+ coalesce(sum(point_units) filter(where state='consumed'),0) as consumed
+ from txv_sandbox_business.point_redemptions where user_id=p_user_id),
+ r as (select coalesce(sum(x.restored_units),0) as restored from txv_sandbox_business.point_refund_restorations x join txv_sandbox_business.point_redemptions p on p.order_id=x.order_id where p.user_id=p_user_id and p.state='consumed')
+ select earned,reserved,consumed-restored,greatest(0,floor((earned-reserved-consumed+restored)/200)),greatest(0,reserved+consumed-earned-restored) from e cross join d cross join r;
+$fn$;
+revoke all on function txv_sandbox_business.point_balance_draft(uuid) from public,anon,authenticated,service_role;
+
+create or replace function txv_sandbox_business.release_cancelled_points_draft(p_order uuid,p_user uuid)
+returns boolean language plpgsql security invoker set search_path=pg_catalog as $fn$
+declare o txv_sandbox_business.orders%rowtype;
+d txv_sandbox_business.point_redemptions%rowtype;
+begin
+ perform 1 from txv_sandbox_business.users where id=p_user for update;
+ if not found then raise exception 'USER_MISSING'; end if;
+ select * into o from txv_sandbox_business.orders where id=p_order for update;
+ if not found or o.user_id is distinct from p_user or o.status is distinct from 'sandbox_cancelled' then raise exception 'ORDER_NOT_CANCELLED'; end if;
+ if exists(select 1 from txv_isolated_payments_private.sandbox_payment_receipts where order_id=p_order) or exists(select 1 from txv_isolated_payments_private.sandbox_checkout_bindings where order_id=p_order and status<>'cancelled') then raise exception 'PAYMENT_NOT_CANCELLED'; end if;
+ if exists(select 1 from txv_sandbox_business.point_checkout_bindings where order_id=p_order) then raise exception 'DISCOUNT_CHECKOUT_CANCELLATION_UNVERIFIED'; end if;
+ select * into d from txv_sandbox_business.point_redemptions where order_id=p_order for update;
+ if not found then return false; end if;
+ if d.user_id is distinct from p_user then raise exception 'REDEMPTION_OWNER_MISMATCH'; end if;
+ if d.state='released' then return false; end if;
+ if d.state<>'reserved' then raise exception 'REDEMPTION_NOT_RESERVED'; end if;
+ update txv_sandbox_business.point_redemptions set state='released' where order_id=p_order;
+ return true;
+end $fn$;
+revoke all on function txv_sandbox_business.release_cancelled_points_draft(uuid,uuid) from public,anon,authenticated,service_role;
+
 commit;
