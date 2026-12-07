@@ -58,4 +58,11 @@ begin
  if has_function_privilege(r,'public.txv_isolated_member_dashboard(uuid)','EXECUTE') then raise exception 'DASHBOARD_ACCESS_LEAK'; end if;
  end loop;
 end $dashboard$;
+do $application$
+begin
+ if not public.txv_isolated_submit_partner('10000000-0000-4000-8000-000000000021','seller') then raise exception 'APPLICATION_MISSING'; end if;
+ if public.txv_isolated_submit_partner('10000000-0000-4000-8000-000000000021','seller') then raise exception 'APPLICATION_REPLAY'; end if;
+ if public.txv_isolated_member_dashboard('10000000-0000-4000-8000-000000000021')->>'sellerStatus' is distinct from 'pending' then raise exception 'APPLICATION_STATUS_MISMATCH'; end if;
+ if has_function_privilege('authenticated','public.txv_isolated_submit_partner(uuid,text)','EXECUTE') or has_function_privilege('service_role','public.txv_isolated_submit_partner(uuid,text)','EXECUTE') or has_function_privilege('anon','public.txv_isolated_submit_partner(uuid,text)','EXECUTE') then raise exception 'APPLICATION_ACCESS_LEAK'; end if;
+end $application$;
 rollback;
