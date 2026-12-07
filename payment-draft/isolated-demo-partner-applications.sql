@@ -54,4 +54,16 @@ end $fn$;
 revoke all on function txv_sandbox_business.enforce_agent_approval_draft() from public,anon,authenticated,service_role;
 create trigger require_approved_agent_award before insert on txv_sandbox_business.reward_awards for each row execute function txv_sandbox_business.enforce_agent_approval_draft();
 create trigger require_approved_agent_reservation before insert on txv_sandbox_business.agent_settlements for each row execute function txv_sandbox_business.enforce_agent_approval_draft();
+-- Block new inventory reservations for unapproved sellers, including direct RPC calls.
+create function txv_sandbox_business.enforce_seller_approval_draft()
+returns trigger language plpgsql security invoker set search_path=pg_catalog as $fn$
+declare uid uuid;
+begin
+ select user_id into strict uid from txv_sandbox_business.seller_profiles where id=new.seller_profile_id;
+ perform 1 from txv_sandbox_business.users where id=uid for update;
+ if not txv_sandbox_business.partner_approved_draft(uid,'seller') then raise exception 'SELLER_NOT_APPROVED'; end if;
+ return new;
+end $fn$;
+revoke all on function txv_sandbox_business.enforce_seller_approval_draft() from public,anon,authenticated,service_role;
+create trigger require_approved_seller_reservation before insert on txv_isolated_payments_private.sandbox_inventory_reservations for each row execute function txv_sandbox_business.enforce_seller_approval_draft();
 commit;
