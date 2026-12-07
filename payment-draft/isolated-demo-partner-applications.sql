@@ -77,4 +77,14 @@ begin
  return result;
 end $fn$;
 revoke all on function public.txv_isolated_member_dashboard(uuid) from public,anon,authenticated,service_role;
+-- Auth identity mapping for application submission; caller must verify token.
+create function public.txv_isolated_submit_partner(p_auth_user uuid,p_kind text)
+returns boolean language plpgsql security invoker set search_path=pg_catalog as $fn$
+declare uid uuid;
+begin
+ if p_kind is null or p_kind not in ('seller','agent') then raise exception 'INVALID_KIND'; end if;
+ select id into strict uid from txv_sandbox_business.users where auth_user_id=p_auth_user and status='active';
+ return txv_sandbox_business.submit_partner_application_draft(uid,p_kind);
+end $fn$;
+revoke all on function public.txv_isolated_submit_partner(uuid,text) from public,anon,authenticated,service_role;
 commit;
