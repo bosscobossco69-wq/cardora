@@ -1,4 +1,4 @@
-import {isolatedMemberRouter} from "../../payment-draft/isolated-member-router.ts";
+import {isolatedMemberRouter} from "./isolated-member-router.ts";
 
 const handler = isolatedMemberRouter(name => process.env[name]);
 
