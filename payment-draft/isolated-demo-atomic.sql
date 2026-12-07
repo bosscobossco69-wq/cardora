@@ -1,5 +1,4 @@
--- Sandbox only: atomic migration. Never apply to production.
--- Generated from reviewed isolated bootstrap and payment drafts.
+-- Sandbox only. Never apply to production.
 BEGIN;
 -- Draft: dedicated sandbox schema, no changes to existing public business tables.
 -- Existing payment RPCs must be adapted to this schema before deployment.
@@ -23,6 +22,7 @@ revoke all on all tables in schema txv_sandbox_business from public,anon,authent
 grant select,update on txv_sandbox_business.users,txv_sandbox_business.orders,txv_sandbox_business.listings,txv_sandbox_business.listing_details,txv_sandbox_business.seller_profiles to service_role;
 grant select on txv_sandbox_business.order_items to service_role;
 
+
 -- Generated isolated sandbox draft. Requires isolated-demo-bootstrap.sql first.
 -- Never execute on production. Review RPC name collisions before installation.
 -- Source: stripe-account-schema.sql
@@ -44,6 +44,8 @@ alter table txv_isolated_payments_private.stripe_seller_accounts enable row leve
 revoke all on txv_isolated_payments_private.stripe_seller_accounts from public, anon, authenticated;
 grant select, insert on txv_isolated_payments_private.stripe_seller_accounts to service_role;
 -- No public API exposure; trusted backend database connection required.
+
+
 
 -- Source: sandbox-payment-receipts.sql
 -- REVIEW ONLY: sandbox payment receipts. Do not apply automatically.
@@ -73,6 +75,8 @@ grant usage on schema txv_isolated_payments_private to service_role;
 grant select, insert on txv_isolated_payments_private.sandbox_payment_receipts to service_role;
 -- Receipt insert and order transition must be atomic in a future trusted transaction.
 -- Never credit wallets or treat this receipt as payout authorization.
+
+
 
 -- Source: sandbox-payment-transaction.sql
 -- REVIEW ONLY. Isolated sandbox order binding; no public order status changes.
@@ -114,6 +118,8 @@ end; $$;
 revoke all on function txv_isolated_payments_private.record_sandbox_payment(uuid,text,text,text,text,bigint) from public,anon,authenticated;
 grant execute on function txv_isolated_payments_private.record_sandbox_payment(uuid,text,text,text,text,bigint) to service_role;
 
+
+
 -- Source: sandbox-payment-rpc.sql
 -- REVIEW ONLY. Apply after sandbox-payment-transaction.sql in an isolated test database.
 
@@ -135,6 +141,8 @@ revoke all on function public.txv_isolated_sandbox_payment_record(uuid,text,text
 grant execute on function public.txv_isolated_sandbox_payment_record(uuid,text,text,text,text,bigint) to service_role;
 -- Verify actual grants, schema exposure and RLS in isolated test DB before use.
 -- Only verified server webhook may invoke the recording wrapper.
+
+
 
 -- Source: sandbox-refund-receipts.sql
 -- REVIEW ONLY: refund reconciliation design, not an executable refund endpoint.
@@ -158,6 +166,8 @@ grant select on txv_isolated_payments_private.sandbox_refund_receipts to service
 -- reconcile actual Stripe application fee refunds, cap cumulative refunds at original
 -- payment and fee, and deduplicate both refund and event IDs.
 -- Agent reversal policy for partial refunds requires approval; no payout or wallet credit.
+
+
 
 -- Source: sandbox-refund-transaction.sql
 -- REVIEW ONLY. Record verified refund snapshots, not refund requests.
@@ -188,6 +198,8 @@ revoke all on function txv_isolated_payments_private.record_sandbox_refund(uuid,
 -- Intentionally disabled: fee refund reconciliation and verified Stripe refund adapter
 -- must be completed before granting execution or insert permissions.
 
+
+
 -- Source: sandbox-fee-refunds.sql
 -- REVIEW ONLY. Separate application-fee refund receipts from customer refunds.
 
@@ -204,6 +216,8 @@ grant select on txv_isolated_payments_private.sandbox_fee_refunds to service_rol
 -- No write until Stripe application fee is independently bound to the original charge.
 -- Future writer must lock original receipt and cap combined fee refunds at original fee.
 -- Agent balances remain frozen pending approved reversal policy.
+
+
 
 -- Source: sandbox-fee-refund-transaction.sql
 -- REVIEW ONLY. No execution grants.
@@ -237,6 +251,8 @@ revoke all on function txv_isolated_payments_private.record_sandbox_fee_refund(u
 -- Enable only after server verifies Stripe fee, original charge, account, currency and sandbox mode.
 -- No agent payout or reversal authorized by this transaction.
 
+
+
 -- Source: sandbox-checkout-bind.sql
 -- Isolated sandbox migration only. Caller must authenticate buyer and reserve order first.
 
@@ -255,6 +271,8 @@ begin
 end $$;
 revoke all on function public.txv_isolated_sandbox_checkout_bind(uuid,text,text,bigint,bigint,boolean) from public,anon,authenticated;
 grant execute on function public.txv_isolated_sandbox_checkout_bind(uuid,text,text,bigint,bigint,boolean) to service_role;
+
+
 
 -- Source: sandbox-inventory-reservation.sql
 -- Sandbox only. Service caller must verify confirmed nonanonymous auth user.
@@ -310,6 +328,8 @@ end $$;
 revoke all on function public.txv_isolated_sandbox_reserve_inventory(uuid,uuid,uuid,integer) from public,anon,authenticated;
 grant execute on function public.txv_isolated_sandbox_reserve_inventory(uuid,uuid,uuid,integer) to service_role;
 
+
+
 -- Source: sandbox-inventory-release.sql
 -- Sandbox only. Keep RPC disabled until trusted Stripe expiry verification is wired.
 
@@ -342,6 +362,8 @@ begin
 end $$;
 revoke all on function txv_isolated_payments_private.release_sandbox_inventory(uuid,text,text) from public,anon,authenticated,service_role;
 
+
+
 -- Source: sandbox-checkout-bind-hardening.sql
 -- Apply after inventory reservation migration in isolated sandbox only.
 
@@ -371,6 +393,8 @@ end $$;
 revoke all on function public.txv_isolated_sandbox_checkout_bind(uuid,text,text,bigint,bigint,boolean) from public,anon,authenticated;
 grant execute on function public.txv_isolated_sandbox_checkout_bind(uuid,text,text,bigint,bigint,boolean) to service_role;
 
+
+
 -- Source: sandbox-checkout-preflight.sql
 -- Draft only. Apply after reservation and hardened binding migrations in isolated CI.
 
@@ -391,5 +415,14 @@ begin
 end $$;
 revoke all on function public.txv_isolated_sandbox_checkout_preflight(uuid,uuid,text,bigint,bigint,boolean) from public,anon,authenticated;
 grant execute on function public.txv_isolated_sandbox_checkout_preflight(uuid,uuid,text,bigint,bigint,boolean) to service_role;
+
+
+-- Apply only after isolated-demo-bootstrap.sql and isolated-demo-payment.sql.
+-- Include in the same outer transaction as both scripts (strip their transaction delimiters).
+-- Requires real Supabase Auth; CI must provide a disposable auth.users fixture.
+alter table txv_sandbox_business.users
+ add constraint txv_isolated_auth_user_fk foreign key(auth_user_id)
+ references auth.users(id) on delete restrict;
+-- No direct authenticated writes. Identity provisioning remains server-only.
 
 COMMIT;
