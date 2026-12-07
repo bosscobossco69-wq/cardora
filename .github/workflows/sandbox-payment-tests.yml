@@ -86,3 +86,5 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-point-assertions.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-point-reserve.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-point-reserve-assertions.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-point-release.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-point-release-assertions.sql
