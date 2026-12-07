@@ -72,3 +72,5 @@ jobs:
             end if;
           end $check$;
           SQL
+          psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-order-create.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-order-assertions.sql
