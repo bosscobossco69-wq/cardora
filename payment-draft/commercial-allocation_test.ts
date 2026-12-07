@@ -1,0 +1,7 @@
+import { quoteCommercialAllocation as quote } from "./commercial-allocation.ts";
+function eq(a:unknown,b:unknown){if(a!==b)throw new Error("Allocation mismatch: "+a+" != "+b)}
+Deno.test("RM100 all rewards",()=>{const q=quote(10000,0,true,true);eq(q.platformFee,500);eq(q.agentFee,125);eq(q.rewardPointUnits,10000);eq(q.platformRetainedUnits,65000);eq(q.sellerBeforeProcessingFees,9500)});
+Deno.test("all eligibility combinations exclude shipping",()=>{for(const a of [false,true])for(const r of [false,true]){const q=quote(10000,800,a,r);eq(q.total,10800);eq(q.platformFee,500);eq(q.agentFee,a?125:0);eq(q.rewardPointUnits,r?10000:0);eq(q.platformRetainedUnits,(500-(a?125:0))*200-(r?10000:0));eq(q.sellerBeforeProcessingFees,10300)}});
+Deno.test("fractional reward liability stays exact",()=>{const q=quote(199,0,true,true);eq(q.rewardPointUnits,199);eq(q.platformRetainedUnits,1201)});
+Deno.test("invalid and unfunded allocations fail closed",()=>{for(const args of [[0,0,true,true],[1,0,false,true],[10000,-1,true,true],[10000,0,true,"yes"]] as unknown[][]){let rejected=false;try{quote(...args as [number,number,boolean,boolean])}catch{rejected=true}eq(rejected,true)}});
+Deno.test("conservation across merchandise amounts",()=>{for(let n=200;n<=10000;n++){const q=quote(n,37,true,true);eq(q.sellerBeforeProcessingFees*200+q.agentFee*200+q.rewardPointUnits+q.platformRetainedUnits,q.total*200)}});
