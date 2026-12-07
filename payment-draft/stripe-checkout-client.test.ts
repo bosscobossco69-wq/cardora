@@ -6,7 +6,7 @@ function assert(v:unknown){if(!v)throw Error("ASSERTION_FAILED");}
 async function reject(fn:()=>Promise<unknown>,expected:string){try{await fn();}catch(e){assert(e instanceof Error&&e.message===expected);return;}throw Error("EXPECTED_REJECTION");}
 function mock(patch:Record<string,unknown>={},platform=config.platformAccountId){
  const calls:string[]=[];
- const transport:typeof fetch=async(input,init)=>{calls.push(String(input));if(calls.length===1)return Response.json({id:platform});assert(init?.method==="POST");assert(new Headers(init.headers).get("Stripe-Account")==="acct_Test");return Response.json({...session,...patch});};
+ const transport:typeof fetch=async(input,init)=>{calls.push(String(input));if(calls.length===1)return Response.json({id:platform});assert(init?.method==="POST");assert(new Headers(init?.headers).get("Stripe-Account")==="acct_Test");return Response.json({...session,...patch});};
  return {calls,transport};
 }
 Deno.test("sandbox checkout validated",async()=>{const m=mock();const r=await createSandboxCheckout(config,order,m.transport);assert(r.sessionId===session.id&&r.quote.platformFee===500&&m.calls.length===2);});
