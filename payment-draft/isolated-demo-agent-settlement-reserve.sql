@@ -25,20 +25,7 @@ create function txv_sandbox_business.reconcile_agent_settlement_draft(p_id uuid,
 returns boolean language plpgsql security invoker set search_path=pg_catalog as $fn$
 declare s txv_sandbox_business.agent_settlements%rowtype; target text;
 begin
- if p_paid is null or p_amount is null or p_reference is null or p_reference !~ '^sandbox_[A-Za-z0-9_]+ raise exception 'INVALID_SETTLEMENT_RECEIPT'; end if;
- perform 1 from txv_sandbox_business.users where id=p_user for update;
- if not found then raise exception 'USER_MISSING'; end if;
- select * into strict s from txv_sandbox_business.agent_settlements where id=p_id for update;
- if s.agent_user_id is distinct from p_user or s.amount_sen<>p_amount then raise exception 'SETTLEMENT_RECEIPT_MISMATCH'; end if;
- target:=case when p_paid then 'paid' else 'released' end;
- if s.state=target and s.external_reference=p_reference then return false; end if;
- if s.state<>'reserved' then raise exception 'SETTLEMENT_FINALIZED'; end if;
- update txv_sandbox_business.agent_settlements set state=target,external_reference=p_reference where id=p_id;
- return true;
-end $fn$;
-revoke all on function txv_sandbox_business.reconcile_agent_settlement_draft(uuid,uuid,bigint,text,boolean) from public,anon,authenticated,service_role;
-commit;
- then raise exception 'INVALID_SETTLEMENT_RECEIPT'; end if;
+ if p_paid is null or p_amount is null or p_reference is null or p_reference !~ '^sandbox_[A-Za-z0-9_]+$' then raise exception 'INVALID_SETTLEMENT_RECEIPT'; end if;
  perform 1 from txv_sandbox_business.users where id=p_user for update;
  if not found then raise exception 'USER_MISSING'; end if;
  select * into strict s from txv_sandbox_business.agent_settlements where id=p_id for update;
