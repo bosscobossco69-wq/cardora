@@ -1,3 +1,4 @@
+import {isolatedSellerService} from "./isolated-seller-adapter.ts";
 import {verifyIsolatedBuyer} from "./isolated-demo-auth.ts";
 import {isolatedSandboxCheckoutBinder,isolatedSandboxCheckoutPreflight} from "./isolated-demo-rpc-adapters.ts";
 import {prepareSandboxCheckout} from "./sandbox-checkout-orchestrator.ts";
@@ -43,18 +44,8 @@ export function isolatedCheckoutHandler(
    const id=order.accountId;
    if(typeof id!=="string"||!/^acct_[A-Za-z0-9]+$/.test(id)||!Number.isSafeInteger(order.itemSen)||!Number.isSafeInteger(order.shippingSen))
     throw Error("CONTEXT_INVALID");
-   const accountResponse=await transport("https://api.stripe.com/v1/accounts/"+id,{
-    headers:{Authorization:"Bearer "+config.restrictedKey},redirect:"error",signal:AbortSignal.timeout(10000)
-   });
-   if(!accountResponse.ok)throw Error("SELLER_ACCOUNT_UNAVAILABLE");
-   const account=await accountResponse.json();
-   if(account.object!=="account"||account.id!==id||account.charges_enabled!==true)
-    return reply({error:"SELLER_NOT_READY"},409);
-   const seller={
-    accountId:id,userStatus:order.userStatus,sellerStatus:order.sellerStatus,
-    verificationStatus:order.verificationStatus,country:order.country,accountCountry:account.country,
-    livemode:false,cardPaymentsStatus:account.capabilities?.card_payments,payoutsEnabled:account.payouts_enabled===true
-   };
+   const seller=await isolatedSellerService({projectUrl:"https://"+sandbox+".supabase.co",serviceKey:config.serviceKey,restrictedKey:config.restrictedKey,platformAccountId},transport)(orderId,auth);
+   if(seller.accountId!==id)throw Error("SELLER_CONTEXT_MISMATCH");
    const checkout=await prepareSandboxCheckout({restrictedKey:config.restrictedKey,platformAccountId},
     {id:orderId,itemSen:order.itemSen,shippingSen:order.shippingSen,seller,agentEligible:false},auth,preflight,bind,transport);
    return reply(checkout,200);
