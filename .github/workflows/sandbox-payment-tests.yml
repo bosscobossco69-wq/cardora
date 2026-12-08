@@ -120,5 +120,7 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-expiry-rpc.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-unattempted-release.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-recovery-assertions.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-recovery-cutover.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-recovery-cutover.sql
       - name: Verify concurrent payment replay
         run: bash payment-draft/ci-isolated-payment-concurrency.sh
