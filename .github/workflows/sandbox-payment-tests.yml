@@ -107,6 +107,25 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-point-restore-assertions.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-partner-applications.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-partner-assertions.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-partner-read-permissions.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          begin;
+          set local role service_role;
+          do $check$
+          begin
+            if txv_sandbox_business.partner_approved_draft('00000000-0000-0000-0000-000000000000'::uuid,'seller') then
+              raise exception 'Unknown seller approved';
+            end if;
+            if has_function_privilege(current_user,'txv_sandbox_business.decide_partner_application_draft(uuid,text,text,text)','execute')
+              or has_any_column_privilege(current_user,'txv_sandbox_business.partner_applications','UPDATE')
+              or has_any_column_privilege(current_user,'txv_sandbox_business.partner_applications','INSERT')
+              or has_table_privilege(current_user,'txv_sandbox_business.partner_applications','DELETE')
+              or has_column_privilege(current_user,'txv_sandbox_business.partner_applications','decision_reference','SELECT') then
+              raise exception 'Partner approval privilege leak';
+            end if;
+          end $check$;
+          rollback;
+          SQL
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-payment-sync.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-payment-sync.sql
       - name: Verify local database backup and restore
