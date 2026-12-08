@@ -51,7 +51,9 @@ function isolatedSandboxCheckoutPreflight(config, transport = fetch) {
   const ref = config.projectRef;
   if (!/^[a-z0-9]{20}$/.test(ref) || ref !== "crqqockaetgacddxkqpb" || ref !== config.approvedSandboxRef || !config.serviceKey) throw Error("ISOLATED_DATABASE_REQUIRED");
   return async (input) => {
-    const response = await transport("https://" + ref + ".supabase.co/rest/v1/rpc/txv_isolated_sandbox_checkout_preflight", { method: "POST", headers: { apikey: config.serviceKey, Authorization: "Bearer " + config.serviceKey, "Content-Type": "application/json" }, body: JSON.stringify(input), redirect: "error", signal: AbortSignal.timeout(1e4) });
+    if (input.p_agent !== false) throw Error("AGENT_ATTRIBUTION_NOT_READY");
+    const { p_agent: _agent, ...attempt } = input;
+    const response = await transport("https://" + ref + ".supabase.co/rest/v1/rpc/txv_isolated_sandbox_begin_attempt", { method: "POST", headers: { apikey: config.serviceKey, Authorization: "Bearer " + config.serviceKey, "Content-Type": "application/json" }, body: JSON.stringify(attempt), redirect: "error", signal: AbortSignal.timeout(1e4) });
     if (!response.ok) throw Error("CHECKOUT_PREFLIGHT_RPC_FAILED");
     if (await response.json() !== "eligible") throw Error("CHECKOUT_PREFLIGHT_RPC_INVALID");
     return "eligible";
