@@ -2,7 +2,7 @@ import {processSandboxWebhook} from "./sandbox-webhook-handler.ts";
 import type {ExpectedCheckout} from "./checkout-event-policy.ts";
 // Server-only adapter. Supply trusted project URL and service credential from environment.
 export function sandboxWebhookAdapter(projectUrl:string,serviceKey:string,webhookSecret:string){
- if(!/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(projectUrl)||projectUrl==="https://fdkfquvzbswxocyrhduk.supabase.co"||!serviceKey||!webhookSecret.startsWith("whsec_"))throw Error("INVALID_CONFIG");
+ if(projectUrl!=="https://crqqockaetgacddxkqpb.supabase.co"||!serviceKey||!webhookSecret.startsWith("whsec_"))throw Error("INVALID_CONFIG");
  async function rpc(name:"txv_sandbox_checkout_lookup"|"txv_sandbox_payment_record",args:Record<string,unknown>){
  const res=await fetch(projectUrl+"/rest/v1/rpc/"+name,{method:"POST",redirect:"error",headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},body:JSON.stringify(args),signal:AbortSignal.timeout(10000)});
  if(!res.ok)throw Error("DATABASE_RPC_FAILED");
