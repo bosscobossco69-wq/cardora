@@ -9,6 +9,8 @@ begin
  insert into txv_sandbox_business.seller_profiles values(sp,seller,'approved','verified');
  insert into txv_sandbox_business.listings values(listing,'active','MYR',10,100);
  insert into txv_sandbox_business.listing_details values(listing,sp,5);
+ if not txv_sandbox_business.submit_partner_application_draft(seller,'seller') then raise exception 'FIXTURE_APPLICATION_FAILED'; end if;
+ if not txv_sandbox_business.decide_partner_application_draft(seller,'seller','approved','ci_recovery') then raise exception 'FIXTURE_APPROVAL_FAILED'; end if;
  perform public.txv_isolated_sandbox_create_order(a,authid,listing,1);
  perform public.txv_isolated_sandbox_create_order(b,authid,listing,1);
  perform public.txv_isolated_sandbox_create_order(c,authid,listing,1);
