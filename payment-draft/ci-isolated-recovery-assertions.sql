@@ -2,9 +2,10 @@
 begin;
 do $$
 declare buyer uuid:=gen_random_uuid(); seller uuid:=gen_random_uuid(); authid uuid:=gen_random_uuid();
- sp uuid:=gen_random_uuid(); listing uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); c uuid:=gen_random_uuid(); cutoff timestamptz:=now()-interval '2 hours';
+ seller_auth uuid:=gen_random_uuid(); sp uuid:=gen_random_uuid(); listing uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); c uuid:=gen_random_uuid(); cutoff timestamptz:=now()-interval '2 hours';
 begin
- insert into txv_sandbox_business.users(id,auth_user_id,status,role) values(buyer,authid,'active','user'),(seller,gen_random_uuid(),'active','user');
+ insert into auth.users(id) values(authid),(seller_auth);
+ insert into txv_sandbox_business.users(id,auth_user_id,status,role) values(buyer,authid,'active','user'),(seller,seller_auth,'active','user');
  insert into txv_sandbox_business.seller_profiles values(sp,seller,'approved','verified');
  insert into txv_sandbox_business.listings values(listing,'active','MYR',10,100);
  insert into txv_sandbox_business.listing_details values(listing,sp,5);
