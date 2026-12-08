@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [draft/txv-real-auth-20261203]
-    paths: ['payment-draft/**', '.github/workflows/sandbox-payment-tests.yml']
+    paths: ['payment-draft/**', 'api/isolated/**', '.github/workflows/sandbox-payment-tests.yml']
 permissions:
   contents: read
 jobs:
@@ -16,6 +16,12 @@ jobs:
         with:
           deno-version: v2.2.12
       - run: deno test payment-draft/
+      - name: Verify generated checkout bundle
+        run: |
+          bash payment-draft/build-isolated-vercel.sh
+          git diff --exit-code -- 'api/isolated/[action].js'
+          grep -q 'txv_isolated_sandbox_begin_attempt' 'api/isolated/[action].js'
+          if grep -q 'txv_isolated_sandbox_checkout_preflight' 'api/isolated/[action].js'; then exit 1; fi
   database:
     runs-on: ubuntu-latest
     timeout-minutes: 5
