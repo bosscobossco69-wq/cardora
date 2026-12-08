@@ -24,6 +24,56 @@ __export(isolated_vercel_entry_exports, {
 });
 module.exports = __toCommonJS(isolated_vercel_entry_exports);
 
+// payment-draft/stripe-seller-state.ts
+function stripeSellerState(account, expectedAccountId, local) {
+  if (account.id !== expectedAccountId || !/^acct_[A-Za-z0-9]+$/.test(expectedAccountId) || account.livemode !== false || account.closed !== false) throw new Error("INVALID_STRIPE_ACCOUNT");
+  const merchant = account.configuration?.merchant;
+  if (merchant?.applied !== true) throw new Error("MERCHANT_NOT_CONFIGURED");
+  return {
+    ...local,
+    accountId: expectedAccountId,
+    accountCountry: account.identity?.country ?? "",
+    livemode: false,
+    cardPaymentsStatus: merchant.capabilities?.card_payments?.status ?? "unknown",
+    payoutsEnabled: merchant.capabilities?.stripe_balance?.payouts?.status === "active"
+  };
+}
+
+// payment-draft/seller-payment-policy.ts
+function sellerPaymentBlockers(s) {
+  const reasons = [];
+  if (s.userStatus !== "active" || s.sellerStatus !== "approved" || s.verificationStatus !== "verified") reasons.push("SELLER_NOT_APPROVED");
+  if (s.country !== "MY" || s.accountCountry !== "MY") reasons.push("COUNTRY_NOT_SUPPORTED");
+  if (!/^acct_[A-Za-z0-9]+$/.test(s.accountId)) reasons.push("ACCOUNT_MISSING");
+  if (s.livemode !== false) reasons.push("LIVE_MODE_DISABLED");
+  if (s.cardPaymentsStatus !== "active" || s.payoutsEnabled !== true) reasons.push("STRIPE_NOT_READY");
+  return reasons;
+}
+
+// payment-draft/isolated-seller-adapter.ts
+var origin = "https://crqqockaetgacddxkqpb.supabase.co";
+var platform = "acct_1UbuWvDNJlzqcLqZ";
+function isolatedSellerService(config, transport = fetch) {
+  if (config.projectUrl !== origin || !config.serviceKey || config.platformAccountId !== platform || !/^rk_test_[A-Za-z0-9]+$/.test(config.restrictedKey)) throw Error("SANDBOX_CONFIG_REQUIRED");
+  return async (orderId, authUserId) => {
+    const res = await transport(origin + "/rest/v1/rpc/txv_isolated_sandbox_seller_lookup", { method: "POST", headers: { apikey: config.serviceKey, Authorization: "Bearer " + config.serviceKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_order: orderId, p_auth_user: authUserId }), redirect: "error", signal: AbortSignal.timeout(1e4) });
+    if (!res.ok) throw Error("SELLER_LOOKUP_FAILED");
+    const local = await res.json();
+    if (!local || typeof local.accountId !== "string" || !/^acct_[A-Za-z0-9]+$/.test(local.accountId) || local.accountId === platform || local.country !== "MY" || local.userStatus !== "active" || local.sellerStatus !== "approved" || local.verificationStatus !== "verified") throw Error("SELLER_NOT_READY");
+    const headers = { Authorization: "Bearer " + config.restrictedKey, "Stripe-Version": "2026-11-18.endive" };
+    const get = async (url) => {
+      const r = await transport(url, { headers, redirect: "error", signal: AbortSignal.timeout(1e4) });
+      if (!r.ok) throw Error("STRIPE_LOOKUP_FAILED");
+      return await r.json();
+    };
+    if ((await get("https://api.stripe.com/v1/account")).id !== platform) throw Error("STRIPE_PLATFORM_MISMATCH");
+    const account = await get("https://api.stripe.com/v2/core/accounts/" + local.accountId + "?include%5B%5D=identity&include%5B%5D=configuration.merchant");
+    const state = stripeSellerState(account, local.accountId, { country: local.country, userStatus: local.userStatus, sellerStatus: local.sellerStatus, verificationStatus: local.verificationStatus });
+    if (sellerPaymentBlockers(state).length) throw Error("SELLER_NOT_READY");
+    return state;
+  };
+}
+
 // payment-draft/isolated-demo-auth.ts
 var project = "https://crqqockaetgacddxkqpb.supabase.co";
 async function verifyIsolatedBuyer(token, publicKey, transport = fetch) {
@@ -70,17 +120,6 @@ function quotePayment(itemSen, shippingSen, eligibleAgent) {
   return { currency: "myr", total, platformFee, agentFee, platformNet: platformFee - agentFee, sellerBeforeProcessingFees: total - platformFee };
 }
 
-// payment-draft/seller-payment-policy.ts
-function sellerPaymentBlockers(s) {
-  const reasons = [];
-  if (s.userStatus !== "active" || s.sellerStatus !== "approved" || s.verificationStatus !== "verified") reasons.push("SELLER_NOT_APPROVED");
-  if (s.country !== "MY" || s.accountCountry !== "MY") reasons.push("COUNTRY_NOT_SUPPORTED");
-  if (!/^acct_[A-Za-z0-9]+$/.test(s.accountId)) reasons.push("ACCOUNT_MISSING");
-  if (s.livemode !== false) reasons.push("LIVE_MODE_DISABLED");
-  if (s.cardPaymentsStatus !== "active" || s.payoutsEnabled !== true) reasons.push("STRIPE_NOT_READY");
-  return reasons;
-}
-
 // payment-draft/checkout-request.ts
 function checkoutRequest(orderId, seller, itemSen, shippingSen, eligibleAgent) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(orderId)) throw new Error("INVALID_ORDER");
@@ -114,9 +153,9 @@ async function createSandboxCheckout(config, order, transport = fetch) {
   if (config.platformAccountId !== "acct_1UbuWvDNJlzqcLqZ" || !/^rk_test_[A-Za-z0-9]+$/.test(config.restrictedKey)) throw Error("SANDBOX_CONFIG_REQUIRED");
   const request = checkoutRequest(order.id, order.seller, order.itemSen, order.shippingSen, order.agentEligible);
   const headers = { Authorization: "Bearer " + config.restrictedKey, "Stripe-Version": "2026-11-18.endive" };
-  const platform = await transport("https://api.stripe.com/v1/account", { headers, redirect: "error", signal: AbortSignal.timeout(1e4) });
-  if (!platform.ok) throw Error("STRIPE_PLATFORM_CHECK_FAILED");
-  const account = await platform.json();
+  const platform2 = await transport("https://api.stripe.com/v1/account", { headers, redirect: "error", signal: AbortSignal.timeout(1e4) });
+  if (!platform2.ok) throw Error("STRIPE_PLATFORM_CHECK_FAILED");
+  const account = await platform2.json();
   if (account.id !== config.platformAccountId) throw Error("STRIPE_PLATFORM_MISMATCH");
   const response = await transport("https://api.stripe.com/v1/checkout/sessions", { method: "POST", headers: { ...headers, ...request.headers, "Content-Type": "application/x-www-form-urlencoded" }, body: request.body, redirect: "error", signal: AbortSignal.timeout(15e3) });
   if (!response.ok) throw Error("STRIPE_CHECKOUT_FAILED");
@@ -179,26 +218,8 @@ function isolatedCheckoutHandler(config, transport = fetch) {
       const id = order.accountId;
       if (typeof id !== "string" || !/^acct_[A-Za-z0-9]+$/.test(id) || !Number.isSafeInteger(order.itemSen) || !Number.isSafeInteger(order.shippingSen))
         throw Error("CONTEXT_INVALID");
-      const accountResponse = await transport("https://api.stripe.com/v1/accounts/" + id, {
-        headers: { Authorization: "Bearer " + config.restrictedKey },
-        redirect: "error",
-        signal: AbortSignal.timeout(1e4)
-      });
-      if (!accountResponse.ok) throw Error("SELLER_ACCOUNT_UNAVAILABLE");
-      const account = await accountResponse.json();
-      if (account.object !== "account" || account.id !== id || account.charges_enabled !== true)
-        return reply({ error: "SELLER_NOT_READY" }, 409);
-      const seller = {
-        accountId: id,
-        userStatus: order.userStatus,
-        sellerStatus: order.sellerStatus,
-        verificationStatus: order.verificationStatus,
-        country: order.country,
-        accountCountry: account.country,
-        livemode: false,
-        cardPaymentsStatus: account.capabilities?.card_payments,
-        payoutsEnabled: account.payouts_enabled === true
-      };
+      const seller = await isolatedSellerService({ projectUrl: "https://" + sandbox + ".supabase.co", serviceKey: config.serviceKey, restrictedKey: config.restrictedKey, platformAccountId }, transport)(orderId, auth);
+      if (seller.accountId !== id) throw Error("SELLER_CONTEXT_MISMATCH");
       const checkout = await prepareSandboxCheckout(
         { restrictedKey: config.restrictedKey, platformAccountId },
         { id: orderId, itemSen: order.itemSen, shippingSen: order.shippingSen, seller, agentEligible: false },
@@ -295,8 +316,8 @@ function isolatedMemberRouter(env, transport = fetch) {
   const unavailable = () => Response.json({ error: "ISOLATED_DISABLED" }, { status: 503, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
   return async (req) => {
     if (env("TXV_ISOLATED_ENABLED") !== "true") return unavailable();
-    const origin = env("TXV_ISOLATED_ORIGIN");
-    if (origin !== "https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app" || new URL(req.url).origin !== origin) return unavailable();
+    const origin2 = env("TXV_ISOLATED_ORIGIN");
+    if (origin2 !== "https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app" || new URL(req.url).origin !== origin2) return unavailable();
     const config = { projectRef: env("TXV_ISOLATED_PROJECT") ?? "", publicKey: env("TXV_ISOLATED_PUBLIC_KEY") ?? "", serviceKey: env("TXV_ISOLATED_SERVICE_KEY") ?? "", enabled: true };
     const path = new URL(req.url).pathname;
     if (path === "/api/isolated/config") {
@@ -304,7 +325,7 @@ function isolatedMemberRouter(env, transport = fetch) {
       if (config.projectRef !== "crqqockaetgacddxkqpb" || !/^sb_publishable_[A-Za-z0-9_-]+$/.test(config.publicKey) || !config.serviceKey || config.publicKey === config.serviceKey) return unavailable();
       return Response.json({ url: "https://crqqockaetgacddxkqpb.supabase.co", key: config.publicKey }, { headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
     }
-    if (req.method === "POST" && req.headers.get("Origin") !== origin) return Response.json({ error: "ORIGIN_REJECTED" }, { status: 403, headers: { "Cache-Control": "no-store" } });
+    if (req.method === "POST" && req.headers.get("Origin") !== origin2) return Response.json({ error: "ORIGIN_REJECTED" }, { status: 403, headers: { "Cache-Control": "no-store" } });
     try {
       if (path === "/api/isolated/member-dashboard") return await memberDashboardHandler(config, transport)(req);
       if (path === "/api/isolated/partner-application") return await partnerApplicationHandler(config, transport)(req);
