@@ -17,7 +17,7 @@ function fixture(available=true){
     if(JSON.parse(String(init?.body)).p_auth_user!==userId)throw Error("wrong identity");
     return Response.json(available?{accountId:"acct_seller",itemSen:10000,shippingSen:750,userStatus:"active",sellerStatus:"approved",verificationStatus:"verified",country:"MY"}:null);
    case "/v1/accounts/acct_seller": return Response.json({object:"account",id:"acct_seller",country:"MY",charges_enabled:true,payouts_enabled:true,capabilities:{card_payments:"active"}});
-   case "/rest/v1/rpc/txv_isolated_sandbox_checkout_preflight": return Response.json("eligible");
+   case "/rest/v1/rpc/txv_isolated_sandbox_begin_attempt": return Response.json("eligible");
    case "/v1/account": return Response.json({id:"acct_1UbuWvDNJlzqcLqZ"});
    case "/v1/checkout/sessions":{
     const body=new URLSearchParams(String(init?.body));
