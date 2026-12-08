@@ -101,6 +101,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-point-restore-assertions.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-partner-applications.sql
           psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-partner-assertions.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/isolated-demo-payment-sync.sql
+          psql -v ON_ERROR_STOP=1 -f payment-draft/ci-isolated-payment-sync.sql
       - name: Verify local database backup and restore
         env:
           TXV_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
