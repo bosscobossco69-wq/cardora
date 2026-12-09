@@ -1,0 +1,54 @@
+name: AI support privacy tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [draft/txv-real-auth-20261203]
+    paths: ['supabase/functions/ai-support/**', '.github/workflows/ai-support-tests.yml']
+permissions:
+  contents: read
+jobs:
+  request-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.2.12
+      - run: deno check supabase/functions/ai-support/index.ts
+      - run: |
+          cat > ai-test.ts <<'EOF'
+          let handler: (req: Request) => Promise<Response>;
+          Object.defineProperty(Deno, "serve", {value: (h: typeof handler) => { handler = h; }});
+          Deno.env.set("SUPABASE_URL", "https://mock.invalid");
+          Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "mock-only");
+          Deno.env.delete("TXV_AI_PRIVACY_REVIEWED");
+          let authenticated = true;
+          let external = 0;
+          globalThis.fetch = async (input) => {
+            const url = String(input);
+            if (url === "https://mock.invalid/auth/v1/user") return Response.json({id:"fixture",email:"fixture@example.invalid",email_confirmed_at:"yes",is_anonymous:false},{status:authenticated?200:401});
+            if (url === "https://mock.invalid/rest/v1/rpc/ptx_ai_reserve_request") return Response.json(true);
+            external++;
+            throw Error("Unexpected outbound request");
+          };
+          await import("./supabase/functions/ai-support/index.ts");
+          async function check(name: string, body: unknown, status: number, token = true, origin = "https://trixovel.com") {
+            const res = await handler(new Request("https://mock.invalid",{method:"POST",headers:{origin,...(token?{authorization:"Bearer fixture"}:{})},body:JSON.stringify(body)}));
+            if(res.status !== status) throw Error(name + ": expected " + status + ", got " + res.status);
+            if(status===200 && (await res.json()).provider!=="local") throw Error("Not local");
+            console.log("PASS",name);
+          }
+          await check("foreign origin",{message:"会员免费吗"},403,true,"https://invalid.example");
+          await check("no token",{message:"会员免费吗"},401,false);
+          authenticated=false;
+          await check("invalid token",{message:"会员免费吗"},401);
+          authenticated=true;
+          await check("Chinese FAQ",{message:"会员免费吗？"},200);
+          await check("English FAQ",{message:" IS MEMBERSHIP FREE? "},200);
+          await check("sensitive input",{message:"fixture@example.invalid"},400);
+          await check("sensitive history",{message:"会员免费吗",history:[{text:"fixture@example.invalid"}]},400);
+          await check("unknown locked",{message:"unknown question"},503);
+          if(external!==0) throw Error("External call attempted");
+          EOF
+          deno run --allow-env ai-test.ts
