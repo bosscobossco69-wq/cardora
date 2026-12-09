@@ -1,9 +1,6 @@
 // Supabase Edge Function: ai-support
 // Deploy: Supabase Dashboard -> Edge Functions -> ai-support -> Code -> Deploy updates.
-// Secrets (any one is enough, tried in order):
-//   AI_GATEWAY_API_KEY (Vercel AI Gateway, free tier)
-//   OPENROUTER_API_KEY, GROQ_API_KEY, GEMINI_API_KEY
-// No anonymous fallback.
+// External AI: reviewed OpenRouter configuration only. Local FAQ requires no provider key.
 
 const ALLOWED_ORIGINS = new Set([
   "https://trixovel.com",
@@ -18,34 +15,9 @@ function corsFor(origin: string): Record<string, string> {
   };
 }
 
-const VERCEL_KEY = Deno.env.get("AI_GATEWAY_API_KEY") || "";
-const VERCEL_MODELS = [
-  Deno.env.get("AI_GATEWAY_MODEL") || "nvidia/nemotron-3.5-lightning-free",
-  "reflection/beam-free",
-  "poolside/laguna-s-2.1-free",
-];
-
 // TXV_OPENROUTER_ROUTING_V1
 const approvedOpenRouterProviders = (Deno.env.get("TXV_OPENROUTER_APPROVED_PROVIDERS") || "").split(",").map(s => s.trim()).filter(Boolean);
 const OPENROUTER_KEY = Deno.env.get("OPENROUTER_API_KEY") || "";
-const OPENROUTER_MODELS = [
-  Deno.env.get("OPENROUTER_MODEL") || "google/gemma-4-31b-it:free",
-  "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "openrouter/free",
-];
-
-const GROQ_KEY = Deno.env.get("GROQ_API_KEY") || "";
-const GROQ_MODELS = [
-  Deno.env.get("GROQ_MODEL") || "openai/gpt-oss-120b",
-  "openai/gpt-oss-20b",
-];
-
-const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") || "";
-const GEMINI_MODELS = [
-  Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash-lite",
-  "gemini-2.5-flash",
-];
-
 const SYSTEM_PROMPT = `You are Trixovel Support, the assistant on the Trixovel collectible card marketplace preview.
 
 Facts you must follow:
@@ -141,49 +113,6 @@ async function askOpenAICompatible(
   return { status: 200, reason: "", reply };
 }
 
-async function askGemini(model: string, contents: unknown[]): Promise<Result> {
-  const url =
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${GEMINI_KEY}`;
-
-  let res: Response;
-  try {
-    res = await fetch(url, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 400 },
-      }),
-      signal: AbortSignal.timeout(9_000),
-    });
-  } catch {
-    return { status: 0, reason: "network/timeout", reply: "" };
-  }
-
-  const raw = await res.text();
-  if (!res.ok) {
-    console.error("gemini", model, res.status);
-    let reason = raw.slice(0, 200);
-    try {
-      reason = JSON.parse(raw)?.error?.message?.slice(0, 200) || reason;
-    } catch { /* keep raw */ }
-    return { status: res.status, reason, reply: "" };
-  }
-
-  let data: { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-  try {
-    data = JSON.parse(raw);
-  } catch {
-    return { status: 502, reason: "bad JSON from provider", reply: "" };
-  }
-  const parts = data?.candidates?.[0]?.content?.parts;
-  const reply = Array.isArray(parts)
-    ? parts.map((p) => String(p?.text || "")).join("").trim()
-    : "";
-  return { status: 200, reason: "", reply };
-}
-
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin") || "";
   if (!ALLOWED_ORIGINS.has(origin)) return new Response("Forbidden origin", { status: 403 });
@@ -248,7 +177,9 @@ Deno.serve(async (req: Request) => {
     return json({error:"For your privacy, do not enter personal or confidential information. Please ask a general card or platform question."},400,origin);
   }
   // TXV_LOCAL_KNOWLEDGE_V1: exact FAQ intents only; never infer account status.
-  const faq = message.normalize("NFKC").toLowerCase().replace(/[?？。.!！]+$/g, "").replace(/\s+/g, " ").trim();
+  // TXV_FAQ_NORMALIZATION_V3
+  const normalizeFaq = (value: string) => value.normalize("NFKC").toLowerCase().trim().replace(/[?？。.!！]+$/g, "").replace(/\s+/g, " ").replace(/\s*,\s*/g, ",").trim();
+  const faq = normalizeFaq(message);
   const localAnswers: Record<string, string> = Object.create(null);
   const entries: [string[], string][] = [
     [["is membership free", "is registration free", "how to register"], "Membership is free. Use the site's sign-in or registration page and verify your email."],
@@ -271,7 +202,7 @@ Deno.serve(async (req: Request) => {
     [["how to contact support", "contact support"], "Use the official support page at https://trixovel.com/support.html."],
     [["如何联系客服", "联系客服"], "请通过官方客服页面 https://trixovel.com/support.html 联系我们。"]
   ];
-  for (const [questions, answer] of entries) for (const question of questions) localAnswers[question] = answer;
+  for (const [questions, answer] of entries) for (const question of questions) localAnswers[normalizeFaq(question)] = answer;
   if (Object.hasOwn(localAnswers, faq)) {
     return json({reply:localAnswers[faq], provider:"local", model:"txv-faq-v1"},200,origin);
   }
@@ -288,14 +219,6 @@ Deno.serve(async (req: Request) => {
       content: String(h.text).slice(0, 500),
     })),
     { role: "user", content: message },
-  ];
-
-  const contents = [
-    ...history.map((h) => ({
-      role: h.role === "assistant" ? "model" : "user",
-      parts: [{ text: String(h.text).slice(0, 500) }],
-    })),
-    { role: "user", parts: [{ text: message }] },
   ];
 
   // Require verified regional access and strict account-level ZDR settings before enabling.
