@@ -1,9 +1,6 @@
-// Supabase Edge Function: ai-support
-// Deploy: Supabase Dashboard -> Edge Functions -> ai-support -> Code -> Deploy updates.
-// External AI: reviewed OpenRouter configuration only. Local FAQ requires no provider key.
+// TXV_DEMO_SECURITY_V4: isolated local FAQ only.
 
 const ALLOWED_ORIGINS = new Set([
-  "https://trixovel.com",
   "https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app",
 ]);
 function corsFor(origin: string): Record<string, string> {
@@ -15,31 +12,7 @@ function corsFor(origin: string): Record<string, string> {
   };
 }
 
-// TXV_OPENROUTER_ROUTING_V1
-const approvedOpenRouterProviders = (Deno.env.get("TXV_OPENROUTER_APPROVED_PROVIDERS") || "").split(",").map(s => s.trim()).filter(Boolean);
-const OPENROUTER_KEY = Deno.env.get("OPENROUTER_API_KEY") || "";
-const SYSTEM_PROMPT = `You are Trixovel Support, the assistant on the Trixovel collectible card marketplace preview.
-
-Facts you must follow:
-- This website is a preview. Real payments, checkout, refunds, payouts and order fulfilment are NOT live.
-- Prices display in USD as the base currency. Local currency estimates (e.g. MYR) are reference only. FPX/bank payment is not connected.
-- Users can sign in with Google or email on the site. Never ask for passwords, one-time codes, recovery phrases, bank credentials, card numbers or identity documents.
-- Sellers are responsible for condition, language, authenticity and shipping. Platform fees shown are examples only.
-- You cannot read accounts, orders, balances or payments, and you cannot confirm that anything was paid.
-- Never tell a user to send money to a personal bank account, QR code, wallet or any account shared in chat. Treat such requests as scams and warn the user.
-- Do not discuss topics unrelated to Trixovel. Politely redirect.
-- Answer in the user's language (English, 中文, Bahasa Melayu or ไทย). Be concise: at most 120 words. If you are unsure, say so and suggest contacting official support once published.`;
-
 type Turn = { role?: string; text?: string };
-type Msg = { role: string; content: string };
-type Result = { status: number; reason: string; reply: string };
-type Provider = {
-  name: string;
-  url: string;
-  key: string;
-  models: string[];
-  headers?: Record<string, string>;
-};
 
 function json(data: unknown, status = 200, origin = ""): Response {
   return new Response(JSON.stringify(data), {
@@ -70,47 +43,6 @@ async function reserveRateLimit(ip: string, limit = 10, windowSeconds = 60): Pro
   });
   if (!response.ok) throw new Error("RATE_LIMIT_BACKEND_ERROR");
   return await response.json() === true;
-}
-
-async function askOpenAICompatible(
-  provider: Provider,
-  model: string,
-  messages: Msg[],
-): Promise<Result> {
-  const headers: Record<string, string> = { "content-type": "application/json", ...provider.headers };
-  if (provider.key) headers.authorization = `Bearer ${provider.key}`;
-
-  let res: Response;
-  try {
-    res = await fetch(provider.url, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ model, messages, temperature: 0.4, max_tokens: 400, provider: { zdr: true, data_collection: "deny", allow_fallbacks: false, only: approvedOpenRouterProviders } }),
-      redirect: "error",
-      signal: AbortSignal.timeout(9_000),
-    });
-  } catch {
-    return { status: 0, reason: "network/timeout", reply: "" };
-  }
-
-  const raw = await res.text();
-  if (!res.ok) {
-    console.error(provider.name, model, res.status);
-    let reason = raw.slice(0, 200);
-    try {
-      reason = JSON.parse(raw)?.error?.message?.slice(0, 200) || reason;
-    } catch { /* keep raw */ }
-    return { status: res.status, reason, reply: "" };
-  }
-
-  let data: { choices?: { message?: { content?: string } }[] };
-  try {
-    data = JSON.parse(raw);
-  } catch {
-    return { status: 502, reason: "bad JSON from provider", reply: "" };
-  }
-  const reply = String(data?.choices?.[0]?.message?.content || "").trim();
-  return { status: 200, reason: "", reply };
 }
 
 Deno.serve(async (req: Request) => {
