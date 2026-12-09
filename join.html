@@ -543,7 +543,7 @@ $('otpSend').addEventListener('submit',async e=>{
   startOtpCooldown();if($('otpEmail').value.trim().toLowerCase()!==email)return;
   otpTarget=email;$('otpVerify').hidden=false;$('otpCode').focus();
   safeText('otpStatus','If the account exists, check your inbox or spam folder for the latest sign-in code.');
- }catch(e){$('otpStatus').setAttribute('data-state','error');if(e?.status===429||e?.code==='over_email_send_rate_limit'){startOtpCooldown();safeText('otpStatus','Please wait before requesting another code.');}else if(String(e?.message||'').includes('CAPTCHA')||String(e?.message||'').includes('Verification failed'))safeText('otpStatus','Security verification failed. Please try again.');else safeText('otpStatus','Unable to request a code. Check email settings or try later.');}
+ }catch(e){$('otpStatus').setAttribute('data-state','error');if(e?.status===429||e?.code==='over_email_send_rate_limit'){startOtpCooldown();safeText('otpStatus','Please wait before requesting another code.');}else if(/^CAPTCHA_[A-Z_]+$/.test(e?.message||''))safeText('otpStatus','Security verification failed. Please try again. ('+e.message+')');else if(e?.code==='captcha_failed')safeText('otpStatus','Security verification failed. Please try again. (CAPTCHA_REJECTED)');else if(e?.code==='unexpected_failure'||e?.status>=500)safeText('otpStatus','Unable to request a code. Check email settings or try later. (AUTH_SERVER_ERROR)');else safeText('otpStatus','Unable to request a code. Check email settings or try later.');}
  finally{otpBusy=false;renderOtpCountdown();}
 });
 $('otpVerify').addEventListener('submit',async e=>{
