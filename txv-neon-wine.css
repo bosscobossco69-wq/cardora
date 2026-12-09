@@ -54,3 +54,17 @@ html body :is(.eyebrow,.hub-kicker,.hub-pill):not(.txv-network-glass *){color:#D
 html body :is(.price,.rarity,.premium):not(.txv-network-glass *){color:#E8BFB1}
 html body :is(main,header) > a:first-child:not(.txv-network-glass *){font-family:inherit}
 html body :is(.cta,button[type=submit]):not(.txv-network-glass *){color:#25232F}
+
+/* Approved crystal rose: charcoal exterior, wine-black panels, rose glass tiles. */
+html body{background:#25232F;color:#FFF0F6}
+html body :is(.hero,.panel,.auth-panel,.hub-hero,main section,.business-card):not(.txv-network-glass,.txv-network-glass *){background:radial-gradient(ellipse at 50% 0%,#392631,#21151F 78%);border:1px solid #896478;box-shadow:inset 0 1px 3px #E3B7D144,0 8px 22px #17121A55}
+html body :is(main article,.hub-profile,.hub-tile,.stat,.feature,.world,#memberDetails .hub-profile,#memberDetails .hub-tile):not(.txv-network-glass,.txv-network-glass *){background:linear-gradient(155deg,#694657,#392631 52%,#624052);border:1px solid #B68DA5;box-shadow:inset 0 1px 5px #E3B7D166,inset 0 -2px 9px #E3B7D133,0 5px 16px #17121A44}
+html body h1:not(.txv-network-glass *){color:#FFF0F6}
+html body h2:not(.txv-network-glass *){color:#E8B9D8}
+html body h3:not(.txv-network-glass *){color:#D9C7FF}
+html body :is(p,small,.tagline,.auth-subtitle,.hub-note):not(.txv-network-glass *){color:#E2CEDD}
+html body :is(.eyebrow,.hub-kicker,.hub-pill):not(.txv-network-glass *){color:#E7B9D6}
+html body a:not(.cta,.account-actions a,.hub-nav a,.txv-network-glass *){color:#D9C7FF}
+html body :is(.cta,button[type=submit]):not(.txv-network-glass *){background:linear-gradient(145deg,#F1DCEB,#B99CBF);color:#291B29;border-color:#E3B7D1}
+html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.otp-cell):not(.txv-network-glass *){background-color:#21151F;border-color:#896478;color:#FFF0F6}
+html body :is(button.secondary,.language select,.language button,.account-actions a,#memberDetails .hub-nav,#memberDetails .hub-nav a):not(.txv-network-glass *){background:#392631;border-color:#896478;color:#FFF0F6}
