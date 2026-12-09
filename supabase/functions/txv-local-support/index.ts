@@ -219,6 +219,16 @@ Deno.serve(async (req: Request) => {
   const fake = card && /\b(?:fake|counterfeit|authenticity|genuine|palsu|ketulenan)\b|真伪|真假|假卡|辨别|真偽|ของแท้|ปลอม/.test(faq);
   const condition = card && /\b(?:condition|storage|store|protect|keadaan|simpan)\b|品相|保存|保护|สภาพ|เก็บ/.test(faq);
   const membership = /(?:membership|registration|keahlian|会员|會員|注册|สมัครสมาชิก)/.test(faq) && /(?:free|percuma|免费|免費|ฟรี)/.test(faq);
+  // TXV_DEMO_FAQ_V3: English default, Chinese secondary.
+  const extra = [
+    {match: /\b(?:card number|collector number|set number)\b|卡牌编号|卡片编号|卡号/, en:"A collector number identifies a card within its set, often shown as a number such as 025/198. Compare the set, language and edition as well; the number alone does not establish authenticity.", zh:"卡牌编号用于识别系列中的卡牌，例如025/198。还应核对系列、语言及版本，编号本身不能证明真伪。"},
+    {match: /\b(?:rarity|rare cards|sar|sir|illustration rare)\b|稀有度|稀有卡/, en:"Rarity markings depend on the set, language and era. Check the official set list for the exact card. Rarity does not guarantee market value or authenticity.", zh:"稀有度标记因系列、语言及发行时期而异，请查阅对应官方卡表。稀有度不保证市场价值或真伪。"},
+    {match: /\b(?:grading|graded card|psa|bgs|cgc)\b|卡牌评级|卡片评级|送评/, en:"Professional grading assesses card condition under the grading company's standards. Check the certificate and holder against the issuer's records. A grade does not guarantee resale value.", zh:"专业评级按照评级机构标准评估卡牌品相。请通过机构官方记录核对证书及封装，评级不保证转售价值。"}
+  ];
   const intent = fake ? "fake" : condition ? "condition" : membership ? "membership" : "fallback";
-  return json({reply:replies[intent][lang],provider:"local",model:"txv-faq-v2"},200,origin);
+  const extraMatches = extra.filter(x => x.match.test(faq));
+  if (intent === "fallback" && extraMatches.length === 1) {
+    return json({reply:lang === "zh" ? extraMatches[0].zh : extraMatches[0].en,provider:"local",model:"txv-faq-v3"},200,origin);
+  }
+  return json({reply:replies[intent][lang],provider:"local",model:"txv-faq-v3"},200,origin);
 });
