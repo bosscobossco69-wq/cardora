@@ -1,0 +1,13 @@
+/* TXV approved wine / champagne / ice-blue visual theme */
+:root{--txv-wine:#552D38;--txv-base:#38232F;--txv-rose:#825568;--txv-gold:#DFC38A;--txv-ivory:#F7EDE6;--txv-muted:#C9B4BE;--txv-neon:#70DFFF;--gold:var(--txv-gold);--muted:var(--txv-muted);--edge:var(--txv-rose)}
+html body{background:radial-gradient(ellipse at 85% 5%,#82556855,transparent 42%),radial-gradient(ellipse at 10% 55%,#552D38,transparent 65%),linear-gradient(145deg,#38232F,#552D38 55%,#38232F);color:var(--txv-ivory);min-height:100vh}
+html body :is(.hero,.panel,.auth-panel,.hub-hero,.business-card,.txv-network-glass,main article,#memberDetails .hub-profile,#memberDetails .hub-tile,.stat,.feature,.world){background:linear-gradient(145deg,#82556844,transparent 38%),linear-gradient(155deg,#552D38,#38232F);border-color:#825568;box-shadow:inset 0 1px 2px #DFC38A88,inset 0 -1px 0 #70DFFF44,0 8px 22px #38232F88}
+html body :is(.cta,button[type=submit]){background:linear-gradient(145deg,#F7EDE6,#DFC38A 48%,#DFC38A);color:#38232F;box-shadow:inset 0 1px 2px #F7EDE6,0 4px 12px #38232F88}
+html body :is(button.secondary,.language select,.language button,#authTabs,#memberDetails .hub-nav,#memberDetails .hub-nav a,.account-actions a){background:linear-gradient(145deg,#82556866,#552D38);border-color:#825568;color:#F7EDE6}
+html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.otp-cell){background-color:#38232F;border-color:#825568;color:#F7EDE6}
+html body :is(a,button,input,select,textarea):focus-visible{outline:2px solid #70DFFF;outline-offset:3px}
+html body :is(button[aria-pressed=true],a[aria-current=page]){border-color:#70DFFF;color:#70DFFF}
+html body :is(.hub-pill,.hub-kicker,.brand,.eyebrow){color:#DFC38A}
+html body :is(.hub-tile small,.hub-note,.tagline,.auth-subtitle){color:#C9B4BE}
+html body .txv-original-logo{mix-blend-mode:lighten;filter:drop-shadow(0 3px 9px #DFC38A33)}
+@media(prefers-reduced-motion:reduce){html body :is(.hub-tile,button){transition:none}}
