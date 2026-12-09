@@ -25,6 +25,8 @@ const VERCEL_MODELS = [
   "poolside/laguna-s-2.1-free",
 ];
 
+// TXV_OPENROUTER_ROUTING_V1
+const approvedOpenRouterProviders = (Deno.env.get("TXV_OPENROUTER_APPROVED_PROVIDERS") || "").split(",").map(s => s.trim()).filter(Boolean);
 const OPENROUTER_KEY = Deno.env.get("OPENROUTER_API_KEY") || "";
 const OPENROUTER_MODELS = [
   Deno.env.get("OPENROUTER_MODEL") || "google/gemma-4-31b-it:free",
@@ -111,7 +113,8 @@ async function askOpenAICompatible(
     res = await fetch(provider.url, {
       method: "POST",
       headers,
-      body: JSON.stringify({ model, messages, temperature: 0.4, max_tokens: 400 }),
+      body: JSON.stringify({ model, messages, temperature: 0.4, max_tokens: 400, provider: { zdr: true, data_collection: "deny", allow_fallbacks: false, only: approvedOpenRouterProviders } }),
+      redirect: "error",
       signal: AbortSignal.timeout(9_000),
     });
   } catch {
@@ -266,30 +269,20 @@ Deno.serve(async (req: Request) => {
     { role: "user", parts: [{ text: message }] },
   ];
 
-  const providers: Provider[] = [
-    {
-      name: "vercel",
-      url: "https://ai-gateway.vercel.sh/v1/chat/completions",
-      key: VERCEL_KEY,
-      models: VERCEL_MODELS,
-    },
-    {
-      name: "openrouter",
-      url: "https://openrouter.ai/api/v1/chat/completions",
-      key: OPENROUTER_KEY,
-      models: OPENROUTER_MODELS,
-      headers: {
-        "HTTP-Referer": "https://cardora-git-staging-order-safety-fixes-pokemon-treasure.vercel.app",
-        "X-Title": "Trixovel Support",
-      },
-    },
-    {
-      name: "groq",
-      url: "https://api.groq.com/openai/v1/chat/completions",
-      key: GROQ_KEY,
-      models: GROQ_MODELS,
-    },
-  ].filter((p) => p.key);
+  // Require verified regional access and strict account-level ZDR settings before enabling.
+  const approvedModel = Deno.env.get("OPENROUTER_MODEL") || "";
+  if (!OPENROUTER_KEY || !approvedOpenRouterProviders.length || !approvedModel ||
+      /^(openrouter\/|.*:online$)/i.test(approvedModel) ||
+      Deno.env.get("TXV_OPENROUTER_EU_ZDR_VERIFIED") !== "true") {
+    return json({error:"AI support is temporarily unavailable."},503,origin);
+  }
+  const providers: Provider[] = [{
+    name: "openrouter",
+    url: "https://eu.openrouter.ai/api/v1/chat/completions",
+    key: OPENROUTER_KEY,
+    models: [approvedModel],
+    headers: {"HTTP-Referer":"https://trixovel.com","X-Title":"Trixovel Support"},
+  }];
 
   let lastStatus = 0;
   let lastReason = "";
@@ -308,18 +301,6 @@ Deno.serve(async (req: Request) => {
       lastStatus = r.status;
       lastReason = r.reason;
       attempts.push({ provider: provider.name, model, status: r.status, reason: r.reason.slice(0, 150) });
-      if (!retryable(r)) break;
-    }
-  }
-
-  if (GEMINI_KEY) {
-    for (const model of GEMINI_MODELS) {
-      if (attempts.length >= 2 || Date.now() + 9000 > deadline) return json({error:"AI support is temporarily unavailable."},502,origin);
-      const r = await askGemini(model, contents);
-      if (r.reply) return json({ reply: r.reply.slice(0, 1200), provider: "gemini", model }, 200, origin);
-      lastStatus = r.status;
-      lastReason = r.reason;
-      attempts.push({ provider: "gemini", model, status: r.status, reason: r.reason.slice(0, 150) });
       if (!retryable(r)) break;
     }
   }
