@@ -232,6 +232,23 @@ Deno.serve(async (req: Request) => {
         .slice(-6)
     : [];
 
+  // TXV_PRIVACY_PREFLIGHT_V1: conservative rejection before any external AI call.
+  // Pattern checks are not a complete personal-data classifier.
+  const sensitive = (value: string): boolean => {
+    const t = value.normalize("NFKC");
+    return /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(t) ||
+      /(?:\d[\s().+-]*){7,}/.test(t) ||
+      /\b(?:bearer\s+\S+|sk[-_](?:live|test|proj)[-_]\S+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)\b/i.test(t) ||
+      /\b(?:password|passcode|otp|passport|nric|identity document|bank account|api key|recovery phrase|home address)\b|密码|验证码|身份证|护照|银行账号|银行卡|住址|密钥|助记词/i.test(t);
+  };
+  if ([String(body.message ?? ""), ...history.map(h => String(h.text))].some(sensitive)) {
+    return json({error:"For your privacy, do not enter personal or confidential information. Please ask a general card or platform question."},400,origin);
+  }
+  // External processing remains disabled unless a reviewed configuration is explicitly enabled.
+  if (Deno.env.get("TXV_AI_PRIVACY_REVIEWED") !== "true") {
+    return json({error:"AI support is temporarily unavailable. Please contact official support."},503,origin);
+  }
+
   const messages: Msg[] = [
     { role: "system", content: SYSTEM_PROMPT },
     ...history.map((h) => ({
