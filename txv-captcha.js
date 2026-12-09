@@ -1,6 +1,6 @@
 /* Explicit preview and production origins; single-use challenge. No server secret. */
 (()=>{'use strict';
-const origins=new Set(['https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app','https://trixovel.com']);
+const origins=new Set(['https://cardora-git-draft-txv-real-auth-20261203-pokemon-treasure.vercel.app','https://trixovel.com','https://cardora-git-draft-txv-neon-wine-20261209-pokemon-treasure.vercel.app']);
 let busy=false;
 const labels={en:['Security verification','Cancel','Verification failed. Please try again.'],zh:['人机安全验证','取消','验证失败，请重试。'],ms:['Pengesahan keselamatan','Batal','Pengesahan gagal. Cuba lagi.'],th:['การยืนยันความปลอดภัย','ยกเลิก','การยืนยันล้มเหลว โปรดลองอีกครั้ง']};
 window.txvCaptcha=async function(){
