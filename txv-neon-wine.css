@@ -68,3 +68,11 @@ html body a:not(.cta,.account-actions a,.hub-nav a,.txv-network-glass *){color:#
 html body :is(.cta,button[type=submit]):not(.txv-network-glass *){background:linear-gradient(145deg,#F1DCEB,#B99CBF);color:#291B29;border-color:#E3B7D1}
 html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.otp-cell):not(.txv-network-glass *){background-color:#21151F;border-color:#896478;color:#FFF0F6}
 html body :is(button.secondary,.language select,.language button,.account-actions a,#memberDetails .hub-nav,#memberDetails .hub-nav a):not(.txv-network-glass *){background:#392631;border-color:#896478;color:#FFF0F6}
+
+/* Approved typography: override legacy page-local typography, not backgrounds. */
+html body:is(body) :is(h1,h2,h3,h4,h5,h6,b,strong,a,button,input,select,textarea,label,summary,legend,.brand,.price,.step-number){color:#E8C99A!important}
+html body:is(body) :is(p,small,figcaption,.muted,.note,.hint,.subtle,.hub-note,.auth-subtitle,.description,.caption,.soon,.hub-kicker,.eyebrow,.tagline){color:#E5D3DF!important}
+html body:is(body) :is(h1,h2,h3,h4,h5,h6,b,strong,a,button) span{color:inherit!important}
+html body:is(body) :is(.cta,button[type=submit],#shareInvite,#googleLogin),html body:is(body) :is(.cta,button[type=submit],#shareInvite,#googleLogin) span{color:#291B29!important}
+html body:is(body) :is(input,textarea)::placeholder{color:#E5D3DF!important}
+html body:is(body) .txv-network-glass :is(h2,b,#txvTodayViews){color:#E8C99A!important}
