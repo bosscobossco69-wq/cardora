@@ -11,3 +11,10 @@ html body :is(.hub-pill,.hub-kicker,.brand,.eyebrow){color:#DFC38A}
 html body :is(.hub-tile small,.hub-note,.tagline,.auth-subtitle){color:#C9B4BE}
 html body .txv-original-logo{mix-blend-mode:lighten;filter:drop-shadow(0 3px 9px #DFC38A33)}
 @media(prefers-reduced-motion:reduce){html body :is(.hub-tile,button){transition:none}}
+
+/* Mobile refinement: preserve original artwork, feather its rectangular edges. */
+html{background:#38232F;color-scheme:dark}
+html body .txv-original-logo{width:156px;height:104px;max-width:100%;mix-blend-mode:lighten;mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,#000 52%,transparent 98%);filter:drop-shadow(0 3px 8px #DFC38A44)}
+html body header{background:transparent}
+html body :is(.hub-profile,.hub-hero,.panel){border-radius:20px}
+@media(max-width:600px){html body .txv-original-logo{width:126px;height:84px}html body :is(.hub-profile,.hub-hero,.panel){box-shadow:inset 0 1px 1px #DFC38A66,0 5px 16px #38232F88}}
