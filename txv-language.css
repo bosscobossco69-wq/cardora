@@ -1,0 +1,5 @@
+/* Shared TXV language control */
+.txv-language-control{position:fixed!important;top: max(12px, env(safe-area-inset-top))!important;right:16px!important;z-index:1000!important;width: min(150px, 42vw)!important;min-height:44px!important;box-sizing:border-box!important;padding:8px 12px!important;border:1px solid #916D82!important;border-radius:12px!important;background:#362530!important;color:#E8C99A!important;font:500 14px system-ui,sans-serif!important;box-shadow:none!important;opacity:1!important;appearance:auto!important;}
+.txv-language-control option{background:#362530;color:#E8C99A}
+.txv-language-legacy{display:none!important}
+.txv-language-control:focus-visible{outline:2px solid #E8C99A!important;outline-offset:2px}
