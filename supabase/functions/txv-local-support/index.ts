@@ -74,7 +74,24 @@ Deno.serve(async (req: Request) => {
   if (Date.now() >= deadline) return json({error:"Support temporarily unavailable"},503,origin);
   let rawBody = "";
   try {
-    rawBody = await req.text();
+    // TXV_V5_BOUNDED_BODY
+    const declared = req.headers.get("content-length");
+    if (declared !== null && Number(declared) > 8000) return json({error:"Message too large"},413,origin);
+    const reader = req.body?.getReader();
+    if (reader) {
+      const decoder = new TextDecoder();
+      let total = 0;
+      try {
+        while (true) {
+          const {done,value} = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > 8000) { void reader.cancel().catch(()=>{}); return json({error:"Message too large"},413,origin); }
+          rawBody += decoder.decode(value,{stream:true});
+        }
+        rawBody += decoder.decode();
+      } finally { reader.releaseLock(); }
+    }
     if (new TextEncoder().encode(rawBody).length > 8_000) return json({ error: "Message too large" }, 413, origin);
   } catch {
     return json({ error: "Invalid request body" }, 400, origin);
@@ -87,7 +104,8 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Invalid JSON" }, 400, origin);
   }
 
-  const message = String(body?.message ?? "").trim().slice(0, 500);
+  if (typeof body?.message !== "string") return json({error:"Invalid message"},400,origin);
+  const message = body.message.trim().slice(0, 500);
   if (!message) return json({ error: "Message is required" }, 400, origin);
 
   const history: Turn[] = Array.isArray(body?.history)
@@ -106,7 +124,7 @@ Deno.serve(async (req: Request) => {
       /\b(?:password|passcode|otp|passport|nric|identity document|bank account|api key|recovery phrase|home address)\b|密码|验证码|身份证|护照|银行账号|银行卡|住址|密钥|助记词/i.test(t);
   };
   if ([String(body.message ?? ""), ...history.map(h => String(h.text))].some(sensitive)) {
-    return json({error:"For your privacy, do not enter personal or confidential information. Please ask a general card or platform question."},400,origin);
+    return json({code:"PRIVACY_BLOCK",error:"For your privacy, do not enter personal or confidential information. Please ask a general card or platform question."},400,origin);
   }
   // TXV_LOCAL_KNOWLEDGE_V1: exact FAQ intents only; never infer account status.
   // TXV_FAQ_NORMALIZATION_V3
