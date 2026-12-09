@@ -248,7 +248,7 @@ Deno.serve(async (req: Request) => {
     return json({error:"For your privacy, do not enter personal or confidential information. Please ask a general card or platform question."},400,origin);
   }
   // TXV_LOCAL_KNOWLEDGE_V1: exact FAQ intents only; never infer account status.
-  const faq = message.normalize("NFKC").toLowerCase().replace(/[?？。.!！]/g, "").trim();
+  const faq = message.normalize("NFKC").toLowerCase().replace(/[?？。.!！]+$/g, "").replace(/\s+/g, " ").trim();
   const localAnswers: Record<string, string> = Object.create(null);
   const entries: [string[], string][] = [
     [["is membership free", "is registration free", "how to register"], "Membership is free. Use the site's sign-in or registration page and verify your email."],
@@ -259,6 +259,15 @@ Deno.serve(async (req: Request) => {
     [["请用中文介绍宝可梦卡牌收藏, 回答不超过100字", "什么是宝可梦卡牌收藏", "如何收藏宝可梦卡牌"], "宝可梦卡牌收藏可按系列、角色、稀有度及品相分类。建议先了解卡牌编号、版本及保存方式，稀有度不代表真伪或保证价值。"],
     [["what are the seller fees", "seller fee", "platform fees"], "The planned seller platform fee is 5% of merchandise value. Trading is not open yet; final applicable terms must be confirmed before launch."],
     [["卖家手续费", "平台收费", "卖家手续费是多少"], "计划中的卖家平台手续费为商品金额的5%。目前交易尚未开放，最终适用条款须在上线前确认。"],
+    // TXV_FAQ_EXPANSION_V2
+    [["邀请奖励", "邀请好友有什么奖励", "积分可以提现吗", "积分规则"], "计划中的邀请奖励为符合条件的好友商品消费金额的0.5%，100积分等于RM1，仅用于购物抵扣，不可提现。奖励尚未开放。"],
+    [["referral rewards", "how do referral rewards work", "can i withdraw points"], "Planned referral rewards are 0.5% of qualifying referred merchandise purchases. 100 points equal RM1 in shopping credit; points cannot be withdrawn. Rewards are not live."],
+    [["合作伙伴佣金", "代理佣金是多少", "合作伙伴收费"], "计划中的合作伙伴佣金为平台手续费的25%，并非商品金额的25%。合作伙伴佣金尚未开放。"],
+    [["partner commission", "affiliate commission"], "Planned affiliate commission is 25% of the platform fee, not 25% of the merchandise price. Commissions are not live."],
+    [["卡牌审核", "卡牌审核流程", "审核是否保证正品"], "计划中的卡牌审核包括商品资料、照片、品相及卖家资格。审核不代表保证卡牌真伪。目前真实交易尚未开放。"],
+    [["card review", "does review guarantee authenticity"], "Planned listing review covers card details, photos, condition and seller eligibility. Review does not guarantee authenticity. Trading is not live."],
+    [["如何退款", "退款规则", "怎么退款"], "目前真实付款及退款尚未开放。请勿向个人转账。如遇可疑付款请求，请联系官方客服。"],
+    [["refund policy", "how to get a refund", "how do i get a refund"], "Real payments and refunds are not live. Do not transfer money to individuals. Contact official support about suspicious payment requests."],
     [["how to contact support", "contact support"], "Use the official support page at https://trixovel.com/support.html."],
     [["如何联系客服", "联系客服"], "请通过官方客服页面 https://trixovel.com/support.html 联系我们。"]
   ];
