@@ -81,9 +81,15 @@ Deno.serve(async (req: Request) => {
     if (reader) {
       const decoder = new TextDecoder();
       let total = 0;
+      const bodyDeadline = Math.min(deadline, Date.now()+5000);
       try {
         while (true) {
-          const {done,value} = await reader.read();
+          let timer: ReturnType<typeof setTimeout> | undefined;
+          const remaining = bodyDeadline - Date.now();
+          if (remaining <= 0) { void reader.cancel().catch(()=>{}); return json({error:"Request body timeout"},408,origin); }
+          const result = await Promise.race([reader.read(), new Promise<null>(resolve => {timer=setTimeout(()=>resolve(null),remaining);})]).finally(()=>{if(timer!==undefined)clearTimeout(timer);});
+          if (!result) { void reader.cancel().catch(()=>{}); return json({error:"Request body timeout"},408,origin); }
+          const {done,value}=result;
           if (done) break;
           total += value.byteLength;
           if (total > 8000) { void reader.cancel().catch(()=>{}); return json({error:"Message too large"},413,origin); }
@@ -121,9 +127,9 @@ Deno.serve(async (req: Request) => {
     return /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(t) ||
       /(?:\d[\s().+-]*){7,}/.test(t) ||
       /\b(?:bearer\s+\S+|sk[-_](?:live|test|proj)[-_]\S+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)\b/i.test(t) ||
-      /\b(?:password|passcode|otp|passport|nric|identity document|bank account|api key|recovery phrase|home address)\b|密码|验证码|身份证|护照|银行账号|银行卡|住址|密钥|助记词/i.test(t);
+      /\b(?:password|passcode|otp|passport|nric|identity document|bank account|api key|recovery phrase|home address|my name is|my full name is)\b|我的姓名|我叫|我的名字是|密码|验证码|身份证|护照|银行账号|银行卡|住址|密钥|助记词/i.test(t);
   };
-  if ([String(body.message ?? ""), ...history.map(h => String(h.text))].some(sensitive)) {
+  if ([String(body.message ?? ""), rawBody, ...(Array.isArray(body.history) ? body.history.filter(h=>h && typeof h.text==="string").map(h=>h.text) : [])].some(sensitive)) {
     return json({code:"PRIVACY_BLOCK",error:"For your privacy, do not enter personal or confidential information. Please ask a general card or platform question."},400,origin);
   }
   // TXV_LOCAL_KNOWLEDGE_V1: exact FAQ intents only; never infer account status.
