@@ -17,10 +17,10 @@ d.style.cssText='max-width:calc(100vw - 24px);padding:16px;background:#291820;co
 host.style.cssText='width:100%;min-width:0';
 d.append(h,host,cancel);document.body.append(d);
 let id, timer, done=false;
-function finish(token){if(done)return;done=true;clearTimeout(timer);try{if(id!==undefined)window.turnstile.remove(id)}catch{}d.remove();if(token)resolve(token);else reject(Error(l[2]));}
-cancel.onclick=()=>finish();d.addEventListener('cancel',e=>{e.preventDefault();finish()});
-timer=setTimeout(()=>finish(),120000);
-try{d.showModal();id=window.turnstile.render(host,{sitekey:'0x4AAAAAAGikd2cZddZhpR-o',theme:'dark',size:'flexible',callback:t=>finish(t),'error-callback':()=>finish(),'expired-callback':()=>finish(),'timeout-callback':()=>finish()});}catch{finish();}
+function finish(token,reason='CAPTCHA_FAILED'){if(done)return;done=true;clearTimeout(timer);try{if(id!==undefined)window.turnstile.remove(id)}catch{}d.remove();if(token)resolve(token);else reject(Error(reason));}
+cancel.onclick=()=>finish(null,'CAPTCHA_CANCELLED');d.addEventListener('cancel',e=>{e.preventDefault();finish()});
+timer=setTimeout(()=>finish(null,'CAPTCHA_TIMEOUT'),120000);
+try{d.showModal();id=window.turnstile.render(host,{sitekey:'0x4AAAAAAGikd2cZddZhpR-o',theme:'dark',size:'flexible',callback:t=>finish(t),'error-callback':()=>finish(null,'CAPTCHA_PROVIDER_ERROR'),'expired-callback':()=>finish(null,'CAPTCHA_EXPIRED'),'timeout-callback':()=>finish(null,'CAPTCHA_TIMEOUT')});}catch{finish();}
 });
 }finally{busy=false;}
 };
