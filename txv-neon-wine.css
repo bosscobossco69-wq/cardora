@@ -18,3 +18,19 @@ html body .txv-original-logo{width:156px;height:104px;max-width:100%;mix-blend-m
 html body header{background:transparent}
 html body :is(.hub-profile,.hub-hero,.panel){border-radius:20px}
 @media(max-width:600px){html body .txv-original-logo{width:126px;height:84px}html body :is(.hub-profile,.hub-hero,.panel){box-shadow:inset 0 1px 1px #DFC38A66,0 5px 16px #38232F88}}
+
+/* V2: crisp metallic relief, no fog or handwritten typography. */
+html body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 105% 10%,transparent 48%,#70DFFF66 48.3%,#DFC38A55 48.7%,transparent 49.2%),radial-gradient(ellipse at -30% 36%,transparent 54%,#DFC38A55 54.3%,transparent 55%),linear-gradient(155deg,#552D38 0%,#38232F 48%,#552D38 100%);background-attachment:fixed}
+html body :is(h1,h2,h3,h4,button,input,select,textarea,.brand,.cta){font-family:inherit;font-style:normal}
+html body :is(h1,h2,h3,.brand){color:#DFC38A;text-shadow:0 1px #38232F,0 2px #38232F;letter-spacing:.015em}
+html body :is(p,li,label){text-shadow:none}
+html body :is(.hero,.panel,.auth-panel,.hub-hero,.business-card,.txv-network-glass,main article,#memberDetails .hub-profile,#memberDetails .hub-tile,.stat,.feature,.world){background:linear-gradient(165deg,#82556833 0%,transparent 22%),linear-gradient(145deg,#552D38,#38232F);border:1px solid #DFC38A99;box-shadow:inset 0 1px 0 #F7EDE699,inset 0 -2px 0 #38232F,0 4px 0 #38232F,0 8px 14px #38232F88}
+html body .txv-network-glass .stat{background:linear-gradient(155deg,#82556833,#552D38 35%,#38232F);border-color:#DFC38A;box-shadow:inset 0 1px 0 #F7EDE6,inset 0 -1px 0 #70DFFF88,0 4px 0 #38232F,0 7px 12px #38232F88}
+html body .txv-network-glass .stat b{color:#DFC38A;text-shadow:0 1px #F7EDE6,0 3px #38232F;font-variant-numeric:tabular-nums}
+html body .txv-network-glass #txvTodayViews{color:#70DFFF}
+html body :is(.cta,button[type=submit]){background:linear-gradient(180deg,#F7EDE6 0%,#DFC38A 46%,#DFC38A 52%,#C9B4BE 100%);border:1px solid #F7EDE6;color:#38232F;font-weight:750;text-shadow:none;box-shadow:inset 0 1px 0 #F7EDE6,0 3px 0 #825568,0 6px 10px #38232F88}
+html body :is(button.secondary,.language select,.language button,.account-actions a){border:1px solid #DFC38A99;background:linear-gradient(180deg,#825568,#552D38 48%,#38232F);box-shadow:inset 0 1px 0 #F7EDE666,0 3px 0 #38232F;color:#F7EDE6}
+html body :is(button,.cta):active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 4px #38232F88}
+html body .txv-original-logo{width:210px;height:140px;object-fit:contain;mask-image:none;mix-blend-mode:lighten;filter:drop-shadow(0 2px 2px #38232F)}
+@media(max-width:600px){html body .txv-original-logo{width:168px;height:112px}html body .txv-network-glass .stat{box-shadow:inset 0 1px 0 #F7EDE699,inset 0 -1px 0 #70DFFF88,0 3px 0 #38232F}}
+@media(prefers-reduced-motion:reduce){html body :is(button,.cta):active{transform:none}}
