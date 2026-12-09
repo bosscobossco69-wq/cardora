@@ -43,3 +43,14 @@ html body :is(.cta,button[type=submit]):not(.txv-network-glass *){background:lin
 html body :is(button.secondary,.language select,.language button,.account-actions a):not(.txv-network-glass *){background:#393644;border:1px solid #686477;box-shadow:none;color:#F3EFF7}
 html body :is(button[aria-pressed=true],a[aria-current=page]):not(.txv-network-glass *){border-color:#C5A3FF;color:#F3EFF7;box-shadow:0 0 8px #C5A3FF22}
 html body .txv-original-logo{filter:none}
+
+/* Titanium Iris semantic typography; exclude map and official Google controls. */
+html body h1:not(.txv-network-glass *){color:#F3EFF7}
+html body h2:not(.txv-network-glass *){color:#D9C7FF}
+html body h3:not(.txv-network-glass *){color:#F3EFF7}
+html body :is(p,small,.tagline,.auth-subtitle,.hub-note):not(.txv-network-glass *){color:#C9C6D6}
+html body a:not(.cta,.account-actions a,.hub-nav a,.txv-network-glass *){color:#9CEAFF}
+html body :is(.eyebrow,.hub-kicker,.hub-pill):not(.txv-network-glass *){color:#D9C7FF}
+html body :is(.price,.rarity,.premium):not(.txv-network-glass *){color:#E8BFB1}
+html body :is(main,header) > a:first-child:not(.txv-network-glass *){font-family:inherit}
+html body :is(.cta,button[type=submit]):not(.txv-network-glass *){color:#25232F}
