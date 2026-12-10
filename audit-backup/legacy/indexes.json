@@ -1,0 +1,272 @@
+[
+  {
+    "tablename": "admin_users",
+    "indexname": "admin_users_pkey",
+    "indexdef": "CREATE UNIQUE INDEX admin_users_pkey ON public.admin_users USING btree (auth_user_id)"
+  },
+  {
+    "tablename": "card_requests",
+    "indexname": "card_requests_pkey",
+    "indexdef": "CREATE UNIQUE INDEX card_requests_pkey ON public.card_requests USING btree (id)"
+  },
+  {
+    "tablename": "card_requests",
+    "indexname": "idx_card_requests_status",
+    "indexdef": "CREATE INDEX idx_card_requests_status ON public.card_requests USING btree (status)"
+  },
+  {
+    "tablename": "card_scan_results",
+    "indexname": "card_scan_results_pkey",
+    "indexdef": "CREATE UNIQUE INDEX card_scan_results_pkey ON public.card_scan_results USING btree (id)"
+  },
+  {
+    "tablename": "cart_items",
+    "indexname": "cart_items_cart_id_listing_id_key",
+    "indexdef": "CREATE UNIQUE INDEX cart_items_cart_id_listing_id_key ON public.cart_items USING btree (cart_id, listing_id)"
+  },
+  {
+    "tablename": "cart_items",
+    "indexname": "cart_items_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cart_items_pkey ON public.cart_items USING btree (id)"
+  },
+  {
+    "tablename": "carts",
+    "indexname": "carts_pkey",
+    "indexdef": "CREATE UNIQUE INDEX carts_pkey ON public.carts USING btree (id)"
+  },
+  {
+    "tablename": "carts",
+    "indexname": "carts_user_id_key",
+    "indexdef": "CREATE UNIQUE INDEX carts_user_id_key ON public.carts USING btree (user_id)"
+  },
+  {
+    "tablename": "chat_messages",
+    "indexname": "chat_messages_pkey",
+    "indexdef": "CREATE UNIQUE INDEX chat_messages_pkey ON public.chat_messages USING btree (id)"
+  },
+  {
+    "tablename": "chat_messages",
+    "indexname": "idx_chat_messages_thread_created",
+    "indexdef": "CREATE INDEX idx_chat_messages_thread_created ON public.chat_messages USING btree (thread_id, created_at)"
+  },
+  {
+    "tablename": "chat_threads",
+    "indexname": "chat_threads_pkey",
+    "indexdef": "CREATE UNIQUE INDEX chat_threads_pkey ON public.chat_threads USING btree (id)"
+  },
+  {
+    "tablename": "disputes",
+    "indexname": "disputes_pkey",
+    "indexdef": "CREATE UNIQUE INDEX disputes_pkey ON public.disputes USING btree (id)"
+  },
+  {
+    "tablename": "disputes",
+    "indexname": "idx_disputes_order",
+    "indexdef": "CREATE INDEX idx_disputes_order ON public.disputes USING btree (order_id)"
+  },
+  {
+    "tablename": "listing_details",
+    "indexname": "listing_details_pkey",
+    "indexdef": "CREATE UNIQUE INDEX listing_details_pkey ON public.listing_details USING btree (listing_id)"
+  },
+  {
+    "tablename": "listing_media",
+    "indexname": "listing_media_listing_id_storage_path_key",
+    "indexdef": "CREATE UNIQUE INDEX listing_media_listing_id_storage_path_key ON public.listing_media USING btree (listing_id, storage_path)"
+  },
+  {
+    "tablename": "listing_media",
+    "indexname": "listing_media_listing_idx",
+    "indexdef": "CREATE INDEX listing_media_listing_idx ON public.listing_media USING btree (listing_id, sort_order)"
+  },
+  {
+    "tablename": "listing_media",
+    "indexname": "listing_media_pkey",
+    "indexdef": "CREATE UNIQUE INDEX listing_media_pkey ON public.listing_media USING btree (id)"
+  },
+  {
+    "tablename": "listing_media_reviews",
+    "indexname": "listing_media_reviews_media_idx",
+    "indexdef": "CREATE INDEX listing_media_reviews_media_idx ON public.listing_media_reviews USING btree (media_id, created_at DESC)"
+  },
+  {
+    "tablename": "listing_media_reviews",
+    "indexname": "listing_media_reviews_pkey",
+    "indexdef": "CREATE UNIQUE INDEX listing_media_reviews_pkey ON public.listing_media_reviews USING btree (id)"
+  },
+  {
+    "tablename": "listing_submissions",
+    "indexname": "listing_submissions_pkey",
+    "indexdef": "CREATE UNIQUE INDEX listing_submissions_pkey ON public.listing_submissions USING btree (id)"
+  },
+  {
+    "tablename": "listings",
+    "indexname": "idx_listings_status_price",
+    "indexdef": "CREATE INDEX idx_listings_status_price ON public.listings USING btree (status, price)"
+  },
+  {
+    "tablename": "listings",
+    "indexname": "listings_pkey",
+    "indexdef": "CREATE UNIQUE INDEX listings_pkey ON public.listings USING btree (id)"
+  },
+  {
+    "tablename": "order_financials",
+    "indexname": "order_financials_pkey",
+    "indexdef": "CREATE UNIQUE INDEX order_financials_pkey ON public.order_financials USING btree (order_id)"
+  },
+  {
+    "tablename": "order_items",
+    "indexname": "order_items_pkey",
+    "indexdef": "CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)"
+  },
+  {
+    "tablename": "order_shipping",
+    "indexname": "idx_order_shipping_status",
+    "indexdef": "CREATE INDEX idx_order_shipping_status ON public.order_shipping USING btree (status)"
+  },
+  {
+    "tablename": "order_shipping",
+    "indexname": "order_shipping_order_id_key",
+    "indexdef": "CREATE UNIQUE INDEX order_shipping_order_id_key ON public.order_shipping USING btree (order_id)"
+  },
+  {
+    "tablename": "order_shipping",
+    "indexname": "order_shipping_pkey",
+    "indexdef": "CREATE UNIQUE INDEX order_shipping_pkey ON public.order_shipping USING btree (id)"
+  },
+  {
+    "tablename": "orders",
+    "indexname": "orders_order_id_key",
+    "indexdef": "CREATE UNIQUE INDEX orders_order_id_key ON public.orders USING btree (order_id)"
+  },
+  {
+    "tablename": "orders",
+    "indexname": "orders_pkey",
+    "indexdef": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)"
+  },
+  {
+    "tablename": "orders",
+    "indexname": "orders_user_id_idx",
+    "indexdef": "CREATE INDEX orders_user_id_idx ON public.orders USING btree (user_id)"
+  },
+  {
+    "tablename": "platform_translations",
+    "indexname": "platform_translations_pkey",
+    "indexdef": "CREATE UNIQUE INDEX platform_translations_pkey ON public.platform_translations USING btree (key, locale)"
+  },
+  {
+    "tablename": "ptx_ai_rate_limits",
+    "indexname": "ptx_ai_rate_limits_pkey",
+    "indexdef": "CREATE UNIQUE INDEX ptx_ai_rate_limits_pkey ON public.ptx_ai_rate_limits USING btree (rate_key)"
+  },
+  {
+    "tablename": "ptx_ai_rate_limits",
+    "indexname": "ptx_ai_rate_limits_updated_at_idx",
+    "indexdef": "CREATE INDEX ptx_ai_rate_limits_updated_at_idx ON public.ptx_ai_rate_limits USING btree (updated_at)"
+  },
+  {
+    "tablename": "ptx_email_otps",
+    "indexname": "ptx_email_otps_email_created_idx",
+    "indexdef": "CREATE INDEX ptx_email_otps_email_created_idx ON public.ptx_email_otps USING btree (lower(email), created_at DESC)"
+  },
+  {
+    "tablename": "ptx_email_otps",
+    "indexname": "ptx_email_otps_pkey",
+    "indexdef": "CREATE UNIQUE INDEX ptx_email_otps_pkey ON public.ptx_email_otps USING btree (id)"
+  },
+  {
+    "tablename": "seller_applications",
+    "indexname": "seller_applications_created_idx",
+    "indexdef": "CREATE INDEX seller_applications_created_idx ON public.seller_applications USING btree (created_at DESC)"
+  },
+  {
+    "tablename": "seller_applications",
+    "indexname": "seller_applications_pending_uidx",
+    "indexdef": "CREATE UNIQUE INDEX seller_applications_pending_uidx ON public.seller_applications USING btree (user_id) WHERE (status = 'pending'::text)"
+  },
+  {
+    "tablename": "seller_applications",
+    "indexname": "seller_applications_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_applications_pkey ON public.seller_applications USING btree (id)"
+  },
+  {
+    "tablename": "seller_profiles",
+    "indexname": "seller_profiles_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_profiles_pkey ON public.seller_profiles USING btree (id)"
+  },
+  {
+    "tablename": "seller_profiles",
+    "indexname": "seller_profiles_user_id_key",
+    "indexdef": "CREATE UNIQUE INDEX seller_profiles_user_id_key ON public.seller_profiles USING btree (user_id)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_auth_user_id_idx",
+    "indexdef": "CREATE INDEX users_auth_user_id_idx ON public.users USING btree (auth_user_id)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_auth_user_id_key",
+    "indexdef": "CREATE UNIQUE INDEX users_auth_user_id_key ON public.users USING btree (auth_user_id)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_email_key",
+    "indexdef": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_member_id_key",
+    "indexdef": "CREATE UNIQUE INDEX users_member_id_key ON public.users USING btree (member_id)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_pkey",
+    "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+  },
+  {
+    "tablename": "wallet_reviews",
+    "indexname": "wallet_reviews_pkey",
+    "indexdef": "CREATE UNIQUE INDEX wallet_reviews_pkey ON public.wallet_reviews USING btree (id)"
+  },
+  {
+    "tablename": "wallet_reviews",
+    "indexname": "wallet_reviews_review_id_key",
+    "indexdef": "CREATE UNIQUE INDEX wallet_reviews_review_id_key ON public.wallet_reviews USING btree (review_id)"
+  },
+  {
+    "tablename": "wallet_reviews",
+    "indexname": "wallet_reviews_status_created_idx",
+    "indexdef": "CREATE INDEX wallet_reviews_status_created_idx ON public.wallet_reviews USING btree (status, created_at DESC)"
+  },
+  {
+    "tablename": "wallet_reviews",
+    "indexname": "wallet_reviews_txid_idx",
+    "indexdef": "CREATE INDEX wallet_reviews_txid_idx ON public.wallet_reviews USING btree (txid)"
+  },
+  {
+    "tablename": "wallet_reviews",
+    "indexname": "wallet_reviews_user_id_idx",
+    "indexdef": "CREATE INDEX wallet_reviews_user_id_idx ON public.wallet_reviews USING btree (user_id)"
+  },
+  {
+    "tablename": "wallet_transactions",
+    "indexname": "wallet_transactions_pkey",
+    "indexdef": "CREATE UNIQUE INDEX wallet_transactions_pkey ON public.wallet_transactions USING btree (id)"
+  },
+  {
+    "tablename": "wallet_transactions",
+    "indexname": "wallet_transactions_review_id_type_key",
+    "indexdef": "CREATE UNIQUE INDEX wallet_transactions_review_id_type_key ON public.wallet_transactions USING btree (review_id, type)"
+  },
+  {
+    "tablename": "withdrawal_requests",
+    "indexname": "idx_withdrawals_user_status",
+    "indexdef": "CREATE INDEX idx_withdrawals_user_status ON public.withdrawal_requests USING btree (user_id, status)"
+  },
+  {
+    "tablename": "withdrawal_requests",
+    "indexname": "withdrawal_requests_pkey",
+    "indexdef": "CREATE UNIQUE INDEX withdrawal_requests_pkey ON public.withdrawal_requests USING btree (id)"
+  }
+]
