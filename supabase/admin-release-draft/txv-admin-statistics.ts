@@ -6,15 +6,15 @@ Deno.serve(async req=>{
  const headers=new Headers({"Content-Type":"application/json","Cache-Control":"no-store, private","Vary":"Origin"});
  const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
  const origin=req.headers.get("origin")||"";
- const production=origin==="https://trixovel.com";
- if(origin!==previewOrigin&&!production)return reply({error:"FORBIDDEN"},403);
- if(production&&Deno.env.get("TXV_ADMIN_PRODUCTION_READONLY_APPROVED")!=="true")return reply({error:"NOT_ENABLED"},503);
+ const isProduction=origin==="https://trixovel.com";
+ if(origin!==previewOrigin&&!isProduction)return reply({error:"FORBIDDEN"},403);
+ if(isProduction&&Deno.env.get("TXV_ADMIN_PRODUCTION_READONLY_APPROVED")!=="true")return reply({error:"NOT_ENABLED"},503);
  headers.set("Access-Control-Allow-Origin",origin);
  headers.set("Access-Control-Allow-Headers","authorization, apikey, content-type, x-client-info");
  headers.set("Access-Control-Allow-Methods","POST, OPTIONS");
  if(req.method==="OPTIONS")return reply({ok:true});
  if(req.method!=="POST")return reply({error:"METHOD_NOT_ALLOWED"},405);
- if(!production&&Deno.env.get("TXV_ADMIN_STATISTICS_PREVIEW_APPROVED")!=="true")return reply({error:"NOT_ENABLED"},503);
+ if(!isProduction&&Deno.env.get("TXV_ADMIN_STATISTICS_PREVIEW_APPROVED")!=="true")return reply({error:"NOT_ENABLED"},503);
  const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
  if(url!==project||!anon||!key)return reply({error:"UNAVAILABLE"},503);
  const token=req.headers.get("authorization")?.match(/^Bearer ([^\s]+)$/i)?.[1];
@@ -49,6 +49,6 @@ Deno.serve(async req=>{
  rpc("txv_active_seller_progress",["active_sellers","target_sellers"]),
  (async()=>{const r=await db.from("txv_member_country").select("user_id,users!inner(role,status)",{head:true,count:"exact"}).eq("users.role","user").eq("users.status","active");return !r.error&&safe(r.count)?r.count:null;})(),count("cardora_launch_applications"),count("cardora_launch_applications","pending")
  ]);
- return reply({source:"txv_admin_statistics",environment:production?"production":"preview",updated_at:new Date().toISOString(),preview,production,network,reward:reward?.target_sellers===100?{...reward,rewards_unlocked:false}:null,country_declarations:countries,launch_applications:applications,pending_applications:pending});
+ return reply({source:"txv_admin_statistics",environment:isProduction?"production":"preview",updated_at:new Date().toISOString(),preview,production,network,reward:reward?.target_sellers===100?{...reward,rewards_unlocked:false}:null,country_declarations:countries,launch_applications:applications,pending_applications:pending});
  }catch{return reply({error:"UNAVAILABLE"},503);}
 });
