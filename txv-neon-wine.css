@@ -76,3 +76,7 @@ html body:is(body) :is(h1,h2,h3,h4,h5,h6,b,strong,a,button) span{color:inherit!i
 html body:is(body) :is(.cta,button[type=submit],#shareInvite,#googleLogin),html body:is(body) :is(.cta,button[type=submit],#shareInvite,#googleLogin) span{color:#291B29!important}
 html body:is(body) :is(input,textarea)::placeholder{color:#E5D3DF!important}
 html body:is(body) .txv-network-glass :is(h2,b,#txvTodayViews){color:#E8C99A!important}
+
+/* Approved black-purple page canvas; preserve component and auth colors. */
+html:root{--txv-base:#211321;background:#211321!important}
+html:root body{background:radial-gradient(ellipse at 85% 8%,#6B296A33,transparent 48%),radial-gradient(ellipse at 8% 65%,#51234E26,transparent 55%),#211321!important;min-height:100vh}
