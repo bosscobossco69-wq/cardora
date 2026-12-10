@@ -1,0 +1,222 @@
+[
+  {
+    "schemaname": "public",
+    "tablename": "agent_profiles",
+    "policyname": "agent_profiles_select_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(user_id = ( SELECT current_user_row_id() AS current_user_row_id))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_community_snapshot",
+    "policyname": "community_snapshot_read",
+    "permissive": "PERMISSIVE",
+    "roles": "{anon,authenticated}",
+    "cmd": "SELECT",
+    "qual": "(singleton = true)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_growth_counts",
+    "policyname": "growth_admin_read",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "( SELECT cardora_launch_private.is_active_verified_admin() AS is_active_verified_admin)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_launch_applications",
+    "policyname": "launch_admin_decide",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "(( SELECT cardora_launch_private.is_active_verified_admin() AS is_active_verified_admin) AND (owner_id <> ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['pending'::text, 'contacted'::text])))",
+    "with_check": "(( SELECT cardora_launch_private.is_active_verified_admin() AS is_active_verified_admin) AND (owner_id <> ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['contacted'::text, 'accepted'::text, 'rejected'::text])))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_launch_applications",
+    "policyname": "launch_admin_read",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "( SELECT cardora_launch_private.is_active_verified_admin() AS is_active_verified_admin)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_launch_applications",
+    "policyname": "launch_own_read",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((owner_id = ( SELECT auth.uid() AS uid)) AND ( SELECT cardora_profile_private.is_active_verified_member() AS is_active_verified_member))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_launch_applications",
+    "policyname": "launch_own_submit",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((owner_id = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND ( SELECT cardora_profile_private.is_active_verified_member() AS is_active_verified_member))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_member_details",
+    "policyname": "member_details_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((owner_id = ( SELECT auth.uid() AS uid)) AND ( SELECT cardora_profile_private.is_active_verified_member() AS is_active_verified_member))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_member_details",
+    "policyname": "member_details_select_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((owner_id = ( SELECT auth.uid() AS uid)) AND ( SELECT cardora_profile_private.is_active_verified_member() AS is_active_verified_member))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cardora_member_details",
+    "policyname": "member_details_update_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "((owner_id = ( SELECT auth.uid() AS uid)) AND ( SELECT cardora_profile_private.is_active_verified_member() AS is_active_verified_member))",
+    "with_check": "((owner_id = ( SELECT auth.uid() AS uid)) AND ( SELECT cardora_profile_private.is_active_verified_member() AS is_active_verified_member))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_details",
+    "policyname": "listing_details_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((EXISTS ( SELECT 1\n   FROM seller_profiles sp\n  WHERE ((sp.id = listing_details.seller_id) AND (sp.user_id = current_user_row_id()) AND (sp.status = 'approved'::text)))) OR (EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.auth_user_id = ( SELECT auth.uid() AS uid)) AND (u.role = 'admin'::text) AND (u.status = 'active'::text)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listings",
+    "policyname": "listings_select_active",
+    "permissive": "PERMISSIVE",
+    "roles": "{anon,authenticated}",
+    "cmd": "SELECT",
+    "qual": "(status = 'active'::text)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_financials",
+    "policyname": "order_financials_select_buyer_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_financials.order_id) AND (o.user_id = ( SELECT current_user_row_id() AS current_user_row_id)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_items",
+    "policyname": "order_items_select_buyer_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_items.order_id) AND (o.user_id = ( SELECT current_user_row_id() AS current_user_row_id)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_shipping",
+    "policyname": "order_shipping_select_buyer_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_shipping.order_id) AND (o.user_id = ( SELECT current_user_row_id() AS current_user_row_id)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "orders",
+    "policyname": "orders_select_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(user_id = ( SELECT current_user_row_id() AS current_user_row_id))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "public_seller_leaderboard",
+    "policyname": "public_seller_leaderboard_read",
+    "permissive": "PERMISSIVE",
+    "roles": "{anon,authenticated}",
+    "cmd": "SELECT",
+    "qual": "true",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller_applications_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "(user_id = ( SELECT current_user_row_id() AS current_user_row_id))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller_applications_select_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(user_id = ( SELECT current_user_row_id() AS current_user_row_id))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_profiles",
+    "policyname": "seller_profiles_select_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(user_id = ( SELECT current_user_row_id() AS current_user_row_id))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "txv_member_country",
+    "policyname": "txv_country_read_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = txv_member_country.user_id) AND (u.auth_user_id = ( SELECT auth.uid() AS uid)) AND (u.status = 'active'::text)))) AND (COALESCE(( SELECT (auth.jwt() ->> 'is_anonymous'::text)), 'true'::text) = 'false'::text))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "users",
+    "policyname": "users_select_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((auth_user_id = ( SELECT auth.uid() AS uid)) AND (status = 'active'::text) AND (COALESCE(( SELECT (auth.jwt() ->> 'is_anonymous'::text)), 'true'::text) = 'false'::text))",
+    "with_check": null
+  }
+]
