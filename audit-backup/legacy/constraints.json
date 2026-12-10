@@ -1,0 +1,437 @@
+[
+  {
+    "table_name": "admin_users",
+    "conname": "admin_users_pkey",
+    "definition": "PRIMARY KEY (auth_user_id)"
+  },
+  {
+    "table_name": "card_requests",
+    "conname": "card_requests_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "card_requests",
+    "conname": "card_requests_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "card_scan_results",
+    "conname": "card_scan_results_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "card_scan_results",
+    "conname": "card_scan_results_status_check",
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'completed'::text, 'needs_review'::text, 'failed'::text])))"
+  },
+  {
+    "table_name": "card_scan_results",
+    "conname": "card_scan_results_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "cart_items",
+    "conname": "cart_items_cart_id_fkey",
+    "definition": "FOREIGN KEY (cart_id) REFERENCES carts(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "cart_items",
+    "conname": "cart_items_cart_id_listing_id_key",
+    "definition": "UNIQUE (cart_id, listing_id)"
+  },
+  {
+    "table_name": "cart_items",
+    "conname": "cart_items_listing_id_fkey",
+    "definition": "FOREIGN KEY (listing_id) REFERENCES listings(id)"
+  },
+  {
+    "table_name": "cart_items",
+    "conname": "cart_items_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "cart_items",
+    "conname": "cart_items_quantity_check",
+    "definition": "CHECK ((quantity > 0))"
+  },
+  {
+    "table_name": "carts",
+    "conname": "carts_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "carts",
+    "conname": "carts_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "carts",
+    "conname": "carts_user_id_key",
+    "definition": "UNIQUE (user_id)"
+  },
+  {
+    "table_name": "chat_messages",
+    "conname": "chat_messages_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "chat_messages",
+    "conname": "chat_messages_sender_user_id_fkey",
+    "definition": "FOREIGN KEY (sender_user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "chat_messages",
+    "conname": "chat_messages_thread_id_fkey",
+    "definition": "FOREIGN KEY (thread_id) REFERENCES chat_threads(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "chat_threads",
+    "conname": "chat_threads_buyer_id_fkey",
+    "definition": "FOREIGN KEY (buyer_id) REFERENCES users(id) ON DELETE SET NULL"
+  },
+  {
+    "table_name": "chat_threads",
+    "conname": "chat_threads_order_id_fkey",
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "chat_threads",
+    "conname": "chat_threads_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "chat_threads",
+    "conname": "chat_threads_seller_id_fkey",
+    "definition": "FOREIGN KEY (seller_id) REFERENCES seller_profiles(id) ON DELETE SET NULL"
+  },
+  {
+    "table_name": "disputes",
+    "conname": "disputes_opened_by_fkey",
+    "definition": "FOREIGN KEY (opened_by) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "disputes",
+    "conname": "disputes_order_id_fkey",
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "disputes",
+    "conname": "disputes_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "listing_details",
+    "conname": "listing_details_listing_id_fkey",
+    "definition": "FOREIGN KEY (listing_id) REFERENCES listings(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "listing_details",
+    "conname": "listing_details_pkey",
+    "definition": "PRIMARY KEY (listing_id)"
+  },
+  {
+    "table_name": "listing_details",
+    "conname": "listing_details_seller_id_fkey",
+    "definition": "FOREIGN KEY (seller_id) REFERENCES seller_profiles(id) ON DELETE SET NULL"
+  },
+  {
+    "table_name": "listing_media",
+    "conname": "listing_media_listing_id_fkey",
+    "definition": "FOREIGN KEY (listing_id) REFERENCES listings(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "listing_media",
+    "conname": "listing_media_listing_id_storage_path_key",
+    "definition": "UNIQUE (listing_id, storage_path)"
+  },
+  {
+    "table_name": "listing_media",
+    "conname": "listing_media_media_type_check",
+    "definition": "CHECK ((media_type = ANY (ARRAY['front'::text, 'back'::text, 'side'::text, 'packaging'::text, 'verification'::text, 'other'::text])))"
+  },
+  {
+    "table_name": "listing_media",
+    "conname": "listing_media_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "listing_media",
+    "conname": "listing_media_seller_id_fkey",
+    "definition": "FOREIGN KEY (seller_id) REFERENCES seller_profiles(user_id) ON DELETE SET NULL"
+  },
+  {
+    "table_name": "listing_media",
+    "conname": "listing_media_verification_status_check",
+    "definition": "CHECK ((verification_status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'needs_review'::text])))"
+  },
+  {
+    "table_name": "listing_media_reviews",
+    "conname": "listing_media_reviews_admin_user_id_fkey",
+    "definition": "FOREIGN KEY (admin_user_id) REFERENCES users(id) ON DELETE SET NULL"
+  },
+  {
+    "table_name": "listing_media_reviews",
+    "conname": "listing_media_reviews_media_id_fkey",
+    "definition": "FOREIGN KEY (media_id) REFERENCES listing_media(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "listing_media_reviews",
+    "conname": "listing_media_reviews_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "listing_media_reviews",
+    "conname": "listing_media_reviews_risk_level_check",
+    "definition": "CHECK ((risk_level = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'unknown'::text])))"
+  },
+  {
+    "table_name": "listing_media_reviews",
+    "conname": "listing_media_reviews_status_check",
+    "definition": "CHECK ((status = ANY (ARRAY['approved'::text, 'rejected'::text, 'needs_review'::text, 'pending'::text])))"
+  },
+  {
+    "table_name": "listing_submissions",
+    "conname": "listing_submissions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "listing_submissions",
+    "conname": "listing_submissions_price_check",
+    "definition": "CHECK ((price > (0)::numeric))"
+  },
+  {
+    "table_name": "listing_submissions",
+    "conname": "listing_submissions_status_check",
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text])))"
+  },
+  {
+    "table_name": "listings",
+    "conname": "listings_inventory_nonnegative",
+    "definition": "CHECK ((inventory >= 0))"
+  },
+  {
+    "table_name": "listings",
+    "conname": "listings_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "listings",
+    "conname": "listings_price_nonnegative",
+    "definition": "CHECK ((price > (0)::numeric))"
+  },
+  {
+    "table_name": "listings",
+    "conname": "listings_status_allowed",
+    "definition": "CHECK ((status = ANY (ARRAY['pending_review'::text, 'active'::text, 'rejected'::text, 'suspended'::text])))"
+  },
+  {
+    "table_name": "order_financials",
+    "conname": "order_financials_order_id_fkey",
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "order_financials",
+    "conname": "order_financials_pkey",
+    "definition": "PRIMARY KEY (order_id)"
+  },
+  {
+    "table_name": "order_items",
+    "conname": "order_items_listing_id_fkey",
+    "definition": "FOREIGN KEY (listing_id) REFERENCES listings(id)"
+  },
+  {
+    "table_name": "order_items",
+    "conname": "order_items_order_id_fkey",
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "order_items",
+    "conname": "order_items_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "order_shipping",
+    "conname": "order_shipping_order_id_fkey",
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "order_shipping",
+    "conname": "order_shipping_order_id_key",
+    "definition": "UNIQUE (order_id)"
+  },
+  {
+    "table_name": "order_shipping",
+    "conname": "order_shipping_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "orders",
+    "conname": "orders_order_id_key",
+    "definition": "UNIQUE (order_id)"
+  },
+  {
+    "table_name": "orders",
+    "conname": "orders_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "orders",
+    "conname": "orders_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "platform_translations",
+    "conname": "platform_translations_pkey",
+    "definition": "PRIMARY KEY (key, locale)"
+  },
+  {
+    "table_name": "ptx_ai_rate_limits",
+    "conname": "ptx_ai_rate_limits_pkey",
+    "definition": "PRIMARY KEY (rate_key)"
+  },
+  {
+    "table_name": "ptx_ai_rate_limits",
+    "conname": "ptx_ai_rate_limits_request_count_check",
+    "definition": "CHECK ((request_count > 0))"
+  },
+  {
+    "table_name": "ptx_email_otps",
+    "conname": "ptx_email_otps_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "seller_applications",
+    "conname": "seller_applications_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "seller_applications",
+    "conname": "seller_applications_status_check",
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'contacted'::text, 'approved'::text, 'rejected'::text])))"
+  },
+  {
+    "table_name": "seller_applications",
+    "conname": "seller_applications_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "seller_profiles",
+    "conname": "seller_profiles_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "seller_profiles",
+    "conname": "seller_profiles_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "seller_profiles",
+    "conname": "seller_profiles_user_id_key",
+    "definition": "UNIQUE (user_id)"
+  },
+  {
+    "table_name": "users",
+    "conname": "users_auth_user_id_fkey",
+    "definition": "FOREIGN KEY (auth_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "users",
+    "conname": "users_auth_user_id_key",
+    "definition": "UNIQUE (auth_user_id)"
+  },
+  {
+    "table_name": "users",
+    "conname": "users_email_key",
+    "definition": "UNIQUE (email)"
+  },
+  {
+    "table_name": "users",
+    "conname": "users_member_id_key",
+    "definition": "UNIQUE (member_id)"
+  },
+  {
+    "table_name": "users",
+    "conname": "users_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "users",
+    "conname": "users_role_check",
+    "definition": "CHECK ((role = ANY (ARRAY['user'::text, 'admin'::text])))"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "conname": "wallet_reviews_amount_positive",
+    "definition": "CHECK ((amount > (0)::numeric))"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "conname": "wallet_reviews_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "conname": "wallet_reviews_review_id_key",
+    "definition": "UNIQUE (review_id)"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "conname": "wallet_reviews_review_type_check",
+    "definition": "CHECK ((review_type = ANY (ARRAY['deposit'::text, 'withdrawal'::text])))"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "conname": "wallet_reviews_status_allowed",
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text])))"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "conname": "wallet_reviews_type_allowed",
+    "definition": "CHECK ((review_type = ANY (ARRAY['deposit'::text, 'withdrawal'::text])))"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "conname": "wallet_reviews_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "wallet_transactions",
+    "conname": "wallet_transactions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "wallet_transactions",
+    "conname": "wallet_transactions_review_id_fkey",
+    "definition": "FOREIGN KEY (review_id) REFERENCES wallet_reviews(id) ON DELETE SET NULL"
+  },
+  {
+    "table_name": "wallet_transactions",
+    "conname": "wallet_transactions_review_id_type_key",
+    "definition": "UNIQUE (review_id, type)"
+  },
+  {
+    "table_name": "wallet_transactions",
+    "conname": "wallet_transactions_type_check",
+    "definition": "CHECK ((type = ANY (ARRAY['deposit'::text, 'withdrawal'::text, 'adjustment'::text])))"
+  },
+  {
+    "table_name": "wallet_transactions",
+    "conname": "wallet_transactions_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "conname": "withdrawal_requests_amount_check",
+    "definition": "CHECK ((amount >= (100)::numeric))"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "conname": "withdrawal_requests_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "conname": "withdrawal_requests_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+  }
+]
