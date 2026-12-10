@@ -1,0 +1,37 @@
+[
+  {
+    "event_object_table": "order_items",
+    "trigger_name": "ptx_order_items_reserve",
+    "action_timing": "AFTER",
+    "event_manipulation": "INSERT",
+    "action_statement": "EXECUTE FUNCTION ptx_reserve_stock()"
+  },
+  {
+    "event_object_table": "seller_applications",
+    "trigger_name": "trig_seller_app_throttle",
+    "action_timing": "BEFORE",
+    "event_manipulation": "INSERT",
+    "action_statement": "EXECUTE FUNCTION seller_app_throttle()"
+  },
+  {
+    "event_object_table": "users",
+    "trigger_name": "trg_guard_users_sensitive_fields",
+    "action_timing": "BEFORE",
+    "event_manipulation": "UPDATE",
+    "action_statement": "EXECUTE FUNCTION guard_users_sensitive_fields()"
+  },
+  {
+    "event_object_table": "wallet_reviews",
+    "trigger_name": "ptx_guard_wallet_reviews",
+    "action_timing": "BEFORE",
+    "event_manipulation": "DELETE",
+    "action_statement": "EXECUTE FUNCTION ptx_guard_wallet_reviews()"
+  },
+  {
+    "event_object_table": "wallet_reviews",
+    "trigger_name": "ptx_guard_wallet_reviews",
+    "action_timing": "BEFORE",
+    "event_manipulation": "UPDATE",
+    "action_statement": "EXECUTE FUNCTION ptx_guard_wallet_reviews()"
+  }
+]
