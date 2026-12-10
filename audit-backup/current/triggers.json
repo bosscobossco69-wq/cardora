@@ -1,0 +1,65 @@
+[
+  {
+    "event_object_table": "cardora_launch_applications",
+    "trigger_name": "launch_review_audit",
+    "action_timing": "AFTER",
+    "event_manipulation": "UPDATE",
+    "action_statement": "EXECUTE FUNCTION cardora_launch_private.log_review()"
+  },
+  {
+    "event_object_table": "cardora_test_accounts",
+    "trigger_name": "cardora_test_accounts_immutable",
+    "action_timing": "BEFORE",
+    "event_manipulation": "DELETE",
+    "action_statement": "EXECUTE FUNCTION cardora_test_reject_ledger_mutation()"
+  },
+  {
+    "event_object_table": "cardora_test_accounts",
+    "trigger_name": "cardora_test_accounts_immutable",
+    "action_timing": "BEFORE",
+    "event_manipulation": "UPDATE",
+    "action_statement": "EXECUTE FUNCTION cardora_test_reject_ledger_mutation()"
+  },
+  {
+    "event_object_table": "cardora_test_entries",
+    "trigger_name": "cardora_test_entries_immutable",
+    "action_timing": "BEFORE",
+    "event_manipulation": "DELETE",
+    "action_statement": "EXECUTE FUNCTION cardora_test_reject_ledger_mutation()"
+  },
+  {
+    "event_object_table": "cardora_test_entries",
+    "trigger_name": "cardora_test_entries_immutable",
+    "action_timing": "BEFORE",
+    "event_manipulation": "UPDATE",
+    "action_statement": "EXECUTE FUNCTION cardora_test_reject_ledger_mutation()"
+  },
+  {
+    "event_object_table": "cardora_test_journals",
+    "trigger_name": "cardora_test_journals_immutable",
+    "action_timing": "BEFORE",
+    "event_manipulation": "DELETE",
+    "action_statement": "EXECUTE FUNCTION cardora_test_reject_ledger_mutation()"
+  },
+  {
+    "event_object_table": "cardora_test_journals",
+    "trigger_name": "cardora_test_journals_immutable",
+    "action_timing": "BEFORE",
+    "event_manipulation": "UPDATE",
+    "action_statement": "EXECUTE FUNCTION cardora_test_reject_ledger_mutation()"
+  },
+  {
+    "event_object_table": "order_items",
+    "trigger_name": "ptx_order_items_reserve",
+    "action_timing": "AFTER",
+    "event_manipulation": "INSERT",
+    "action_statement": "EXECUTE FUNCTION ptx_reserve_stock()"
+  },
+  {
+    "event_object_table": "seller_applications",
+    "trigger_name": "seller_application_auto_approve_seller",
+    "action_timing": "BEFORE",
+    "event_manipulation": "INSERT",
+    "action_statement": "EXECUTE FUNCTION auto_approve_seller_application()"
+  }
+]
