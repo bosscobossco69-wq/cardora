@@ -1,0 +1,662 @@
+[
+  {
+    "schemaname": "public",
+    "tablename": "card_requests",
+    "policyname": "card_requests_admin_update",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "card_requests",
+    "policyname": "card_requests_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "(user_id = current_user_row_id())"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "card_requests",
+    "policyname": "card_requests_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((user_id = current_user_row_id()) OR ( SELECT is_admin() AS is_admin))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "card_scan_results",
+    "policyname": "scan own insert",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "(user_id = current_user_row_id())"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "card_scan_results",
+    "policyname": "scan own read",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "SELECT",
+    "qual": "((user_id = current_user_row_id()) OR is_admin())",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cart_items",
+    "policyname": "cart_items_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "ALL",
+    "qual": "(EXISTS ( SELECT 1\n   FROM carts c\n  WHERE ((c.id = cart_items.cart_id) AND (c.user_id = current_user_row_id()))))",
+    "with_check": "(EXISTS ( SELECT 1\n   FROM carts c\n  WHERE ((c.id = cart_items.cart_id) AND (c.user_id = current_user_row_id()))))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "carts",
+    "policyname": "carts_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "ALL",
+    "qual": "(user_id = current_user_row_id())",
+    "with_check": "(user_id = current_user_row_id())"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "chat_messages",
+    "policyname": "chat_messages_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "(sender_user_id = current_user_row_id())"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "chat_messages",
+    "policyname": "chat_messages_read_participant_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((sender_user_id = current_user_row_id()) OR (EXISTS ( SELECT 1\n   FROM chat_threads t\n  WHERE ((t.id = chat_messages.thread_id) AND ((t.buyer_id = current_user_row_id()) OR (EXISTS ( SELECT 1\n           FROM seller_profiles s\n          WHERE ((s.id = t.seller_id) AND (s.user_id = current_user_row_id())))))))) OR ( SELECT is_admin() AS is_admin))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "chat_threads",
+    "policyname": "chat_threads_insert_participant",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((buyer_id = current_user_row_id()) OR (EXISTS ( SELECT 1\n   FROM seller_profiles s\n  WHERE ((s.id = chat_threads.seller_id) AND (s.user_id = current_user_row_id())))))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "chat_threads",
+    "policyname": "chat_threads_read_participant_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((buyer_id = current_user_row_id()) OR (EXISTS ( SELECT 1\n   FROM seller_profiles s\n  WHERE ((s.id = chat_threads.seller_id) AND (s.user_id = current_user_row_id())))) OR ( SELECT is_admin() AS is_admin))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "disputes",
+    "policyname": "disputes_admin_update",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "disputes",
+    "policyname": "disputes_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "(opened_by = current_user_row_id())"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "disputes",
+    "policyname": "disputes_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((opened_by = current_user_row_id()) OR ( SELECT is_admin() AS is_admin))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_details",
+    "policyname": "listing_details_admin_write",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "ALL",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": "( SELECT is_admin() AS is_admin)"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_details",
+    "policyname": "listing_details_public_read",
+    "permissive": "PERMISSIVE",
+    "roles": "{anon,authenticated}",
+    "cmd": "SELECT",
+    "qual": "(EXISTS ( SELECT 1\n   FROM listings l\n  WHERE ((l.id = listing_details.listing_id) AND (l.status = 'active'::text))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_details",
+    "policyname": "listing_details_seller_read_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(EXISTS ( SELECT 1\n   FROM seller_profiles s\n  WHERE ((s.id = listing_details.seller_id) AND (s.user_id = ( SELECT current_user_row_id() AS current_user_row_id)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_media",
+    "policyname": "admin media all",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "ALL",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": "( SELECT is_admin() AS is_admin)"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_media",
+    "policyname": "listing media public read approved listings",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "SELECT",
+    "qual": "((verification_status = 'approved'::text) AND (EXISTS ( SELECT 1\n   FROM listings l\n  WHERE ((l.id = listing_media.listing_id) AND (l.status = 'active'::text)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_media",
+    "policyname": "seller media own insert",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((seller_id = ( SELECT current_user_row_id() AS current_user_row_id)) AND (verification_status = 'pending'::text) AND (EXISTS ( SELECT 1\n   FROM (seller_profiles s\n     JOIN listing_details d ON ((d.seller_id = s.id)))\n  WHERE ((s.user_id = ( SELECT current_user_row_id() AS current_user_row_id)) AND (s.status = 'approved'::text) AND (d.listing_id = listing_media.listing_id)))) AND (public_url IS NULL) AND ((storage.foldername(storage_path))[1] = ( SELECT (auth.uid())::text AS uid)) AND (EXISTS ( SELECT 1\n   FROM storage.objects o\n  WHERE ((o.bucket_id = 'listing-media'::text) AND (o.name = listing_media.storage_path)))))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_media",
+    "policyname": "seller media own read",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(seller_id = current_user_row_id())",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_media_reviews",
+    "policyname": "admin media reviews read",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_submissions",
+    "policyname": "ls_insert",
+    "permissive": "PERMISSIVE",
+    "roles": "{anon,authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "(status = 'pending'::text)"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listing_submissions",
+    "policyname": "ls_select",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "is_admin()",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listings",
+    "policyname": "listings_admin_write",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "ALL",
+    "qual": "is_admin()",
+    "with_check": "is_admin()"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "listings",
+    "policyname": "listings_public_read",
+    "permissive": "PERMISSIVE",
+    "roles": "{anon,authenticated}",
+    "cmd": "SELECT",
+    "qual": "(status = 'active'::text)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_financials",
+    "policyname": "order_financials_admin_write",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "ALL",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": "( SELECT is_admin() AS is_admin)"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_financials",
+    "policyname": "order_financials_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_financials.order_id) AND (o.user_id = current_user_row_id())))) OR ( SELECT is_admin() AS is_admin))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_items",
+    "policyname": "order_items_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(is_admin() OR (order_id IN ( SELECT o.id\n   FROM (orders o\n     JOIN users u ON ((u.id = o.user_id)))\n  WHERE (u.auth_user_id = ( SELECT auth.uid() AS uid)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_items",
+    "policyname": "order_items_select_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "SELECT",
+    "qual": "is_admin()",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_items",
+    "policyname": "order_items_select_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "SELECT",
+    "qual": "(order_id IN ( SELECT o.id\n   FROM orders o\n  WHERE (o.user_id = ( SELECT users.id\n           FROM users\n          WHERE (users.auth_user_id = auth.uid())))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_shipping",
+    "policyname": "order_shipping_admin_write",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "ALL",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": "( SELECT is_admin() AS is_admin)"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "order_shipping",
+    "policyname": "order_shipping_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_shipping.order_id) AND (o.user_id = current_user_row_id())))) OR ( SELECT is_admin() AS is_admin))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "orders",
+    "policyname": "orders_admin_update",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "is_admin()",
+    "with_check": "is_admin()"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "orders",
+    "policyname": "orders_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(is_admin() OR (user_id IN ( SELECT users.id\n   FROM users\n  WHERE (users.auth_user_id = ( SELECT auth.uid() AS uid)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "orders",
+    "policyname": "orders_select_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "SELECT",
+    "qual": "is_admin()",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "orders",
+    "policyname": "orders_select_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "SELECT",
+    "qual": "(user_id = ( SELECT users.id\n   FROM users\n  WHERE (users.auth_user_id = auth.uid())))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "platform_translations",
+    "policyname": "translations public read",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "SELECT",
+    "qual": "true",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller applications admin update",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "UPDATE",
+    "qual": "is_admin()",
+    "with_check": "is_admin()"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller applications own insert",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((user_id = current_user_row_id()) AND ((char_length(TRIM(BOTH FROM COALESCE(name, ''::text))) >= 2) AND (char_length(TRIM(BOTH FROM COALESCE(name, ''::text))) <= 80)) AND ((char_length(TRIM(BOTH FROM COALESCE(email, ''::text))) >= 6) AND (char_length(TRIM(BOTH FROM COALESCE(email, ''::text))) <= 160)) AND (email ~ '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'::text) AND ((char_length(TRIM(BOTH FROM COALESCE(whatsapp, ''::text))) >= 6) AND (char_length(TRIM(BOTH FROM COALESCE(whatsapp, ''::text))) <= 32)) AND (role = ANY (ARRAY['seller'::text, 'agent'::text])) AND (char_length(COALESCE(city, ''::text)) <= 80) AND (char_length(COALESCE(shop_links, ''::text)) <= 500) AND (char_length(COALESCE(categories, ''::text)) <= 200) AND (char_length(COALESCE(monthly_volume, ''::text)) <= 60) AND (char_length(COALESCE(message, ''::text)) <= 2000) AND (status = 'pending'::text))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller applications own read",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "SELECT",
+    "qual": "((user_id = current_user_row_id()) OR is_admin())",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller_applications_admin_read",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "is_admin()",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller_applications_delete_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "DELETE",
+    "qual": "is_admin()",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller_applications_select_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "COALESCE(is_admin(), false)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_applications",
+    "policyname": "seller_applications_update_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "COALESCE(is_admin(), false)",
+    "with_check": "COALESCE(is_admin(), false)"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_profiles",
+    "policyname": "seller_profiles_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((user_id = current_user_row_id()) AND (status = 'pending'::text) AND (verification_status = 'pending'::text) AND (trust_level = 'new'::text) AND (security_deposit = (0)::numeric) AND (available_balance = (0)::numeric) AND (total_sales = (0)::numeric) AND (completed_orders = 0))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_profiles",
+    "policyname": "seller_profiles_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((user_id = current_user_row_id()) OR ( SELECT is_admin() AS is_admin))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "seller_profiles",
+    "policyname": "seller_profiles_update_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "users",
+    "policyname": "users_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "(( SELECT auth.uid() AS uid) = auth_user_id)"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "users",
+    "policyname": "users_read_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((auth_user_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "users",
+    "policyname": "users_update_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "((auth_user_id = ( SELECT auth.uid() AS uid)) OR is_admin())",
+    "with_check": "((auth_user_id = ( SELECT auth.uid() AS uid)) OR is_admin())"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "wallet_reviews",
+    "policyname": "wallet_reviews_admin_update",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "is_admin()",
+    "with_check": "is_admin()"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "wallet_reviews",
+    "policyname": "wallet_reviews_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "(EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = wallet_reviews.user_id) AND (u.auth_user_id = auth.uid()))))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "wallet_reviews",
+    "policyname": "wallet_reviews_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(is_admin() OR (user_id IN ( SELECT users.id\n   FROM users\n  WHERE (users.auth_user_id = ( SELECT auth.uid() AS uid)))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "wallet_reviews",
+    "policyname": "wallet_reviews_select_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(is_admin() OR (EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = wallet_reviews.user_id) AND (u.auth_user_id = auth.uid())))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "wallet_reviews",
+    "policyname": "wallet_reviews_update_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "is_admin()",
+    "with_check": "is_admin()"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "wallet_reviews",
+    "policyname": "wallet_reviews_update_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "(EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = wallet_reviews.user_id) AND (u.auth_user_id = auth.uid()))))",
+    "with_check": "(EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = wallet_reviews.user_id) AND (u.auth_user_id = auth.uid()))))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "wallet_transactions",
+    "policyname": "wallet_transactions_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "(is_admin() OR (EXISTS ( SELECT 1\n   FROM users u\n  WHERE ((u.id = wallet_transactions.user_id) AND (u.auth_user_id = auth.uid())))))",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "withdrawal_requests",
+    "policyname": "withdrawals_admin_update",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "UPDATE",
+    "qual": "( SELECT is_admin() AS is_admin)",
+    "with_check": null
+  },
+  {
+    "schemaname": "public",
+    "tablename": "withdrawal_requests",
+    "policyname": "withdrawals_insert_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{public}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((user_id = current_user_row_id()) AND (amount >= (100)::numeric))"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "withdrawal_requests",
+    "policyname": "withdrawals_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((user_id = current_user_row_id()) OR ( SELECT is_admin() AS is_admin))",
+    "with_check": null
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "objects",
+    "policyname": "admin listing media all",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "ALL",
+    "qual": "((bucket_id = 'listing-media'::text) AND ( SELECT is_admin() AS is_admin))",
+    "with_check": "((bucket_id = 'listing-media'::text) AND ( SELECT is_admin() AS is_admin))"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "objects",
+    "policyname": "deposit_proofs_read_own_or_admin",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "false",
+    "with_check": null
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "objects",
+    "policyname": "deposit_proofs_upload_own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "false"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "objects",
+    "policyname": "seller listing media read own",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "SELECT",
+    "qual": "((bucket_id = 'listing-media'::text) AND ((storage.foldername(name))[1] = ( SELECT (auth.uid())::text AS uid)))",
+    "with_check": null
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "objects",
+    "policyname": "seller listing media upload",
+    "permissive": "PERMISSIVE",
+    "roles": "{authenticated}",
+    "cmd": "INSERT",
+    "qual": null,
+    "with_check": "((bucket_id = 'listing-media'::text) AND ((storage.foldername(name))[1] = ( SELECT (auth.uid())::text AS uid)) AND (EXISTS ( SELECT 1\n   FROM seller_profiles s\n  WHERE ((s.user_id = ( SELECT current_user_row_id() AS current_user_row_id)) AND (s.status = 'approved'::text)))))"
+  }
+]
