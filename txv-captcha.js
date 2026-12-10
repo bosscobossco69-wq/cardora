@@ -13,6 +13,8 @@ return await new Promise((resolve,reject)=>{
 const l=labels[document.documentElement.lang.slice(0,2)]||labels.en;
 const d=document.createElement('dialog'), h=document.createElement('h2'), host=document.createElement('div'), cancel=document.createElement('button');
 h.textContent=l[0];d.setAttribute('aria-label',l[0]);cancel.textContent=l[1];cancel.type='button';
+cancel.style.setProperty('background','#E5FF00','important');
+cancel.style.setProperty('color','#21151F','important');
 d.style.cssText='max-width:calc(100vw - 24px);padding:16px;background:#291820;color:#fff4eb;border:1px solid #ab8745;border-radius:14px;box-sizing:border-box';
 host.style.cssText='width:100%;min-width:0';
 d.append(h,host,cancel);document.body.append(d);
