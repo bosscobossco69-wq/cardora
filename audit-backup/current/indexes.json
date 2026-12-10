@@ -1,0 +1,422 @@
+[
+  {
+    "tablename": "agent_profiles",
+    "indexname": "agent_profiles_application_id_key",
+    "indexdef": "CREATE UNIQUE INDEX agent_profiles_application_id_key ON public.agent_profiles USING btree (application_id)"
+  },
+  {
+    "tablename": "agent_profiles",
+    "indexname": "agent_profiles_pkey",
+    "indexdef": "CREATE UNIQUE INDEX agent_profiles_pkey ON public.agent_profiles USING btree (id)"
+  },
+  {
+    "tablename": "agent_profiles",
+    "indexname": "agent_profiles_referral_code_key",
+    "indexdef": "CREATE UNIQUE INDEX agent_profiles_referral_code_key ON public.agent_profiles USING btree (referral_code)"
+  },
+  {
+    "tablename": "agent_profiles",
+    "indexname": "agent_profiles_user_id_key",
+    "indexdef": "CREATE UNIQUE INDEX agent_profiles_user_id_key ON public.agent_profiles USING btree (user_id)"
+  },
+  {
+    "tablename": "cardora_community_snapshot",
+    "indexname": "cardora_community_snapshot_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cardora_community_snapshot_pkey ON public.cardora_community_snapshot USING btree (singleton)"
+  },
+  {
+    "tablename": "cardora_growth_counts",
+    "indexname": "cardora_growth_counts_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cardora_growth_counts_pkey ON public.cardora_growth_counts USING btree (day_myt, source, event)"
+  },
+  {
+    "tablename": "cardora_launch_applications",
+    "indexname": "cardora_launch_applications_owner_id_kind_key",
+    "indexdef": "CREATE UNIQUE INDEX cardora_launch_applications_owner_id_kind_key ON public.cardora_launch_applications USING btree (owner_id, kind)"
+  },
+  {
+    "tablename": "cardora_launch_applications",
+    "indexname": "cardora_launch_applications_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cardora_launch_applications_pkey ON public.cardora_launch_applications USING btree (id)"
+  },
+  {
+    "tablename": "cardora_member_details",
+    "indexname": "cardora_member_details_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cardora_member_details_pkey ON public.cardora_member_details USING btree (owner_id)"
+  },
+  {
+    "tablename": "cardora_test_accounts",
+    "indexname": "cardora_test_accounts_identity_uq",
+    "indexdef": "CREATE UNIQUE INDEX cardora_test_accounts_identity_uq ON public.cardora_test_accounts USING btree (account_code, owner_type, COALESCE(owner_id, '00000000-0000-0000-0000-000000000000'::uuid), currency)"
+  },
+  {
+    "tablename": "cardora_test_accounts",
+    "indexname": "cardora_test_accounts_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cardora_test_accounts_pkey ON public.cardora_test_accounts USING btree (id)"
+  },
+  {
+    "tablename": "cardora_test_entries",
+    "indexname": "cardora_test_entries_account_idx",
+    "indexdef": "CREATE INDEX cardora_test_entries_account_idx ON public.cardora_test_entries USING btree (account_id, journal_id)"
+  },
+  {
+    "tablename": "cardora_test_entries",
+    "indexname": "cardora_test_entries_journal_id_line_no_key",
+    "indexdef": "CREATE UNIQUE INDEX cardora_test_entries_journal_id_line_no_key ON public.cardora_test_entries USING btree (journal_id, line_no)"
+  },
+  {
+    "tablename": "cardora_test_entries",
+    "indexname": "cardora_test_entries_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cardora_test_entries_pkey ON public.cardora_test_entries USING btree (id)"
+  },
+  {
+    "tablename": "cardora_test_journals",
+    "indexname": "cardora_test_journals_idempotency_key_key",
+    "indexdef": "CREATE UNIQUE INDEX cardora_test_journals_idempotency_key_key ON public.cardora_test_journals USING btree (idempotency_key)"
+  },
+  {
+    "tablename": "cardora_test_journals",
+    "indexname": "cardora_test_journals_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cardora_test_journals_pkey ON public.cardora_test_journals USING btree (id)"
+  },
+  {
+    "tablename": "cardora_test_journals",
+    "indexname": "cardora_test_journals_reference_idx",
+    "indexdef": "CREATE INDEX cardora_test_journals_reference_idx ON public.cardora_test_journals USING btree (reference_type, reference_id)"
+  },
+  {
+    "tablename": "cardora_test_journals",
+    "indexname": "cardora_test_journals_reversal_of_id_key",
+    "indexdef": "CREATE UNIQUE INDEX cardora_test_journals_reversal_of_id_key ON public.cardora_test_journals USING btree (reversal_of_id)"
+  },
+  {
+    "tablename": "cart_items",
+    "indexname": "cart_items_pkey",
+    "indexdef": "CREATE UNIQUE INDEX cart_items_pkey ON public.cart_items USING btree (id)"
+  },
+  {
+    "tablename": "carts",
+    "indexname": "carts_pkey",
+    "indexdef": "CREATE UNIQUE INDEX carts_pkey ON public.carts USING btree (id)"
+  },
+  {
+    "tablename": "carts",
+    "indexname": "carts_user_id_key",
+    "indexdef": "CREATE UNIQUE INDEX carts_user_id_key ON public.carts USING btree (user_id)"
+  },
+  {
+    "tablename": "listing_details",
+    "indexname": "listing_details_pkey",
+    "indexdef": "CREATE UNIQUE INDEX listing_details_pkey ON public.listing_details USING btree (listing_id)"
+  },
+  {
+    "tablename": "listing_submissions",
+    "indexname": "listing_submissions_pkey",
+    "indexdef": "CREATE UNIQUE INDEX listing_submissions_pkey ON public.listing_submissions USING btree (id)"
+  },
+  {
+    "tablename": "listings",
+    "indexname": "listings_pkey",
+    "indexdef": "CREATE UNIQUE INDEX listings_pkey ON public.listings USING btree (id)"
+  },
+  {
+    "tablename": "order_financials",
+    "indexname": "order_financials_pkey",
+    "indexdef": "CREATE UNIQUE INDEX order_financials_pkey ON public.order_financials USING btree (order_id)"
+  },
+  {
+    "tablename": "order_items",
+    "indexname": "order_items_pkey",
+    "indexdef": "CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)"
+  },
+  {
+    "tablename": "order_shipping",
+    "indexname": "order_shipping_order_id_key",
+    "indexdef": "CREATE UNIQUE INDEX order_shipping_order_id_key ON public.order_shipping USING btree (order_id)"
+  },
+  {
+    "tablename": "order_shipping",
+    "indexname": "order_shipping_pkey",
+    "indexdef": "CREATE UNIQUE INDEX order_shipping_pkey ON public.order_shipping USING btree (id)"
+  },
+  {
+    "tablename": "orders",
+    "indexname": "orders_order_id_key",
+    "indexdef": "CREATE UNIQUE INDEX orders_order_id_key ON public.orders USING btree (order_id)"
+  },
+  {
+    "tablename": "orders",
+    "indexname": "orders_pkey",
+    "indexdef": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)"
+  },
+  {
+    "tablename": "ptx_ai_rate_limits",
+    "indexname": "ptx_ai_rate_limits_pkey",
+    "indexdef": "CREATE UNIQUE INDEX ptx_ai_rate_limits_pkey ON public.ptx_ai_rate_limits USING btree (rate_key)"
+  },
+  {
+    "tablename": "ptx_email_otps",
+    "indexname": "ptx_email_otps_pkey",
+    "indexdef": "CREATE UNIQUE INDEX ptx_email_otps_pkey ON public.ptx_email_otps USING btree (id)"
+  },
+  {
+    "tablename": "seller_applications",
+    "indexname": "seller_applications_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_applications_pkey ON public.seller_applications USING btree (id)"
+  },
+  {
+    "tablename": "seller_listing_reviews",
+    "indexname": "seller_listing_reviews_listing_cycle_uidx",
+    "indexdef": "CREATE UNIQUE INDEX seller_listing_reviews_listing_cycle_uidx ON public.seller_listing_reviews USING btree (listing_id, review_cycle)"
+  },
+  {
+    "tablename": "seller_listing_reviews",
+    "indexname": "seller_listing_reviews_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_listing_reviews_pkey ON public.seller_listing_reviews USING btree (id)"
+  },
+  {
+    "tablename": "seller_listing_reviews",
+    "indexname": "seller_listing_reviews_queue_idx",
+    "indexdef": "CREATE INDEX seller_listing_reviews_queue_idx ON public.seller_listing_reviews USING btree (status, submitted_at)"
+  },
+  {
+    "tablename": "seller_profiles",
+    "indexname": "seller_profiles_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_profiles_pkey ON public.seller_profiles USING btree (id)"
+  },
+  {
+    "tablename": "seller_profiles",
+    "indexname": "seller_profiles_user_id_key",
+    "indexdef": "CREATE UNIQUE INDEX seller_profiles_user_id_key ON public.seller_profiles USING btree (user_id)"
+  },
+  {
+    "tablename": "seller_review_usage",
+    "indexname": "seller_review_usage_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_review_usage_pkey ON public.seller_review_usage USING btree (id)"
+  },
+  {
+    "tablename": "seller_review_usage",
+    "indexname": "seller_review_usage_subscription_id_listing_id_review_cycle_key",
+    "indexdef": "CREATE UNIQUE INDEX seller_review_usage_subscription_id_listing_id_review_cycle_key ON public.seller_review_usage USING btree (subscription_id, listing_id, review_cycle)"
+  },
+  {
+    "tablename": "seller_subscription_events",
+    "indexname": "seller_subscription_events_idempotency_key_key",
+    "indexdef": "CREATE UNIQUE INDEX seller_subscription_events_idempotency_key_key ON public.seller_subscription_events USING btree (idempotency_key)"
+  },
+  {
+    "tablename": "seller_subscription_events",
+    "indexname": "seller_subscription_events_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_subscription_events_pkey ON public.seller_subscription_events USING btree (id)"
+  },
+  {
+    "tablename": "seller_subscription_payment_intents",
+    "indexname": "seller_subscription_payment_intents_external_reference_key",
+    "indexdef": "CREATE UNIQUE INDEX seller_subscription_payment_intents_external_reference_key ON public.seller_subscription_payment_intents USING btree (external_reference)"
+  },
+  {
+    "tablename": "seller_subscription_payment_intents",
+    "indexname": "seller_subscription_payment_intents_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_subscription_payment_intents_pkey ON public.seller_subscription_payment_intents USING btree (id)"
+  },
+  {
+    "tablename": "seller_subscription_payment_intents",
+    "indexname": "seller_subscription_payment_intents_provider_bill_code_key",
+    "indexdef": "CREATE UNIQUE INDEX seller_subscription_payment_intents_provider_bill_code_key ON public.seller_subscription_payment_intents USING btree (provider_bill_code)"
+  },
+  {
+    "tablename": "seller_subscription_payment_intents",
+    "indexname": "seller_subscription_payment_intents_seller_created",
+    "indexdef": "CREATE INDEX seller_subscription_payment_intents_seller_created ON public.seller_subscription_payment_intents USING btree (seller_profile_id, created_at DESC)"
+  },
+  {
+    "tablename": "seller_subscription_payment_intents",
+    "indexname": "seller_subscription_payment_intents_status_expiry",
+    "indexdef": "CREATE INDEX seller_subscription_payment_intents_status_expiry ON public.seller_subscription_payment_intents USING btree (status, expires_at)"
+  },
+  {
+    "tablename": "seller_subscription_plans",
+    "indexname": "seller_subscription_plans_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_subscription_plans_pkey ON public.seller_subscription_plans USING btree (code)"
+  },
+  {
+    "tablename": "seller_subscriptions",
+    "indexname": "seller_subscriptions_one_current_per_seller",
+    "indexdef": "CREATE UNIQUE INDEX seller_subscriptions_one_current_per_seller ON public.seller_subscriptions USING btree (seller_profile_id) WHERE is_current"
+  },
+  {
+    "tablename": "seller_subscriptions",
+    "indexname": "seller_subscriptions_pkey",
+    "indexdef": "CREATE UNIQUE INDEX seller_subscriptions_pkey ON public.seller_subscriptions USING btree (id)"
+  },
+  {
+    "tablename": "seller_subscriptions",
+    "indexname": "seller_subscriptions_seller_history",
+    "indexdef": "CREATE INDEX seller_subscriptions_seller_history ON public.seller_subscriptions USING btree (seller_profile_id, created_at DESC)"
+  },
+  {
+    "tablename": "test_disputes",
+    "indexname": "idx_test_disputes_order_id",
+    "indexdef": "CREATE INDEX idx_test_disputes_order_id ON public.test_disputes USING btree (order_id)"
+  },
+  {
+    "tablename": "test_disputes",
+    "indexname": "idx_test_disputes_seller_profile_id",
+    "indexdef": "CREATE INDEX idx_test_disputes_seller_profile_id ON public.test_disputes USING btree (seller_profile_id)"
+  },
+  {
+    "tablename": "test_disputes",
+    "indexname": "test_disputes_pkey",
+    "indexdef": "CREATE UNIQUE INDEX test_disputes_pkey ON public.test_disputes USING btree (id)"
+  },
+  {
+    "tablename": "test_financial_ledger",
+    "indexname": "idx_test_financial_ledger_seller_profile_id",
+    "indexdef": "CREATE INDEX idx_test_financial_ledger_seller_profile_id ON public.test_financial_ledger USING btree (seller_profile_id)"
+  },
+  {
+    "tablename": "test_financial_ledger",
+    "indexname": "test_financial_ledger_order_id_seller_profile_id_entry_type_key",
+    "indexdef": "CREATE UNIQUE INDEX test_financial_ledger_order_id_seller_profile_id_entry_type_key ON public.test_financial_ledger USING btree (order_id, seller_profile_id, entry_type)"
+  },
+  {
+    "tablename": "test_financial_ledger",
+    "indexname": "test_financial_ledger_pkey",
+    "indexdef": "CREATE UNIQUE INDEX test_financial_ledger_pkey ON public.test_financial_ledger USING btree (id)"
+  },
+  {
+    "tablename": "test_listing_sellers",
+    "indexname": "idx_test_listing_sellers_seller_profile_id",
+    "indexdef": "CREATE INDEX idx_test_listing_sellers_seller_profile_id ON public.test_listing_sellers USING btree (seller_profile_id)"
+  },
+  {
+    "tablename": "test_listing_sellers",
+    "indexname": "test_listing_sellers_pkey",
+    "indexdef": "CREATE UNIQUE INDEX test_listing_sellers_pkey ON public.test_listing_sellers USING btree (listing_id)"
+  },
+  {
+    "tablename": "test_order_seller_financials",
+    "indexname": "test_order_seller_financials_pkey",
+    "indexdef": "CREATE UNIQUE INDEX test_order_seller_financials_pkey ON public.test_order_seller_financials USING btree (order_id, seller_profile_id)"
+  },
+  {
+    "tablename": "test_payment_webhook_events",
+    "indexname": "test_payment_webhook_events_pkey",
+    "indexdef": "CREATE UNIQUE INDEX test_payment_webhook_events_pkey ON public.test_payment_webhook_events USING btree (provider, event_id)"
+  },
+  {
+    "tablename": "test_withdrawal_idempotency",
+    "indexname": "test_withdrawal_idempotency_pkey",
+    "indexdef": "CREATE UNIQUE INDEX test_withdrawal_idempotency_pkey ON public.test_withdrawal_idempotency USING btree (idempotency_key)"
+  },
+  {
+    "tablename": "test_withdrawal_idempotency",
+    "indexname": "test_withdrawal_idempotency_withdrawal_id_key",
+    "indexdef": "CREATE UNIQUE INDEX test_withdrawal_idempotency_withdrawal_id_key ON public.test_withdrawal_idempotency USING btree (withdrawal_id)"
+  },
+  {
+    "tablename": "test_withdrawal_ledger",
+    "indexname": "idx_test_withdrawal_ledger_seller_profile_id",
+    "indexdef": "CREATE INDEX idx_test_withdrawal_ledger_seller_profile_id ON public.test_withdrawal_ledger USING btree (seller_profile_id)"
+  },
+  {
+    "tablename": "test_withdrawal_ledger",
+    "indexname": "test_withdrawal_ledger_pkey",
+    "indexdef": "CREATE UNIQUE INDEX test_withdrawal_ledger_pkey ON public.test_withdrawal_ledger USING btree (id)"
+  },
+  {
+    "tablename": "test_withdrawal_ledger",
+    "indexname": "test_withdrawal_ledger_withdrawal_id_entry_type_key",
+    "indexdef": "CREATE UNIQUE INDEX test_withdrawal_ledger_withdrawal_id_entry_type_key ON public.test_withdrawal_ledger USING btree (withdrawal_id, entry_type)"
+  },
+  {
+    "tablename": "test_withdrawal_requests",
+    "indexname": "idx_test_withdrawal_requests_seller_profile_id",
+    "indexdef": "CREATE INDEX idx_test_withdrawal_requests_seller_profile_id ON public.test_withdrawal_requests USING btree (seller_profile_id)"
+  },
+  {
+    "tablename": "test_withdrawal_requests",
+    "indexname": "test_withdrawal_requests_pkey",
+    "indexdef": "CREATE UNIQUE INDEX test_withdrawal_requests_pkey ON public.test_withdrawal_requests USING btree (id)"
+  },
+  {
+    "tablename": "txv_member_country",
+    "indexname": "txv_member_country_pkey",
+    "indexdef": "CREATE UNIQUE INDEX txv_member_country_pkey ON public.txv_member_country USING btree (user_id)"
+  },
+  {
+    "tablename": "txv_operating_eligibility",
+    "indexname": "txv_operating_eligibility_pkey",
+    "indexdef": "CREATE UNIQUE INDEX txv_operating_eligibility_pkey ON public.txv_operating_eligibility USING btree (user_id, kind)"
+  },
+  {
+    "tablename": "txv_preview_view_guard",
+    "indexname": "txv_preview_view_guard_pkey",
+    "indexdef": "CREATE UNIQUE INDEX txv_preview_view_guard_pkey ON public.txv_preview_view_guard USING btree (day_myt, visitor_hash)"
+  },
+  {
+    "tablename": "txv_production_statistics_eligibility",
+    "indexname": "txv_production_statistics_eligibility_pkey",
+    "indexdef": "CREATE UNIQUE INDEX txv_production_statistics_eligibility_pkey ON public.txv_production_statistics_eligibility USING btree (user_id, kind)"
+  },
+  {
+    "tablename": "txv_production_view_guard",
+    "indexname": "txv_production_view_guard_pkey",
+    "indexdef": "CREATE UNIQUE INDEX txv_production_view_guard_pkey ON public.txv_production_view_guard USING btree (day_myt, visitor_hash)"
+  },
+  {
+    "tablename": "txv_reward_order_review",
+    "indexname": "txv_reward_order_review_pkey",
+    "indexdef": "CREATE UNIQUE INDEX txv_reward_order_review_pkey ON public.txv_reward_order_review USING btree (order_id)"
+  },
+  {
+    "tablename": "txv_reward_order_review",
+    "indexname": "txv_reward_order_review_seller_idx",
+    "indexdef": "CREATE INDEX txv_reward_order_review_seller_idx ON public.txv_reward_order_review USING btree (seller_user_id, completed_at)"
+  },
+  {
+    "tablename": "txv_website_view_daily",
+    "indexname": "txv_website_view_daily_pkey",
+    "indexdef": "CREATE UNIQUE INDEX txv_website_view_daily_pkey ON public.txv_website_view_daily USING btree (environment, day_myt)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_auth_user_id_key",
+    "indexdef": "CREATE UNIQUE INDEX users_auth_user_id_key ON public.users USING btree (auth_user_id)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_email_key",
+    "indexdef": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_member_id_key",
+    "indexdef": "CREATE UNIQUE INDEX users_member_id_key ON public.users USING btree (member_id)"
+  },
+  {
+    "tablename": "users",
+    "indexname": "users_pkey",
+    "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+  },
+  {
+    "tablename": "wallet_reviews",
+    "indexname": "wallet_reviews_pkey",
+    "indexdef": "CREATE UNIQUE INDEX wallet_reviews_pkey ON public.wallet_reviews USING btree (id)"
+  },
+  {
+    "tablename": "wallet_reviews",
+    "indexname": "wallet_reviews_review_id_key",
+    "indexdef": "CREATE UNIQUE INDEX wallet_reviews_review_id_key ON public.wallet_reviews USING btree (review_id)"
+  },
+  {
+    "tablename": "wallet_transactions",
+    "indexname": "wallet_transactions_pkey",
+    "indexdef": "CREATE UNIQUE INDEX wallet_transactions_pkey ON public.wallet_transactions USING btree (id)"
+  },
+  {
+    "tablename": "withdrawal_requests",
+    "indexname": "withdrawal_requests_pkey",
+    "indexdef": "CREATE UNIQUE INDEX withdrawal_requests_pkey ON public.withdrawal_requests USING btree (id)"
+  }
+]
