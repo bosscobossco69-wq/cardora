@@ -1,0 +1,3494 @@
+[
+  {
+    "table_name": "agent_profiles",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "agent_profiles",
+    "column_name": "user_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "agent_profiles",
+    "column_name": "application_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "agent_profiles",
+    "column_name": "status",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'active'::text"
+  },
+  {
+    "table_name": "agent_profiles",
+    "column_name": "referral_code",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "agent_profiles",
+    "column_name": "display_name",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "agent_profiles",
+    "column_name": "created_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "agent_profiles",
+    "column_name": "updated_at",
+    "ordinal_position": 8,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "cardora_community_snapshot",
+    "column_name": "singleton",
+    "ordinal_position": 1,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "NO",
+    "column_default": "true"
+  },
+  {
+    "table_name": "cardora_community_snapshot",
+    "column_name": "registered_members",
+    "ordinal_position": 2,
+    "data_type": "bigint",
+    "udt_name": "int8",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_community_snapshot",
+    "column_name": "verified_members",
+    "ordinal_position": 3,
+    "data_type": "bigint",
+    "udt_name": "int8",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_community_snapshot",
+    "column_name": "new_today",
+    "ordinal_position": 4,
+    "data_type": "bigint",
+    "udt_name": "int8",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_community_snapshot",
+    "column_name": "day_myt",
+    "ordinal_position": 5,
+    "data_type": "date",
+    "udt_name": "date",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_community_snapshot",
+    "column_name": "measured_at",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_growth_counts",
+    "column_name": "day_myt",
+    "ordinal_position": 1,
+    "data_type": "date",
+    "udt_name": "date",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_growth_counts",
+    "column_name": "source",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_growth_counts",
+    "column_name": "event",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_growth_counts",
+    "column_name": "hits",
+    "ordinal_position": 4,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "owner_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "auth.uid()"
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "kind",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "name",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "region",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "contact",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "categories",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "details",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "''::text"
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "consent_version",
+    "ordinal_position": 9,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "consented_at",
+    "ordinal_position": 10,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "status",
+    "ordinal_position": 11,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "cardora_launch_applications",
+    "column_name": "created_at",
+    "ordinal_position": 12,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "cardora_member_details",
+    "column_name": "owner_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "auth.uid()"
+  },
+  {
+    "table_name": "cardora_member_details",
+    "column_name": "nickname",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "''::text"
+  },
+  {
+    "table_name": "cardora_member_details",
+    "column_name": "region",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "''::text"
+  },
+  {
+    "table_name": "cardora_member_details",
+    "column_name": "bio",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "''::text"
+  },
+  {
+    "table_name": "cardora_member_details",
+    "column_name": "avatar",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'star'::text"
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "account_code",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "account_name",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "account_type",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "owner_type",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "owner_id",
+    "ordinal_position": 6,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "currency",
+    "ordinal_position": 7,
+    "data_type": "character",
+    "udt_name": "bpchar",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "is_active",
+    "ordinal_position": 8,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "NO",
+    "column_default": "true"
+  },
+  {
+    "table_name": "cardora_test_accounts",
+    "column_name": "created_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "journal_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "line_no",
+    "ordinal_position": 3,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "account_id",
+    "ordinal_position": 4,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "debit",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "credit",
+    "ordinal_position": 6,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "currency",
+    "ordinal_position": 7,
+    "data_type": "character",
+    "udt_name": "bpchar",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "memo",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_entries",
+    "column_name": "created_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "idempotency_key",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "reference_type",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "reference_id",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "event_type",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "currency",
+    "ordinal_position": 6,
+    "data_type": "character",
+    "udt_name": "bpchar",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "description",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "reversal_of_id",
+    "ordinal_position": 8,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "posted_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "cardora_test_journals",
+    "column_name": "created_at",
+    "ordinal_position": 10,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "cart_items",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "cart_items",
+    "column_name": "cart_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cart_items",
+    "column_name": "listing_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "cart_items",
+    "column_name": "quantity",
+    "ordinal_position": 4,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "1"
+  },
+  {
+    "table_name": "cart_items",
+    "column_name": "created_at",
+    "ordinal_position": 5,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "carts",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "carts",
+    "column_name": "user_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "carts",
+    "column_name": "created_at",
+    "ordinal_position": 3,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "carts",
+    "column_name": "updated_at",
+    "ordinal_position": 4,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "listing_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "seller_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "set_name",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "card_number",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "language",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "condition",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "grading_company",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "grading_grade",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "shipping_fee",
+    "ordinal_position": 9,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "shipping_country",
+    "ordinal_position": 10,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "description",
+    "ordinal_position": 11,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "verification_code",
+    "ordinal_position": 12,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "verification_status",
+    "ordinal_position": 13,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "image_hash",
+    "ordinal_position": 14,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "created_at",
+    "ordinal_position": 15,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "listing_details",
+    "column_name": "updated_at",
+    "ordinal_position": 16,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "card_name",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "card_set",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "card_number",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "rarity",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "condition",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "price",
+    "ordinal_position": 7,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "currency",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'USD'::text"
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "description",
+    "ordinal_position": 9,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "scan_result",
+    "ordinal_position": 10,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "flag",
+    "ordinal_position": 11,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "submitter_email",
+    "ordinal_position": 12,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "status",
+    "ordinal_position": 13,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "created_at",
+    "ordinal_position": 14,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "listing_submissions",
+    "column_name": "decided_at",
+    "ordinal_position": 15,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "listings",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "listings",
+    "column_name": "title",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "listings",
+    "column_name": "price",
+    "ordinal_position": 3,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "listings",
+    "column_name": "currency",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'USD'::text"
+  },
+  {
+    "table_name": "listings",
+    "column_name": "inventory",
+    "ordinal_position": 5,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "listings",
+    "column_name": "status",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending_review'::text"
+  },
+  {
+    "table_name": "listings",
+    "column_name": "created_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "order_financials",
+    "column_name": "order_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "order_financials",
+    "column_name": "item_subtotal",
+    "ordinal_position": 2,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "order_financials",
+    "column_name": "shipping_total",
+    "ordinal_position": 3,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "order_financials",
+    "column_name": "platform_fee",
+    "ordinal_position": 4,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "order_financials",
+    "column_name": "seller_net",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "order_financials",
+    "column_name": "currency",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'USD'::text"
+  },
+  {
+    "table_name": "order_financials",
+    "column_name": "settled_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_financials",
+    "column_name": "created_at",
+    "ordinal_position": 8,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "order_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "listing_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "quantity",
+    "ordinal_position": 4,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "1"
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "unit_price",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "order_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "courier",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "tracking_number",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "shipping_proof_url",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "ship_date",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "estimated_delivery_date",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "delivered_at",
+    "ordinal_position": 8,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "buyer_protection_ends_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "status",
+    "ordinal_position": 10,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'awaiting_shipment'::text"
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "created_at",
+    "ordinal_position": 11,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "order_shipping",
+    "column_name": "updated_at",
+    "ordinal_position": 12,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "order_id",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "orders",
+    "column_name": "user_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "orders",
+    "column_name": "status",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "total",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "currency",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'USD'::text"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "created_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "orders",
+    "column_name": "updated_at",
+    "ordinal_position": 8,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "ptx_ai_rate_limits",
+    "column_name": "rate_key",
+    "ordinal_position": 1,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "ptx_ai_rate_limits",
+    "column_name": "window_started_at",
+    "ordinal_position": 2,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "ptx_ai_rate_limits",
+    "column_name": "request_count",
+    "ordinal_position": 3,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "ptx_ai_rate_limits",
+    "column_name": "updated_at",
+    "ordinal_position": 4,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "ptx_email_otps",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "ptx_email_otps",
+    "column_name": "email",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "ptx_email_otps",
+    "column_name": "code_hash",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "ptx_email_otps",
+    "column_name": "expires_at",
+    "ordinal_position": 4,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "ptx_email_otps",
+    "column_name": "attempts",
+    "ordinal_position": 5,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "ptx_email_otps",
+    "column_name": "consumed_at",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "ptx_email_otps",
+    "column_name": "created_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "public_seller_leaderboard",
+    "column_name": "display_name",
+    "ordinal_position": 1,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "public_seller_leaderboard",
+    "column_name": "completed_orders",
+    "ordinal_position": 2,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "public_seller_leaderboard",
+    "column_name": "verified",
+    "ordinal_position": 3,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "user_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "status",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "created_at",
+    "ordinal_position": 4,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "name",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "email",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "whatsapp",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "city",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "role",
+    "ordinal_position": 9,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": "'seller'::text"
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "shop_links",
+    "ordinal_position": 10,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "card_count",
+    "ordinal_position": 11,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "categories",
+    "ordinal_position": 12,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "monthly_volume",
+    "ordinal_position": 13,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "message",
+    "ordinal_position": 14,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "expected_listing_count",
+    "ordinal_position": 15,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "requested_review_mode",
+    "ordinal_position": 16,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_applications",
+    "column_name": "requested_plan_code",
+    "ordinal_position": 17,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "listing_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "subscription_id",
+    "ordinal_position": 4,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "review_mode",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "status",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'queued'::text"
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "ai_decision",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "ai_reason",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "human_decision",
+    "ordinal_position": 9,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "human_reason",
+    "ordinal_position": 10,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "reviewer_user_id",
+    "ordinal_position": 11,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "review_cycle",
+    "ordinal_position": 12,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "1"
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "allowance_consumed",
+    "ordinal_position": 13,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "NO",
+    "column_default": "false"
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "submitted_at",
+    "ordinal_position": 14,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "reviewed_at",
+    "ordinal_position": 15,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "created_at",
+    "ordinal_position": 16,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_listing_reviews",
+    "column_name": "updated_at",
+    "ordinal_position": 17,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "user_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "status",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "trust_level",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'new'::text"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "display_name",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "bio",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "verification_status",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "security_deposit",
+    "ordinal_position": 8,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "available_balance",
+    "ordinal_position": 9,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "total_sales",
+    "ordinal_position": 10,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "completed_orders",
+    "ordinal_position": 11,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "created_at",
+    "ordinal_position": 12,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_profiles",
+    "column_name": "updated_at",
+    "ordinal_position": 13,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_review_usage",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "seller_review_usage",
+    "column_name": "subscription_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_review_usage",
+    "column_name": "listing_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_review_usage",
+    "column_name": "review_cycle",
+    "ordinal_position": 4,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_review_usage",
+    "column_name": "period_start",
+    "ordinal_position": 5,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_review_usage",
+    "column_name": "period_end",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_review_usage",
+    "column_name": "consumed_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_review_usage",
+    "column_name": "created_at",
+    "ordinal_position": 8,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "subscription_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "event_type",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "amount",
+    "ordinal_position": 4,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "currency",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "provider",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "provider_event_id",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "journal_id",
+    "ordinal_position": 8,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "idempotency_key",
+    "ordinal_position": 9,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "metadata",
+    "ordinal_position": 10,
+    "data_type": "jsonb",
+    "udt_name": "jsonb",
+    "is_nullable": "NO",
+    "column_default": "'{}'::jsonb"
+  },
+  {
+    "table_name": "seller_subscription_events",
+    "column_name": "created_at",
+    "ordinal_position": 11,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "current_subscription_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "target_plan_code",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "amount",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "currency",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'MYR'::text"
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "provider",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'toyyibpay'::text"
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "external_reference",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "provider_bill_code",
+    "ordinal_position": 9,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "status",
+    "ordinal_position": 10,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'created'::text"
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "expires_at",
+    "ordinal_position": 11,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "verified_at",
+    "ordinal_position": 12,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "provider_transaction_ref",
+    "ordinal_position": 13,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "provider_payload_hash",
+    "ordinal_position": 14,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "metadata",
+    "ordinal_position": 15,
+    "data_type": "jsonb",
+    "udt_name": "jsonb",
+    "is_nullable": "NO",
+    "column_default": "'{}'::jsonb"
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "created_at",
+    "ordinal_position": 16,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscription_payment_intents",
+    "column_name": "updated_at",
+    "ordinal_position": 17,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "code",
+    "ordinal_position": 1,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "name",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "price",
+    "ordinal_position": 3,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "billing_currency",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'MYR'::text"
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "listing_limit",
+    "ordinal_position": 5,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "trial_days",
+    "ordinal_position": 6,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "7"
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "grace_days",
+    "ordinal_position": 7,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "7"
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "is_active",
+    "ordinal_position": 8,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "NO",
+    "column_default": "true"
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "created_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "updated_at",
+    "ordinal_position": 10,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "tier_code",
+    "ordinal_position": 11,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "review_mode",
+    "ordinal_position": 12,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscription_plans",
+    "column_name": "included_human_reviews",
+    "ordinal_position": 13,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "plan_code",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "status",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "started_at",
+    "ordinal_position": 5,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "trial_ends_at",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "current_period_starts_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "current_period_ends_at",
+    "ordinal_position": 8,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "grace_ends_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "cancel_at_period_end",
+    "ordinal_position": 10,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "NO",
+    "column_default": "false"
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "is_current",
+    "ordinal_position": 11,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "NO",
+    "column_default": "true"
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "created_at",
+    "ordinal_position": 12,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "updated_at",
+    "ordinal_position": 13,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "current_review_mode",
+    "ordinal_position": 14,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "next_review_mode",
+    "ordinal_position": 15,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "mode_change_effective_at",
+    "ordinal_position": 16,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "seller_subscriptions",
+    "column_name": "human_review_allowance",
+    "ordinal_position": 17,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "test_disputes",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "test_disputes",
+    "column_name": "order_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_disputes",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_disputes",
+    "column_name": "status",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'open'::text"
+  },
+  {
+    "table_name": "test_disputes",
+    "column_name": "resolution",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "test_disputes",
+    "column_name": "created_at",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "test_disputes",
+    "column_name": "resolved_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "test_financial_ledger",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "test_financial_ledger",
+    "column_name": "order_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_financial_ledger",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_financial_ledger",
+    "column_name": "entry_type",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_financial_ledger",
+    "column_name": "amount",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_financial_ledger",
+    "column_name": "currency",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'USD'::text"
+  },
+  {
+    "table_name": "test_financial_ledger",
+    "column_name": "created_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "test_listing_sellers",
+    "column_name": "listing_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_listing_sellers",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_listing_sellers",
+    "column_name": "created_at",
+    "ordinal_position": 3,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "test_order_seller_financials",
+    "column_name": "order_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_order_seller_financials",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_order_seller_financials",
+    "column_name": "item_gross",
+    "ordinal_position": 3,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_order_seller_financials",
+    "column_name": "platform_fee",
+    "ordinal_position": 4,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_order_seller_financials",
+    "column_name": "seller_net",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_order_seller_financials",
+    "column_name": "currency",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_order_seller_financials",
+    "column_name": "created_at",
+    "ordinal_position": 7,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "test_payment_webhook_events",
+    "column_name": "provider",
+    "ordinal_position": 1,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_payment_webhook_events",
+    "column_name": "event_id",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_payment_webhook_events",
+    "column_name": "payload_sha256",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_payment_webhook_events",
+    "column_name": "status",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'processing'::text"
+  },
+  {
+    "table_name": "test_payment_webhook_events",
+    "column_name": "received_at",
+    "ordinal_position": 5,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "test_payment_webhook_events",
+    "column_name": "processed_at",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_idempotency",
+    "column_name": "idempotency_key",
+    "ordinal_position": 1,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_idempotency",
+    "column_name": "request_fingerprint",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_idempotency",
+    "column_name": "withdrawal_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_idempotency",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 4,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_idempotency",
+    "column_name": "created_at",
+    "ordinal_position": 5,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "test_withdrawal_ledger",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "test_withdrawal_ledger",
+    "column_name": "withdrawal_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_ledger",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_ledger",
+    "column_name": "entry_type",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_ledger",
+    "column_name": "amount",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_ledger",
+    "column_name": "created_at",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "seller_profile_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "amount",
+    "ordinal_position": 3,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "network",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "wallet_address",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "status",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "txid",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "created_at",
+    "ordinal_position": 8,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "test_withdrawal_requests",
+    "column_name": "processed_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_member_country",
+    "column_name": "user_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_member_country",
+    "column_name": "country_code",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_member_country",
+    "column_name": "declared_at",
+    "ordinal_position": 3,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "txv_operating_eligibility",
+    "column_name": "user_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_operating_eligibility",
+    "column_name": "kind",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_operating_eligibility",
+    "column_name": "approved_at",
+    "ordinal_position": 3,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "txv_operating_eligibility",
+    "column_name": "revoked_at",
+    "ordinal_position": 4,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_preview_view_guard",
+    "column_name": "day_myt",
+    "ordinal_position": 1,
+    "data_type": "date",
+    "udt_name": "date",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_preview_view_guard",
+    "column_name": "visitor_hash",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_preview_view_guard",
+    "column_name": "last_seen",
+    "ordinal_position": 3,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_preview_view_guard",
+    "column_name": "hits",
+    "ordinal_position": 4,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_production_statistics_eligibility",
+    "column_name": "user_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_production_statistics_eligibility",
+    "column_name": "kind",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_production_statistics_eligibility",
+    "column_name": "approved",
+    "ordinal_position": 3,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "NO",
+    "column_default": "false"
+  },
+  {
+    "table_name": "txv_production_statistics_eligibility",
+    "column_name": "reviewed_at",
+    "ordinal_position": 4,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "txv_production_statistics_eligibility",
+    "column_name": "review_reference",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_production_view_guard",
+    "column_name": "day_myt",
+    "ordinal_position": 1,
+    "data_type": "date",
+    "udt_name": "date",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_production_view_guard",
+    "column_name": "visitor_hash",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_production_view_guard",
+    "column_name": "last_seen",
+    "ordinal_position": 3,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_production_view_guard",
+    "column_name": "hits",
+    "ordinal_position": 4,
+    "data_type": "integer",
+    "udt_name": "int4",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_reward_order_review",
+    "column_name": "order_id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_reward_order_review",
+    "column_name": "seller_user_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_reward_order_review",
+    "column_name": "approved",
+    "ordinal_position": 3,
+    "data_type": "boolean",
+    "udt_name": "bool",
+    "is_nullable": "NO",
+    "column_default": "false"
+  },
+  {
+    "table_name": "txv_reward_order_review",
+    "column_name": "completed_at",
+    "ordinal_position": 4,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_reward_order_review",
+    "column_name": "reviewed_at",
+    "ordinal_position": 5,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "txv_reward_order_review",
+    "column_name": "review_reference",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_website_view_daily",
+    "column_name": "environment",
+    "ordinal_position": 1,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_website_view_daily",
+    "column_name": "day_myt",
+    "ordinal_position": 2,
+    "data_type": "date",
+    "udt_name": "date",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "txv_website_view_daily",
+    "column_name": "views",
+    "ordinal_position": 3,
+    "data_type": "bigint",
+    "udt_name": "int8",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "users",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "users",
+    "column_name": "member_id",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "users",
+    "column_name": "email",
+    "ordinal_position": 3,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "users",
+    "column_name": "role",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'user'::text"
+  },
+  {
+    "table_name": "users",
+    "column_name": "status",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'active'::text"
+  },
+  {
+    "table_name": "users",
+    "column_name": "created_at",
+    "ordinal_position": 6,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "users",
+    "column_name": "auth_user_id",
+    "ordinal_position": 7,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "users",
+    "column_name": "balance",
+    "ordinal_position": 8,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "users",
+    "column_name": "held_balance",
+    "ordinal_position": 9,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "review_id",
+    "ordinal_position": 2,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "user_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "review_type",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "amount",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "txid",
+    "ordinal_position": 6,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "status",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "created_at",
+    "ordinal_position": 8,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "reviewed_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_reviews",
+    "column_name": "screenshot_url",
+    "ordinal_position": 10,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "user_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "review_id",
+    "ordinal_position": 3,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "type",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "amount",
+    "ordinal_position": 5,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "balance_after",
+    "ordinal_position": 6,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "txid",
+    "ordinal_position": 7,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "description",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "wallet_transactions",
+    "column_name": "created_at",
+    "ordinal_position": 9,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "id",
+    "ordinal_position": 1,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "user_id",
+    "ordinal_position": 2,
+    "data_type": "uuid",
+    "udt_name": "uuid",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "amount",
+    "ordinal_position": 3,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": null
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "network",
+    "ordinal_position": 4,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "wallet_address",
+    "ordinal_position": 5,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "network_fee",
+    "ordinal_position": 6,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "service_fee",
+    "ordinal_position": 7,
+    "data_type": "numeric",
+    "udt_name": "numeric",
+    "is_nullable": "NO",
+    "column_default": "0"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "status",
+    "ordinal_position": 8,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "NO",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "txid",
+    "ordinal_position": 9,
+    "data_type": "text",
+    "udt_name": "text",
+    "is_nullable": "YES",
+    "column_default": null
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "created_at",
+    "ordinal_position": 10,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "NO",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "withdrawal_requests",
+    "column_name": "processed_at",
+    "ordinal_position": 11,
+    "data_type": "timestamp with time zone",
+    "udt_name": "timestamptz",
+    "is_nullable": "YES",
+    "column_default": null
+  }
+]
