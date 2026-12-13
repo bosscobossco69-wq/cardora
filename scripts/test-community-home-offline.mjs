@@ -8,11 +8,11 @@ assert.match(root,/<meta name="robots" content="index,follow">/);
 assert.match(root,/<link rel="canonical" href="https:\/\/trixovel\.com\/">/);
 assert.doesNotMatch(root,/<meta[^>]*name="robots"[^>]*noindex/);
 const sitemap=fs.readFileSync('sitemap.xml','utf8');
-assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),['https://trixovel.com/']);
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),['https://trixovel.com/', ...['fees.html','listing-guide.html','how-to-spot-a-fake-pokemon-card.html','pokemon-card-numbers-explained.html','sar-sir-ar-difference.html','privacy.html','terms.html','refund.html','support.html'].map(page=>'https://trixovel.com/'+page)]);
 assert.match(fs.readFileSync('robots.txt','utf8'),/Sitemap: https:\/\/trixovel\.com\/sitemap\.xml/);
 for(const page of ['join.html','reset-password.html','collection-preview.html','packs-live-preview.html','home-preview.html'])assert.match(fs.readFileSync(page,'utf8'),/noindex,nofollow/);
 for(const page of ['fees.html','listing-guide.html','sar-sir-ar-difference.html','how-to-spot-a-fake-pokemon-card.html','pokemon-card-numbers-explained.html']){
- const content=fs.readFileSync(page,'utf8');assert.match(content,/<meta name="robots" content="noindex,follow">/);
+ const content=fs.readFileSync(page,'utf8');assert.match(content,/<meta name="robots" content="index,follow">/);
  assert.ok(content.includes('<link rel="canonical" href="https://trixovel.com/'+page+'">'));
  assert.doesNotMatch(content,/cardora-rose\.vercel\.app/);
 }
