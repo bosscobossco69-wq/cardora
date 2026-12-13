@@ -1,13 +1,15 @@
 (()=>{'use strict';
 const key='trixovel-language',pref='txv-language-preference';
-let saved;try{saved=localStorage.getItem(pref)||localStorage.getItem(key);if(saved)localStorage.setItem(key,saved)}catch{}
+let saved;try{saved=localStorage.getItem(pref)||localStorage.getItem(key);if(saved&&!['en','zh'].includes(saved))saved='en';if(saved)localStorage.setItem(key,saved)}catch{}
 document.addEventListener('DOMContentLoaded',()=>{
-const labels={en:'English',zh:'简体中文',ms:'Bahasa Melayu',th:'ไทย'};
+const labels={en:'English',zh:'简体中文'};
 const native=document.querySelector('select#languageSelect,select#language');
 const ids={en:['en','langEn','feeEn'],zh:['zh','langZh','feeZh'],ms:['ms','langMs'],th:['th','langTh']};
 const buttons={};for(const l of Object.keys(labels)){const b=document.querySelector('button[data-lang="'+l+'"]')||ids[l].map(id=>document.getElementById(id)).find(e=>e&&e.tagName==='BUTTON');if(b)buttons[l]=b;}
 if(!native&&!Object.keys(buttons).length)return;
+for(const l of ['ms','th']){for(const id of ids[l]){const b=document.getElementById(id);if(b){b.hidden=true;b.disabled=true;}}for(const b of document.querySelectorAll('button[data-lang="'+l+'"]')){b.hidden=true;b.disabled=true;}}
 const select=native||document.createElement('select');
+if(native){for(const o of [...native.options])if(!['en','zh'].includes(o.value))o.remove();if(!['en','zh'].includes(native.value))native.value='en';}
 select.classList.add('txv-language-control');select.setAttribute('aria-label','Language / 语言 / Bahasa / ภาษา');
 if(!native){for(const [l,b] of Object.entries(buttons)){b.classList.add('txv-language-legacy');if(!b.disabled&&!b.hidden)select.add(new Option(labels[l],l));}document.body.append(select);}
 let current;try{current=localStorage.getItem(key)}catch{}
