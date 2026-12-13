@@ -203,7 +203,7 @@ const allIds=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(all
 const dictionaries={};for(const m of script.matchAll(/(?:const staticL10n=|Object\.assign\(staticL10n,)(\{[^\n]*?\})(?:;|\);)/g))Object.assign(dictionaries,JSON.parse(m[1]));
 for(const m of script.matchAll(/staticL10n\[(\d+)\]=(\[[^\n]+?\]);/g))dictionaries[m[1]]=JSON.parse(m[2]);
 for(const m of html.matchAll(/data-l10n="(\d+)"/g)){assert.equal(dictionaries[m[1]]?.length,4,'translation '+m[1]);assert.ok(dictionaries[m[1]].every(v=>typeof v==='string'&&v.trim().length>0));}
-for(const page of ['collection-preview.html','packs-live-preview.html']){const content=readFileSync(new URL('../'+page,import.meta.url),'utf8');assert.match(content,/<a href="\/join\.html"><span data-l10n="\d+">Member center<\/span><\/a>/);assert.match(content,/noindex,nofollow/);assert.match(content,/trixovel-language/);}
+for(const page of ['collection-preview.html','packs-live-preview.html']){const content=readFileSync(new URL('../'+page,import.meta.url),'utf8');assert.match(content,/<a\b[^>]*\bhref="\/join\.html"[^>]*><span data-l10n="\d+">Member center<\/span><\/a>/);assert.match(content,/noindex,nofollow/);assert.match(content,/trixovel-language/);}
 console.log('PASS: member hub navigation, locked features, existing identity gates, unique IDs and four-language labels');
 
 for(const m of script.matchAll(/(?:const messageL10n=|Object\.assign\(messageL10n,)(\{[^\n]*?\})(?:;|\);)/g))for(const [k,v] of Object.entries(JSON.parse(m[1]))){assert.equal(v.length,4,k);assert.match(v[3],/[\u0e00-\u0e7f]/,k);}
