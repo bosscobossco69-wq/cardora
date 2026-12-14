@@ -1,0 +1,22 @@
+-- REVIEW ONLY. NOT A MIGRATION. DO NOT EXECUTE IN PRODUCTION.
+-- Target: fdkfquvzbswxocyrhduk. No wallet, payment or role changes.
+-- Preconditions: verify private membership/admin helper bodies, effective grants,
+-- triggers, RLS enabled, and authenticated/anonymous adversarial tests.
+-- Existing policies launch_own_submit and launch_admin_decide must remain intact.
+-- Proposed minimum column grants; owner_id/status/timestamps use server defaults.
+BEGIN;
+GRANT INSERT (kind,name,region,contact,categories,details,consent_version)
+ON public.cardora_launch_applications TO authenticated;
+GRANT UPDATE (status) ON public.cardora_launch_applications TO authenticated;
+-- Verify in isolated test environment: own submission, duplicate rejection,
+-- cross-user denial, ordinary member update denial, admin self-review denial,
+-- terminal status immutable, anonymous denial, no seller/partner role promotion.
+-- This review script deliberately rolls back even if manually run.
+ROLLBACK;
+-- Proposed rollback after separately authorized release:
+-- REVOKE INSERT (kind,name,region,contact,categories,details,consent_version)
+-- ON public.cardora_launch_applications FROM authenticated;
+-- REVOKE UPDATE (status) ON public.cardora_launch_applications FROM authenticated;
+-- Frontend: seller/partner; name 2..80, region 2..60, categories 2..160,
+-- details <=500, contact verified email <=160, explicit application-v1 consent.
+-- Invitation attribution is separate and not implemented by these grants.
