@@ -1,0 +1,32 @@
+-- REVIEW ONLY: TRIXOVEL fdkfquvzbswxocyrhduk.
+-- Not a migration. Do not execute against production without approval.
+-- Existing launch_own_submit remains in force. Restrictive policy adds email binding.
+-- Validate helper privileges, existing policy inventory and isolated role tests first.
+BEGIN;
+CREATE FUNCTION cardora_launch_private.application_contact_matches(p_contact text)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
+AS $fn$
+ SELECT EXISTS (
+ SELECT 1 FROM auth.users a
+ WHERE a.id = (SELECT auth.uid())
+ AND a.email_confirmed_at IS NOT NULL
+ AND a.email IS NOT NULL
+ AND NOT coalesce(a.is_anonymous,false)
+ AND lower(a.email) = lower(p_contact)
+ );
+$fn$;
+REVOKE ALL ON FUNCTION cardora_launch_private.application_contact_matches(text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION cardora_launch_private.application_contact_matches(text) TO authenticated;
+CREATE POLICY launch_verified_contact ON public.cardora_launch_applications
+ AS RESTRICTIVE FOR INSERT TO authenticated
+ WITH CHECK (cardora_launch_private.application_contact_matches(contact));
+GRANT INSERT (kind,name,region,contact,categories,details,consent_version)
+ ON public.cardora_launch_applications TO authenticated;
+GRANT UPDATE (status) ON public.cardora_launch_applications TO authenticated;
+-- Required isolated tests: verified owner success; mismatched email denial;
+-- unverified/inactive/anonymous denial; duplicate kind denial; cross-owner denial;
+-- member status update denial; admin self-review denial; terminal status denial;
+-- audit entry on valid review; no role promotion or payment side effects.
+-- No production activation: this transaction always rolls back.
+ROLLBACK;
+-- Invitation attribution is independent; no financial rewards or wallet access.
