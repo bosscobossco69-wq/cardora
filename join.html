@@ -267,6 +267,7 @@ html body #registration #emailPanel p{margin:6px 0}
 <label><span data-l10n="57">Card categories or promotional channels</span><input id="appCategories" minlength="2" maxlength="160" placeholder="Pokémon, One Piece / Facebook, TikTok, YouTube..." required></label>
 <label><span data-l10n="58">Shop or social link (optional)</span><input id="appLinks" maxlength="250"></label>
 <label><span data-l10n="59">About your business or promotion</span><input id="appMessage" maxlength="500"></label>
+<label class="consent"><input id="appConsent" type="checkbox" required> <span id="appConsentText">I agree to the application review and use of my submitted details for this purpose.</span> <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></label>
 <button type="submit"><span data-l10n="60">Submit application · Free</span></button>
 </form>
 <p id="appStatus" role="status" aria-live="polite"></p>
@@ -568,6 +569,9 @@ $('otpVerify').addEventListener('submit',async e=>{
  }catch(e){$('otpStatus').setAttribute('data-state','error');if(e?.code==='otp_expired'||e?.status===403){$('otpCode').value='';syncOtp('otpCode');safeText('otpStatus','Code invalid or expired. Request a new code and use only the latest email.');}else safeText('otpStatus','Verification failed. Check the code and try again.');}
  finally{otpBusy=false;btn.disabled=false;renderOtpCountdown();}
 });
+const appConsentCopy={en:'I agree to the application review and use of my submitted details for this purpose.',zh:'我同意平台审核申请，并为此目的使用我提交的资料。',ms:'Saya bersetuju dengan semakan permohonan dan penggunaan maklumat yang dihantar untuk tujuan ini.',th:'ฉันยินยอมให้ตรวจสอบใบสมัครและใช้ข้อมูลที่ส่งเพื่อวัตถุประสงค์นี้'};
+function syncAppConsentCopy(){const lang=document.documentElement.lang.split('-')[0];$('appConsentText').textContent=appConsentCopy[lang]||appConsentCopy.en;}
+syncAppConsentCopy();new MutationObserver(syncAppConsentCopy).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 $('apply').addEventListener('submit',e=>{
  e.preventDefault();
  safeText('appStatus','Seller and partner applications are paused pending secure manual-review release. No request was sent.');
